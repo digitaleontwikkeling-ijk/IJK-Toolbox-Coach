@@ -87,7 +87,7 @@ test("het gesprek: één vraag tegelijk, voorstellen bevestigen, een antwoord wi
   const advies = actief(page);
   await expect(advies.locator(".adviescard")).toBeVisible();
   await expect(page.locator("#advies-kop")).toBeFocused();
-  await expect(advies).toContainText("Het volgt uit de vaste spelregels van IJK");
+  await expect(advies).toContainText("De uitkomst volgt uit de vaste spelregels van IJK");
   // Less is more: niet nog eens dat de kleur uit de spelregels volgt; details ingeklapt.
   await expect(advies.locator(".adviescard")).not.toContainText("ik bepaal hem niet zelf");
   await expect(advies.locator(".adviescard__meer")).not.toHaveAttribute("open", "");

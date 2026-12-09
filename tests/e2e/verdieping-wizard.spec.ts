@@ -80,8 +80,10 @@ test("verduidelijkende vragen: meerdere antwoorden kiezen, en 'Iets anders' met 
   await vinkAan(page, "verduidelijking-0", "Weet ik niet zeker");
   // De vraag over gebruik komt uit de minimale informatie (tools.yaml); de coach vraagt het niet nog een keer.
   await expect(page.getByRole("group", { name: /Wie gaat de oplossing gebruiken/ })).toHaveCount(0);
-  await vinkAan(page, "verduidelijking-3", "Regelmatig, voor mijn team");
-  await vinkAan(page, "verduidelijking-3", "Iets anders");
+  const gebruik = page.locator('[id^="veld-verduidelijking-"]', { has: page.getByRole("group", { name: /Hoe vaak gebruik je het/ }) });
+  const veld = (await gebruik.getAttribute("id"))!.replace(/^veld-/, "");
+  await vinkAan(page, veld, "Regelmatig, voor mijn team");
+  await vinkAan(page, veld, "Iets anders");
   const eigen = page.getByLabel("Jouw eigen antwoord op: Hoe vaak gebruik je het, en voor wie?");
   await expect(eigen).toBeFocused();
   await eigen.fill("Twee externe adviseurs");
