@@ -53,6 +53,7 @@ test("toetsenbord: een verdiepingsvraag beantwoorden met pijltjes, en de voortga
   await naarChecks(page);
   // Wacht tot de coach klaar is met voorinvullen (anders wordt het formulier net opnieuw opgebouwd).
   await expect(page.getByText("De coach vult de checks alvast voor je in…")).toHaveCount(0);
+  await expect(page.locator("#veld-data input:checked").first()).toBeChecked();
   const voortgang = page.locator(".voortgang");
   await expect(voortgang).toHaveAttribute("role", "status");
   const ja = page.locator("#veld-ai_gebruik").getByLabel("Ja", { exact: true });
