@@ -4,7 +4,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { login, naarStap3 } from "./hulp";
+import { beantwoordFase1, login, naarStap3 } from "./hulp";
 
 test.describe.configure({ mode: "serial" });
 
@@ -108,10 +108,7 @@ test("medewerker in het gesprek: een webapp zonder AI krijgt Claude Code, zonder
   await login(page, "Testmedewerker Bram", { weergave: "gesprek" });
   await page.getByLabel("Jouw use case").fill("Ik wil een interne webapp bouwen om projecten te registreren, met testdata.");
   await page.getByRole("button", { name: "Volgende →" }).click();
-  const advies = page.getByRole("heading", { name: "Mijn advies" });
-  const vraag = page.getByRole("heading", { name: /Ik heb nog/ });
-  await expect(advies.or(vraag).first()).toBeVisible();
-  if (await vraag.isVisible()) await page.getByRole("button", { name: "Volgende →" }).click();
+  await beantwoordFase1(page);
   const kaart = page.locator(".tool-kaart");
   await expect(kaart.getByRole("heading", { name: "Claude Code", level: 3 })).toBeVisible();
   await expect(kaart).toContainText("Ontwikkeltool");

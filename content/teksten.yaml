@@ -6,6 +6,45 @@ app:
   uitgangspunt: Niet de tool bepaalt wat mag, maar wat je ermee doet.
   testdata_melding: "Proof of concept: gebruik alleen testgegevens en fictieve voorbeelden."
 
+# Schrijfregels voor berichten van de coach (v0.2, na de eerste test). De webapp haalt verboden openingen en
+# afsluiters weg; de tests controleren de lengte. TODO: valideren door Team DO
+schrijfregels:
+  max_zinnen: 2
+  max_woorden: 35
+  verboden_openingen: ["Goed idee", "Wat leuk", "Wat goed", "Ik help je graag", "Laten we eens kijken", "Leuk dat", "Geweldig", "Top!", "Super"]
+  verboden_afsluiters: ["Laat het me weten", "Laat maar weten", "Ik hoor het graag", "Succes ermee", "Veel succes"]
+
+# Fase 1: eerst genoeg weten, dan pas tooladvies (tools 0.10).
+fase1:
+  weten_titel: Wat ik al weet
+  bekend: bekend
+  open: nog open
+  vraag_kop: "Vraag {nummer} van {totaal}"
+  nog_vragen: Ik heb nog een paar vragen voordat ik een tool adviseer.
+  verplicht: Kies een antwoord. Zonder dit antwoord kan ik geen tool adviseren.
+  waarom_titel: Waarom deze tool?
+  niet_geschikt: "Niet geschikt voor:"
+  begeleiding_titel: Begeleiding
+
+# Adviescard: wat, waarom, hoe.
+aanpak:
+  waarom_titel: Waarom dit advies?
+  waarom_tool: "Waarom {tool}:"
+  waarom_kleur: "Waarom deze uitkomst:"
+  stappen_titel: Zo pak je het aan
+  let_op_titel: Let op
+  maatregel: "Wat je doet:"
+  achtergrond: Achtergrond (checks, privacy en AI, je antwoorden)
+  ondersteuning: "Ondersteuning van Team DO: {naam}. {tekst}"
+  begeleiding_knop: Begeleiding aanvragen
+  begeleiding_onderwerp: "Begeleiding bij {tool} ({referentie})"
+  begeleiding_tekst: |-
+    Hallo Team Digitale Ontwikkeling,
+
+    Ik wil graag begeleiding bij {tool} ({ondersteuning}). Mijn advies: {uitkomst}, referentie {referentie}.
+
+    {link}
+
 fases:
   - naam: Welke tool past?
     stappen: [1, 2]
@@ -34,16 +73,16 @@ spelregels_kopjes:
 vervolgacties:
   accountaanvraag:
     knop: "Account aanvragen voor {tool}"
-    uitleg: Je kunt direct aan de slag. Vraag een account aan voor de geadviseerde tool.
+    uitleg: Vraag een account aan voor de geadviseerde tool.
   accountaanvraag_met_voorwaarden:
     knop: "Account aanvragen voor {tool}"
-    uitleg: Je kunt aan de slag als je je aan de voorwaarden houdt. De voorwaarden gaan mee met je aanvraag.
+    uitleg: Vraag een account aan. De voorwaarden gaan mee met je aanvraag.
   toetsing:
     knop: Aanvraag indienen voor toetsing
-    uitleg: Laat je idee eerst toetsen. Je aanvraag gaat naar de juiste toetser(s), die een melding in Teams krijgen.
+    uitleg: Dien je aanvraag in. De toetser(s) krijgen een melding in Teams.
   alleen_vastleggen:
     knop: ""
-    uitleg: Op deze manier kan het niet. Je advies is vastgelegd. Bekijk hieronder hoe het wel kan, of stel je vraag aan de coach.
+    uitleg: Op deze manier kan het niet. Je advies is vastgelegd; bij "Zo pak je het aan" staat wat je nu doet.
 
 # Beheer van de tool (uit tools.yaml): bij het tooladvies en op de adviescard.
 # Beheerscherm: mailsjablonen voor de licentieaanvraag (per tool aan te passen; standaard = aanvraag_mail).
@@ -265,19 +304,19 @@ besluiten:
 toetsing:
   titel: Toetsing
   intro: Aanvragen die bij jouw rol als toetser horen. Bekijk de antwoorden en leg je besluit vast. Je inzage wordt vastgelegd in de audit-log.
-  besluit_titel: Advies en/of besluit
-  besluit_label: Jouw advies en/of besluit
-  besluit_rol: Namens welke rol geef je je advies en/of besluit?
-  besluit_als: "Je geeft je advies en/of besluit als {rol}."
-  besluit_knop: Advies en/of besluit vastleggen
-  besluit_kies: Kies je advies en/of besluit.
-  besluit_gelukt: "Je advies en/of besluit is vastgelegd. Status van de aanvraag: {status}."
-  besluit_fout: Je advies en/of besluit kon niet worden vastgelegd.
-  besluit_geen: Je hoeft voor deze aanvraag geen advies of besluit (meer) te geven.
+  besluit_titel: Advies
+  besluit_label: Jouw advies
+  besluit_rol: Namens welke rol geef je je advies?
+  besluit_als: "Je geeft je advies als {rol}."
+  besluit_knop: Advies vastleggen
+  besluit_kies: Kies je advies.
+  besluit_gelukt: "Je advies is vastgelegd. Status van de aanvraag: {status}."
+  besluit_fout: Je advies kon niet worden vastgelegd.
+  besluit_geen: Je hoeft voor deze aanvraag geen advies (meer) te geven.
   toelichting_voorwaarden: Welke voorwaarden gelden?
   toelichting_afwijzing: Waarom wijs je de aanvraag af?
   ter_informatie: Ter informatie (Niet op deze manier)
-  ter_informatie_uitleg: Bij deze uitkomst is er geen aanvraag en hoef je geen besluit te nemen. Je ziet hem zodat je weet wat er speelt.
+  ter_informatie_uitleg: Bij deze uitkomst is er geen aanvraag en hoef je geen advies te geven. Je ziet hem zodat je weet wat er speelt.
 
 beheer:
   titel: Beheer
@@ -346,11 +385,8 @@ verdieping:
 # TODO: valideren (concepttekst)
 gesprek:
   instructie: Ik loop de checks met je door, één vraag tegelijk.
-  intro: >-
-    Ik loop zes checks met je door, één vraag tegelijk. Bij de meeste vragen heb ik op basis van je use case al
-    een antwoord voorgesteld. Klopt het? Dan bevestig je het met één klik. Klopt het niet? Kies dan zelf.
-  intro_zonder_coach: >-
-    Ik loop zes checks met je door, één vraag tegelijk. Ik kon nu geen antwoorden voorstellen, dus je kiest zelf.
+  intro: Zes checks, één vraag tegelijk. Bij de meeste vragen heb ik al een antwoord voorgesteld; klopt het niet, kies dan zelf.
+  intro_zonder_coach: Zes checks, één vraag tegelijk. Ik kon nu geen antwoorden voorstellen, dus je kiest zelf.
   kop_check: "Check {nummer} van {totaal} · {naam}"
   kop_aanvullend: "Aanvullende vraag {nummer}"
   al_bekend: "Dit hoef ik niet meer te vragen, want het volgt uit je antwoorden:"
@@ -359,7 +395,7 @@ gesprek:
   chat_label_advies: Vragen over het advies? Stel ze aan mij
   chat_plaatshouder_advies: Typ hier je vraag
   terugkijken: Lees het gesprek terug
-  advies_intro: Dit is mijn advies. Het volgt uit de vaste spelregels van IJK; de uitkomst bepaal ik niet zelf.
+  advies_intro: Dit is je advies. De uitkomst volgt uit de vaste spelregels van IJK, niet uit mij.
   chat_plaatshouder: Typ hier je vraag
   chat_stuur: Stuur
   denkt: Even denken…
@@ -367,19 +403,13 @@ gesprek:
   volgende: Volgende
   wijzig: Wijzig
   jouw_antwoord: "Jouw antwoord:"
-  klaar: >-
-    Dat waren alle vragen. Kijk je antwoorden hierboven nog even na; met Wijzig pas je er een aan. Klopt alles? Dan
-    zoek ik met de vaste spelregels van IJK uit welk advies bij je antwoorden past.
+  klaar: Dat waren alle vragen. Klopt alles? Dan bereken ik je advies met de vaste spelregels van IJK.
   naar_gesprek: Terug naar het gesprek
   # Fase 1 als gesprek (wat wil je bereiken, vragen van de coach, tooladvies).
   # Eén alinea per regel.
   fase1_intro:
-    - >-
-      Hoi! Ik ben de IJK Toolbox Coach. Ik help je bij jouw use case een passende tool uit de IJK Toolbox te kiezen.
-      Daarna kijken we samen óf en zo ja, hoe je ermee aan de slag kunt.
-    - >-
-      Beschrijf in eigen woorden welke uitdaging je wilt oplossen of welk idee je hebt, zonder al meteen aan een tool te
-      denken.
+    - Ik zoek een passende tool uit de IJK Toolbox en kijk daarna of en hoe je ermee aan de slag kunt.
+    - Beschrijf wat je wilt oplossen. Je hoeft nog niet aan een tool te denken.
   # Label van het tekstveld (gesprek en formulier) en de kop boven de beschrijving bij een advies in Mijn aanvragen.
   beschrijving_label: Jouw use case
   fase1_vraag: Welke uitdaging wil je oplossen, of welk idee heb je?
@@ -393,7 +423,7 @@ gesprek:
   leest: Ik lees je use case…
   # In het gesprek praat de coach zelf (ik-vorm); het formulier gebruikt de teksten elders in dit bestand.
   verduidelijking_kop_een: Ik heb nog een vraag
-  verduidelijking_kop_twee: Ik heb nog twee vragen
+  verduidelijking_kop_twee: Ik heb nog een paar vragen
   zoekt_tool: Ik zoek een passende tool voor je…
   vult_checks: Ik vul de checks alvast voor je in…
   tool_label: Dit adviseer ik
@@ -411,18 +441,10 @@ gesprek:
   # "Wat nu?" op de adviescard in het gesprek, per vervolgactie (anders de tekst onder vervolgacties).
   # In het gesprek staat het chatveld onder de kaart, daarom geen knop "Vraag stellen".
   vervolgactie_uitleg:
-    accountaanvraag: >-
-      Je kunt direct aan de slag. Vraag een account aan voor de geadviseerde tool.
-      Heb jij nog een aanvullende vraag? Stel deze hieronder dan gerust!
-    accountaanvraag_met_voorwaarden: >-
-      Je kunt aan de slag als je je aan de voorwaarden houdt. De voorwaarden gaan mee met je aanvraag.
-      Heb jij nog een aanvullende vraag? Stel deze hieronder dan gerust!
-    toetsing: >-
-      Laat je idee eerst toetsen. Je aanvraag gaat naar de juiste toetser(s). Zij krijgen hier een melding van.
-      Heb jij nog een aanvullende vraag? Stel deze hieronder dan gerust!
-    alleen_vastleggen: >-
-      Op deze manier kan het niet. Je advies is vastgelegd. Bekijk hieronder hoe het wel kan.
-      Heb jij nog een aanvullende vraag? Stel deze hieronder dan gerust!
+    accountaanvraag: Vraag een account aan voor de geadviseerde tool. Vragen stel je hieronder.
+    accountaanvraag_met_voorwaarden: Vraag een account aan; de voorwaarden gaan mee met je aanvraag. Vragen stel je hieronder.
+    toetsing: Dien je aanvraag in; de toetser(s) krijgen een melding. Vragen stel je hieronder.
+    alleen_vastleggen: Op deze manier kan het niet; bij "Zo pak je het aan" staat wat je nu doet. Vragen stel je hieronder.
   # Uitleg vóór fase 2 in het gesprek (de coach vertelt zelf). Het formulier gebruikt fase2_uitleg.
   fase2:
     intro: >-
@@ -442,7 +464,7 @@ gesprek:
       accountaanvraag_met_voorwaarden: Je vraagt een account aan. De voorwaarden stuur ik mee met het advies.
       toetsing: >-
         Je aanvraag gaat naar de juiste toetser(s). Zij beoordelen eerst jouw use case op de te toetsen onderdelen,
-        geven een advies (of nemen een besluit) en koppelen dit aan je terug.
+        geven een advies en koppelen dit aan je terug.
       alleen_vastleggen: >-
         Op basis van de door jou gedeelde informatie wordt de use case niet geaccepteerd. Je krijgt een alternatief
         voorgeschoteld door mij of Team Digitale Ontwikkeling neemt contact met je op.
@@ -452,7 +474,7 @@ gesprek:
         Je advies krijgt een referentienummer en komt in het adviesregister, met je naam en e-mailadres, zodat de
         toetsers weten wie ze kunnen benaderen bij vragen.
       - >-
-        Bij 'Mijn aanvragen' kun je de status van jouw ingediende use case volgen en zie je het advies en/of besluit
+        Bij 'Mijn aanvragen' kun je de status van jouw ingediende use case volgen en zie je het advies
         van de toetsers.
       - >-
         Verandert er later iets aan je idee? Dan leg je dit weer voor aan de IJK Toolbox Coach. Dit geldt ook als jouw

@@ -467,3 +467,18 @@ fieldset.veld legend { font-weight: 600; padding: 0; }
 .adviesregels-lijst { list-style: none; padding: 0; }
 .adviesregels-lijst li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.4rem 0; border-top: 1px solid var(--rand); }
 .adviesregels-lijst li:first-child { border-top: 0; }
+
+/* Fase 1: "Wat ik al weet" (tools 0.10). De status staat er ook in tekst bij. */
+.wat-ik-weet { margin: 1rem 0; padding: 0.75rem 1rem; border-left: 4px solid var(--blad); background: var(--wit, #fff); }
+.wat-ik-weet h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+.wat-ik-weet ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.wat-ik-weet__status { font-size: 0.9em; }
+.wat-ik-weet__bekend { font-weight: 600; }
+
+/* Tooladvies: waarom deze tool. Adviescard: wat, waarom, hoe. */
+.tool-redenen { margin: 0.5rem 0; }
+.tool-begeleiding { border-left: 4px solid var(--water); padding: 0.5rem 0.75rem; }
+.adviescard__tool { font-size: 1.05rem; margin: 0.25rem 0 0; }
+.aanpak { padding-left: 1.5rem; }
+.aanpak li { margin-bottom: 0.4rem; }
+.let-op li { margin-bottom: 0.4rem; }

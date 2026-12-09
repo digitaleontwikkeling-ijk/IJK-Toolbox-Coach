@@ -14,6 +14,7 @@ import { Berichten, Chat } from "./Gesprek";
 import type { ChatBericht } from "@/domain/wizard";
 import { Stap2 } from "./Stap2";
 import { Verduidelijking } from "./Stap1";
+import { WatIkWeet } from "./WatIkWeet";
 import type { StapProps } from "./types";
 
 interface Props extends StapProps {
@@ -77,6 +78,11 @@ export function GesprekFase1(props: Props) {
   const kopRef = useRef<HTMLHeadingElement>(null);
 
   const vragen = data.verduidelijking;
+  // Eén vraag tegelijk: begin bij de eerste vraag zonder antwoord.
+  const eersteOpen = Math.max(0, vragen.findIndex((v) => !v.antwoord.trim()));
+  const [huidige, setHuidige] = useState(eersteOpen);
+  const [vraagFout, setVraagFout] = useState(false);
+  const nr = Math.min(huidige, Math.max(0, vragen.length - 1));
   const actief =
     data.stap === 1
       ? data.verduidelijkingGevraagd && vragen.length > 0 && !bewerkBeschrijving
@@ -162,33 +168,10 @@ export function GesprekFase1(props: Props) {
     />,
   );
 
-  // ---------- Vragen van de coach (verduidelijking) ----------
-  if (actief === "verduidelijking") {
-    items.push(
-      <li key="verduidelijking" className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
-        <span className="gesprek__wie">Coach</span>
-        <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>
-          {vragen.length === 1 ? t.verduidelijking_kop_een : t.verduidelijking_kop_twee}
-        </h2>
-        {vragen.map((v, i) => (
-          <Verduidelijking
-            key={i}
-            i={i}
-            v={v}
-            zet={(w) => wijzig((d) => ({ ...d, verduidelijking: d.verduidelijking.map((x, j) => (j === i ? { ...x, ...w } : x)) }))}
-          />
-        ))}
-        {chat("verduidelijking")}
-        <div className="knoppen">
-          <button type="button" className="knop" disabled={!!coachBezig} onClick={props.onVolgende1}>
-            Volgende →
-          </button>
-        </div>
-      </li>,
-    );
-    return <ol className="gesprek">{items}</ol>;
-  }
-  vragen.forEach((v, i) =>
+  // ---------- Vragen van de coach (verduidelijking), één tegelijk ----------
+  const f1 = content.teksten.fase1;
+  const beantwoord = actief === "verduidelijking" ? vragen.slice(0, nr) : vragen;
+  beantwoord.forEach((v, i) =>
     items.push(
       <Paar
         key={`verduidelijking-${i}`}
@@ -197,10 +180,65 @@ export function GesprekFase1(props: Props) {
         antwoord={v.antwoord.trim() || t.niet_beantwoord}
         wijzigLabel={v.vraag}
         berichten={i === vragen.length - 1 ? bij("verduidelijking") : []}
-        onWijzig={lees ? undefined : () => gaNaar(1)}
+        onWijzig={
+          lees
+            ? undefined
+            : () => {
+                setHuidige(i);
+                if (data.stap !== 1) gaNaar(1);
+                else setTimeout(() => kopRef.current?.focus(), 30);
+              }
+        }
       />,
     ),
   );
+  if (actief === "verduidelijking") {
+    const v = vragen[nr]!;
+    const laatste = nr >= vragen.length - 1;
+    items.push(
+      <li key={`verduidelijking-actief-${nr}`} className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
+        <span className="gesprek__wie">Coach</span>
+        <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>
+          {vragen.length === 1 ? t.verduidelijking_kop_een : f1.vraag_kop.replace("{nummer}", String(nr + 1)).replace("{totaal}", String(vragen.length))}
+        </h2>
+        {nr === 0 && vragen.length > 1 && <p>{f1.nog_vragen}</p>}
+        <Verduidelijking
+          key={nr}
+          i={nr}
+          v={v}
+          zet={(w) => {
+            setVraagFout(false);
+            wijzig((d) => ({ ...d, verduidelijking: d.verduidelijking.map((x, j) => (j === nr ? { ...x, ...w } : x)) }));
+          }}
+        />
+        {vraagFout && <p className="foutmelding" role="alert">{f1.verplicht}</p>}
+        <WatIkWeet content={content} data={data} />
+        {laatste && chat("verduidelijking")}
+        <div className="knoppen">
+          <button
+            type="button"
+            className="knop"
+            disabled={!!coachBezig}
+            onClick={() => {
+              if (v.punt && !v.antwoord.trim()) {
+                setVraagFout(true);
+                return;
+              }
+              setVraagFout(false);
+              if (laatste) props.onVolgende1();
+              else {
+                setHuidige(nr + 1);
+                setTimeout(() => kopRef.current?.focus(), 30);
+              }
+            }}
+          >
+            Volgende →
+          </button>
+        </div>
+      </li>,
+    );
+    return <ol className="gesprek">{items}</ol>;
+  }
 
   // ---------- Welke tool past? ----------
   if (actief === "tool") {

@@ -51,13 +51,14 @@ test("AI-risico: AI keurt zelfstandig facturen goed (scenario 11, regelset 0.8)"
   await expect(card).toContainText("AI: Beperkt risico");
   await expect(card).toContainText("Uitlegbaarheid: Beperkt uitlegbaar (jouw antwoord)");
   await expect(card).toContainText("Privacy: niet van toepassing");
-  // De toelichting en je antwoorden staan ingeklapt onder "Meer over dit advies".
+  // De toelichting en je antwoorden staan ingeklapt onder "Achtergrond".
   await expect(card.getByRole("row", { name: /5\. Impact/ })).toHaveCount(0);
-  await card.getByText(/^Meer over dit advies/).click();
+  await card.getByText(/^Achtergrond/).click();
   await expect(card.getByRole("row", { name: /5\. Impact/ })).toContainText("Integriteit: Serieus");
-  // Op de adviescard: wat je extra moet regelen, alleen bij het gekozen antwoord.
-  await expect(card).toContainText("Wat moet je extra regelen?");
-  await expect(card).toContainText("Persoonlijke oplossing: + documentatie, security");
+  // Op de adviescard onder "Let op": wat je extra moet regelen, alleen bij het gekozen antwoord, met wat je doet.
+  await expect(card.getByRole("heading", { name: "Let op" })).toBeVisible();
+  await expect(card.locator(".let-op")).toContainText("Persoonlijke oplossing.");
+  await expect(card.locator(".let-op")).toContainText("Wat je doet: + documentatie, security");
   await expect(card).not.toContainText("Bedrijfsoplossing: + monitoring");
 });
 

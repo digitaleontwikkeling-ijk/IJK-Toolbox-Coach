@@ -7,7 +7,8 @@
  * - De uitkomst wordt altijd door de server berekend met de vaste beslisregels.
  */
 import { useCallback, useEffect, useRef, useState } from "react";
-import { geldigeLink, type WizardData } from "@/domain/wizard";
+import { geldigeLink, MAX_VERDUIDELIJKENDE_VRAGEN, type WizardData } from "@/domain/wizard";
+import { ervaringUit, vragenVoorPunten } from "@/domain/fase1";
 import { Adviescard } from "../Adviescard";
 import { Chatvenster, CHAT_INVOER_ID } from "../Chatvenster";
 import { Stappenbalk } from "../Stappenbalk";
@@ -203,7 +204,8 @@ export function Wizard() {
       uitsluiten,
     });
     if (r) {
-      wijzig((x) => ({ ...x, uitgeslotenTools: uitsluiten, tooladvies: { ...r, bron: "coach", geaccepteerd: false } }));
+      const ervaring = ervaringUit(content!.tools, d.verduidelijking) ?? undefined;
+      wijzig((x) => ({ ...x, uitgeslotenTools: uitsluiten, tooladvies: { ...r, ervaring, bron: "coach", geaccepteerd: false } }));
     } else if (uitsluiten.length) {
       zegCoach("Ik heb geen ander advies. Kies hieronder zelf een tool.", weergaveRef.current === "gesprek" ? "tooladvies" : undefined);
     }
@@ -261,11 +263,17 @@ export function Wizard() {
     setFout(null);
     if (!d.verduidelijkingGevraagd) {
       const r = await coach<{ vragen: { vraag: string; opties: string[] }[] }>("verduidelijk", { beschrijving: d.beschrijving });
-      const vragen = r?.vragen ?? [];
+      // De vragen van de coach, dan die over de minimale informatie (wat de beschrijving nog niet zegt; ervaring
+      // altijd). Zonder antwoord op die laatste geen tooladvies. Ze gaan voor als er te veel vragen zijn.
+      const punten = vragenVoorPunten(content!.tools, d.beschrijving);
+      const vragen: { vraag: string; opties: string[]; punt?: string }[] = [
+        ...(r?.vragen ?? []).slice(0, Math.max(0, MAX_VERDUIDELIJKENDE_VRAGEN - punten.length)),
+        ...punten,
+      ];
       wijzig((x) => ({
         ...x,
         verduidelijkingGevraagd: true,
-        verduidelijking: vragen.map((v) => ({ vraag: v.vraag, antwoord: "", opties: v.opties, gekozen: [], eigen: "" })),
+        verduidelijking: vragen.map((v) => ({ vraag: v.vraag, antwoord: "", opties: v.opties, gekozen: [], eigen: "", ...(v.punt ? { punt: v.punt } : {}) })),
         // In het gesprek staan de vragen in het gesprek zelf; in het formulier ook in de chat.
         chat: vragen.length && weergaveRef.current === "lijst" ? [...x.chat, { rol: "coach", tekst: vragen.map((v) => v.vraag).join("\n") }] : x.chat,
       }));
@@ -277,6 +285,15 @@ export function Wizard() {
         }
         return;
       }
+    }
+    // Pas tooladvies als alle punten bekend zijn (de vragen over de minimale informatie zijn verplicht).
+    const open = dataRef.current!.verduidelijking.findIndex((v) => v.punt && !v.antwoord.trim());
+    if (open >= 0) {
+      setFout(content!.teksten.fase1.verplicht);
+      if (weergaveRef.current === "lijst") {
+        setTimeout(() => (document.querySelector(`#veld-verduidelijking-${open} input, #verduidelijking-${open}`) as HTMLElement | null)?.focus(), 50);
+      }
+      return;
     }
     gaNaar(2);
     if (!dataRef.current!.tooladvies) await vraagTooladvies([]);
@@ -310,7 +327,7 @@ export function Wizard() {
       const voorstel = metAi && d.verdieping.ai_gebruik === undefined;
       return {
         ...d,
-        tooladvies: { ...d.tooladvies!, geaccepteerd: true },
+        tooladvies: { ...d.tooladvies!, ervaring: ervaringUit(content!.tools, d.verduidelijking) ?? undefined, geaccepteerd: true },
         ...(voorstel
           ? {
               verdieping: { ...d.verdieping, ai_gebruik: "ja" },

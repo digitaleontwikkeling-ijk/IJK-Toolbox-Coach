@@ -99,7 +99,7 @@ export interface AdviesRij {
   aangemaaktOp: Date;
   bijgewerktOp: Date;
   beschrijving: string;
-  verduidelijking: { vraag: string; antwoord: string }[];
+  verduidelijking: { vraag: string; antwoord: string; punt?: string; gekozen?: string[] }[];
   tooladvies: Tooladvies;
   /** Per check het antwoord; bij Impact per deelvraag (beschikbaarheid, integriteit, vertrouwelijkheid). */
   antwoorden: { checks: Record<string, CheckAntwoord>; extraVragen: Record<string, boolean | "onzeker">; verdieping?: Record<string, string> };

@@ -20,6 +20,8 @@ export interface CoachContext {
 export interface Verduidelijking {
   vraag: string;
   antwoord: string;
+  /** Vraag over de minimale informatie vóór het tooladvies (tools.yaml), bijvoorbeeld "omgeving". */
+  punt?: string;
 }
 
 export interface VerduidelijkInvoer {

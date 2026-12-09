@@ -317,6 +317,35 @@ export const toolsSchema = z
       )
       .min(1),
     behoeften: z.array(z.object({ id, omschrijving: tekst, tools: z.array(id).min(1) })).min(1),
+    /** Wat de coach minimaal moet weten vóór het tooladvies (tools 0.10). */
+    minimum_info: z
+      .array(
+        z.object({
+          id,
+          naam: tekst,
+          vraag: tekst,
+          opties: z.array(tekst).max(6).default([]),
+          /** Elke groep moet een treffer in de beschrijving hebben; dan is het punt al bekend. */
+          herkennen: z.array(z.array(tekst).min(1)).default([]),
+          altijd_vragen: z.boolean().default(false),
+        }),
+      )
+      .min(1),
+    ervaring: z.object({
+      team_do: z.object({ naam: tekst, email: z.string().trim().regex(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i) }),
+      niveaus: z.array(z.object({ id, naam: tekst, label: tekst, ondersteuning: id })).min(2),
+      ondersteuning: z.array(z.object({ id, naam: tekst, tekst, stap: tekst.optional() })).min(1),
+      per_tool: z
+        .array(z.object({ tool: id, minimaal: id, ondersteuning_als_lager: id, opmerking: tekst }))
+        .default([]),
+    }),
+    aanpak: z.object({
+      per_tool: z.record(id, z.array(z.object({ id, tekst })).min(1)),
+      algemeen: z.array(z.object({ id, tekst })).min(3),
+      toetsing: z.array(z.object({ id, tekst })).min(3),
+      alleen_vastleggen: z.array(z.object({ id, tekst })).min(1),
+      alleen_vastleggen_geen_alternatief: z.array(z.object({ id, tekst })).min(3),
+    }),
   })
   .strict()
   .superRefine((t, ctx) => {
@@ -328,6 +357,24 @@ export const toolsSchema = z
     for (const b of t.behoeften) {
       for (const tool of b.tools) if (!toolIds.has(tool)) fout(`behoefte ${b.id}: onbekende tool "${tool}"`);
     }
+    if (!t.minimum_info.some((p) => p.id === "ervaring")) fout("minimum_info: het punt ervaring ontbreekt");
+    const niveaus = t.ervaring.niveaus.map((n) => n.id);
+    const steun = new Set(t.ervaring.ondersteuning.map((o) => o.id));
+    for (const n of t.ervaring.niveaus) if (!steun.has(n.ondersteuning)) fout(`ervaring ${n.id}: onbekende ondersteuning`);
+    for (const p of t.ervaring.per_tool) {
+      if (!toolIds.has(p.tool)) fout(`ervaring.per_tool: onbekende tool "${p.tool}"`);
+      if (!niveaus.includes(p.minimaal)) fout(`ervaring.per_tool ${p.tool}: onbekend niveau`);
+      if (!steun.has(p.ondersteuning_als_lager)) fout(`ervaring.per_tool ${p.tool}: onbekende ondersteuning`);
+    }
+    for (const tool of Object.keys(t.aanpak.per_tool)) if (!toolIds.has(tool)) fout(`aanpak: onbekende tool "${tool}"`);
+    const stapIds = [
+      ...Object.values(t.aanpak.per_tool).flat(),
+      ...t.aanpak.algemeen,
+      ...t.aanpak.toetsing,
+      ...t.aanpak.alleen_vastleggen,
+      ...t.aanpak.alleen_vastleggen_geen_alternatief,
+    ].map((x) => x.id);
+    dubbel(stapIds, "aanpakstap", fout);
   });
 export type ToolsConfig = z.infer<typeof toolsSchema>;
 
@@ -344,6 +391,36 @@ export type Status = (typeof STATUSSEN)[number];
 
 export const tekstenSchema = z.object({
   app: z.object({ naam: tekst, uitgangspunt: tekst, testdata_melding: tekst }),
+  schrijfregels: z.object({
+    max_zinnen: z.number().int().min(1),
+    max_woorden: z.number().int().min(5),
+    verboden_openingen: z.array(tekst),
+    verboden_afsluiters: z.array(tekst),
+  }),
+  fase1: z.object({
+    weten_titel: tekst,
+    bekend: tekst,
+    open: tekst,
+    vraag_kop: tekst,
+    nog_vragen: tekst,
+    verplicht: tekst,
+    waarom_titel: tekst,
+    niet_geschikt: tekst,
+    begeleiding_titel: tekst,
+  }),
+  aanpak: z.object({
+    waarom_titel: tekst,
+    waarom_tool: tekst,
+    waarom_kleur: tekst,
+    stappen_titel: tekst,
+    let_op_titel: tekst,
+    maatregel: tekst,
+    achtergrond: tekst,
+    ondersteuning: tekst,
+    begeleiding_knop: tekst,
+    begeleiding_onderwerp: tekst,
+    begeleiding_tekst: tekst,
+  }),
   fases: z.array(z.object({ naam: tekst, stappen: z.array(z.number().int()) })),
   stappen: z.array(z.object({ nummer: z.number().int(), titel: tekst, instructie: tekst })).length(4),
   spelregels_kopjes: z.object({ zelf_doen: tekst, eerst_toetsen: tekst, altijd: tekst }),

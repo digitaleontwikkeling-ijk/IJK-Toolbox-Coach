@@ -3,6 +3,30 @@
 Elke inhoudelijke wijziging krijgt een nieuw versienummer in `regelset.yaml` (of `tools.yaml`).
 Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is met welke regels een advies is gegeven.
 
+## tools 0.10 en teksten: versie 0.2 na de eerste test (eerst genoeg weten, wat-waarom-hoe, korte teksten)
+
+Aanleiding: feedback van collega's op de eerste test. De regelset (checks, beslisregels, privacy en AI) is niet
+veranderd: versie 0.9.1 blijft. Ervaring verandert de kleur nooit. TODO: valideren door Team DO en de toetsers.
+
+- **Eerst genoeg weten, dan pas tooladvies.** Nieuw in `tools.yaml`: `minimum_info` met vijf punten (taak, omgeving,
+  resultaat, hoe vaak en voor wie, ervaring). Wat de beschrijving al zegt, wordt niet gevraagd; de rest vraagt de
+  wizard één voor één (in het gesprek) en die vragen zijn verplicht. Naast de vraag staat "Wat ik al weet". De
+  oefencoach vraagt niet meer zelf wie de oplossing gebruikt (dat zit nu in de minimale informatie).
+- **Ervaring en ondersteuning.** Nieuw in `tools.yaml`: `ervaring` met vier niveaus (Starter, Basis, Gevorderd,
+  Expert), de ondersteuning per niveau (meebouwen, opstartsessie, check-in, geen) en per tool het niveau waarmee je
+  zonder extra begeleiding start (Claude Code: gevorderd; Azure OpenAI: expert; HubBI: basis). Lager? Dan zegt het
+  tooladvies dat het alleen met begeleiding kan, en de adviescard toont "Begeleiding aanvragen" (e-mail aan Team DO).
+- **Tooladvies met redenen.** 2 of 3 redenen die naar de antwoorden verwijzen en waar de tool niet geschikt voor is
+  (uit de uitsluitingsregels). De ervaring telt niet mee voor de toolkeuze zelf.
+- **Adviescard: wat, waarom, hoe.** Kop met uitkomst en tool; "Waarom dit advies?" (tool en uitkomst); "Zo pak je het
+  aan" met 3 tot 5 concrete stappen uit `aanpak` in `tools.yaml` (per tool, voorwaarden als stappen, per uitkomst, en
+  de ondersteuning); "Let op" met maximaal drie risico's en wat je doet; de rest ingeklapt onder "Achtergrond". "Bekijk
+  hieronder hoe het wel kan" zonder inhoud is weg. Toetsers en beheerders zien de kaart zoals voorheen.
+- **Korte teksten zonder opvulling.** Nieuw in `teksten.yaml`: `schrijfregels` (maximaal 2 zinnen en 35 woorden,
+  verboden openingen en afsluiters). De webapp haalt verboden openingen en afsluiters uit antwoorden van de coach; de
+  prompts zijn aangescherpt; teksten in het gesprek zijn ingekort.
+- **Toetsers geven een advies.** "Advies en/of besluit" heet nu "Advies" (titel, knop en meldingen).
+
 ## adviesregels 1.0 en tools 0.9: beheerbare adviesregels voor het tooladvies
 
 - Nieuw: `adviesregels.yaml` (versie 1.0) met de positionering van de IJK Digitale Toolbox (nov. 2026): per tool de

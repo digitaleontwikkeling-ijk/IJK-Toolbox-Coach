@@ -44,7 +44,7 @@ interface DemoAdvies {
   bijgewerktOp: string;
   verlooptOp: string;
   beschrijving: string;
-  verduidelijking: { vraag: string; antwoord: string }[];
+  verduidelijking: { vraag: string; antwoord: string; punt?: string; gekozen?: string[] }[];
   tooladvies: NonNullable<WizardData["tooladvies"]>;
   antwoorden: { checks: Record<string, CheckAntwoord>; extraVragen: Record<string, boolean | "onzeker">; verdieping?: Record<string, string> };
   rodeVlaggen: Record<string, boolean | "onzeker">;

@@ -4,7 +4,7 @@
  */
 import { z } from "zod";
 import type { Content } from "../content/laad-content";
-import { MAX_VERDUIDELIJKENDE_VRAGEN } from "../domain/wizard";
+import { MAX_COACH_VRAGEN } from "../domain/wizard";
 
 const tekst = (max: number) => z.string().trim().min(1).max(max);
 
@@ -17,7 +17,7 @@ const verduidelijkendeVraag = z.union([
   z.object({ vraag: tekst(300), opties: z.array(tekst(100)).max(6).default([]) }),
 ]);
 export const verduidelijkSchema = z.object({
-  vragen: z.array(verduidelijkendeVraag).max(MAX_VERDUIDELIJKENDE_VRAGEN),
+  vragen: z.array(verduidelijkendeVraag).max(MAX_COACH_VRAGEN),
 });
 
 export function tooladviesSchema(content: Content, uitsluiten: string[] = []) {
@@ -35,6 +35,9 @@ export function tooladviesSchema(content: Content, uitsluiten: string[] = []) {
       motivatie: tekst(1000),
       aanvullend: z.array(z.object({ tool: inToolbox, rol: tekst(300) }).strip()).max(2).default([]),
       alternatieven: z.array(z.object({ tool: inToolbox, waarom_niet: tekst(300) }).strip()).max(3).default([]),
+      /** 2 of 3 redenen die naar de antwoorden van de medewerker verwijzen. */
+      redenen: z.array(tekst(300)).max(3).optional(),
+      niet_geschikt_voor: tekst(300).optional(),
     })
     .strip()
     .superRefine((a, ctx) => {
@@ -45,7 +48,7 @@ export function tooladviesSchema(content: Content, uitsluiten: string[] = []) {
       if (a.alternatieven.some((x) => x.tool === a.tool || aanvullend.includes(x.tool))) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: "een alternatief is ook de hoofdtool of een aanvullende tool" });
       }
-      const teksten = [a.doel, a.rol, a.motivatie, ...a.aanvullend.map((x) => x.rol), ...a.alternatieven.map((x) => x.waarom_niet)];
+      const teksten = [a.doel, a.rol, a.motivatie, a.niet_geschikt_voor, ...(a.redenen ?? []), ...a.aanvullend.map((x) => x.rol), ...a.alternatieven.map((x) => x.waarom_niet)];
       if (teksten.some((t) => t && claimtGoedkeuring(t))) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: "het advies presenteert de tool als goedgekeurd" });
       }

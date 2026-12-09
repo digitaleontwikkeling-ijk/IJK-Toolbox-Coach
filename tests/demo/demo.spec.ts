@@ -23,8 +23,20 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   await expect(page).toHaveURL(new RegExp(`${B}/wizard/(\\?concept=.*)?$`));
   await page.getByLabel("Jouw use case").fill("HR-gegevens van mijn afdeling wekelijks automatisch in AFAS verwerken.");
   await page.getByRole("button", { name: "Volgende →" }).click();
-  if (await page.getByRole("heading", { name: /De coach heeft nog|Ik heb nog/ }).isVisible().catch(() => false)) {
-    await page.getByRole("button", { name: "Volgende →" }).click();
+  // Eerst de vragen (één tegelijk), met "Wat ik al weet"; pas daarna het tooladvies.
+  const vraagKop = page.locator("h2").filter({ hasText: /^(Ik heb nog|Vraag \d+ van \d+)/ });
+  await expect(vraagKop.first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Wat ik al weet" })).toBeVisible();
+  for (let n = 0; n < 6 && (await vraagKop.count()); n++) {
+    const kop = await vraagKop.first().innerText();
+    const veld = page.locator('[id^="veld-verduidelijking-"]').first();
+    await veld.locator(".keuze__opties").getByText("Iets anders", { exact: true }).click();
+    await veld.locator('input[id$="-eigen"]').fill("zie beschrijving");
+    await page.getByRole("button", { name: "Volgende →" }).first().click();
+    await expect(async () => {
+      const nu = (await vraagKop.count()) ? await vraagKop.first().innerText().catch(() => "") : "";
+      expect(nu !== kop).toBe(true);
+    }).toPass();
   }
   await expect(page.getByRole("heading", { name: "HubBI", level: 3 })).toBeVisible();
   await page.getByRole("button", { name: "HubBI past, verder →" }).click();
@@ -45,7 +57,13 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeVisible();
   // In het gesprek: de tekst bij Eerst toetsen verwijst naar het chatveld eronder, zonder knop "Vraag stellen".
-  await expect(page.locator(".adviescard")).toContainText("Stel deze hieronder dan gerust!");
+  await expect(page.locator(".adviescard")).toContainText("Vragen stel je hieronder.");
+  // Wat, waarom, hoe: de redenen en 3 tot 5 concrete stappen.
+  await expect(page.locator(".adviescard").getByRole("heading", { name: "Waarom dit advies?" })).toBeVisible();
+  await expect(page.locator(".adviescard").getByRole("heading", { name: "Zo pak je het aan" })).toBeVisible();
+  const stappen = await page.locator(".adviescard ol.aanpak > li").count();
+  expect(stappen).toBeGreaterThanOrEqual(3);
+  expect(stappen).toBeLessThanOrEqual(5);
   await expect(page.getByRole("button", { name: "Vraag stellen" })).toHaveCount(0);
   const ref = (await page.locator(".adviescard__voet strong").innerText()).trim();
   expect((await new AxeBuilder({ page }).withTags(["wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);

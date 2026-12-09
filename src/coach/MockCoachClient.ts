@@ -35,20 +35,16 @@ export class MockCoachClient implements CoachClient {
         ],
       });
     }
-    if (!heeft(beschrijving, /mezelf|mij|collega|team|afdeling|organisatie|klanten/)) {
-      vragen.push({
-        vraag: "Wie gaat de oplossing gebruiken?",
-        opties: ["Alleen ik", "Mijn team of een paar collega's", "Mijn afdeling", "Heel IJK (de hele organisatie)", "Ook mensen buiten IJK, zoals klanten"],
-      });
-    }
+    // Wie het gebruikt, vraagt de wizard zelf (minimale informatie in tools.yaml): niet nog een keer.
     return { vragen };
   }
 
   /** Tooladvies op basis van de beheerde adviesregels (zie oefenToolkeuze). IJK gebruikt geen n8n. */
   async tooladvies({ beschrijving, verduidelijking, uitsluiten, adviesregels }: TooladviesInvoer) {
-    const tekst = [beschrijving, ...verduidelijking.map((v) => v.antwoord)].join(" ");
+    // De ervaring telt niet mee voor de toolkeuze zelf (die verwerkt de webapp: begeleiding, nooit de kleur).
+    const tekst = [beschrijving, ...verduidelijking.filter((v) => v.punt !== "ervaring").map((v) => v.antwoord)].join(" ");
     const regels = adviesregels ?? samenvoegen(this.content.adviesregels.regels, {}, this.content.tools.tools).regels;
-    return oefenToolkeuze(tekst, regels, this.content.tools, uitsluiten) ?? { fout: "geen tool meer over" };
+    return oefenToolkeuze(tekst, regels, this.content.tools, uitsluiten, verduidelijking) ?? { fout: "geen tool meer over" };
   }
 
   async checksVoorinvullen({ beschrijving, verduidelijking }: ChecksInvoer) {

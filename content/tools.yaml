@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.9"
+versie: "0.10"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -97,3 +97,164 @@ behoeften:
   - id: ai_model_eigen_oplossing
     omschrijving: Een AI-model gebruiken in een eigen oplossing of proces
     tools: [azure_openai]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Versie 0.10 (na de eerste test): eerst genoeg weten, dan pas tooladvies. TODO: valideren door Team DO
+# ---------------------------------------------------------------------------------------------------------------
+
+# Wat de coach minimaal moet weten voordat hij een tool adviseert. Een punt is bekend als de beschrijving het al
+# zegt (herkennen: elke groep moet een treffer hebben) of als de medewerker de vraag heeft beantwoord.
+# Wat al bekend is, wordt niet gevraagd. Ervaring wordt altijd gevraagd (bron: ervaring.niveaus).
+minimum_info:
+  - id: taak
+    naam: Taak
+    vraag: Wat moet de oplossing doen?
+    opties:
+      - Teksten, mails of documenten maken
+      - Een overzicht of dashboard maken
+      - Een vaste taak automatiseren
+      - Systemen aan elkaar koppelen
+      - Een eigen app of tool bouwen
+    herkennen:
+      - [samenvat, schrijf, mail, notulen, tekst, document, overzicht, dashboard, rapport, automatis, koppel, verwerk, app, applicatie, bouw, herinner, verstuur, zoek, analyse, controleer]
+  - id: omgeving
+    naam: Omgeving
+    vraag: Waar staan de gegevens die je nodig hebt?
+    opties:
+      - In Microsoft 365, zoals Outlook, Teams, Excel of SharePoint
+      - In AFAS
+      - In een ander systeem
+      - Nergens, het staat los
+    herkennen:
+      - [outlook, teams, excel, sharepoint, word, onedrive, planner, microsoft, m365, afas, systeem, database, testdata, lokaal, mailbox]
+  - id: resultaat
+    naam: Resultaat
+    vraag: Wat heb je als het klaar is?
+    opties:
+      - Een tekst of document
+      - Een overzicht of dashboard
+      - Een melding of mail
+      - Bijgewerkte gegevens in een systeem
+      - Een werkende app
+    herkennen:
+      - [zodat, overzicht, dashboard, rapport, document, samenvatting, melding, herinnering, mail, app, lijst, concept]
+  - id: gebruik
+    naam: Frequentie en gebruikers
+    vraag: Hoe vaak gebruik je het, en voor wie?
+    opties:
+      - Eén keer, voor mezelf
+      - Regelmatig, voor mezelf
+      - Regelmatig, voor mijn team
+      - Regelmatig, voor de afdeling of heel IJK
+    herkennen:
+      - [elke dag, dagelijks, elke week, wekelijks, maandelijks, elke maand, eenmalig, één keer, een keer, regelmatig, steeds, telkens, elk kwartaal]
+      - [mezelf, voor mij, mijn team, team, collega, afdeling, organisatie, iedereen, klanten]
+  - id: ervaring
+    naam: Ervaring
+    vraag: Hoeveel ervaring heb je met het bouwen of automatiseren van digitale oplossingen?
+    altijd_vragen: true
+
+# Ervaring en ondersteuning. Ervaring verandert nooit de kleur van het advies; wel het tooladvies (een tool die
+# meer ervaring vraagt, alleen met begeleiding) en de stappen in "Zo pak je het aan".
+ervaring:
+  # Team DO: hierheen gaat "Begeleiding aanvragen".
+  team_do:
+    naam: Team Digitale Ontwikkeling
+    email: digitaleontwikkeling@ijk.nl
+  niveaus:
+    - id: starter
+      naam: Starter
+      label: Nog geen, ik heb nog nooit iets gebouwd of geautomatiseerd
+      ondersteuning: meebouwen
+    - id: basis
+      naam: Basis
+      label: Een beetje, ik heb wel eens een flow, formule of prompt gemaakt
+      ondersteuning: opstart
+    - id: gevorderd
+      naam: Gevorderd
+      label: Redelijk veel, ik bouw zelf workflows of rapporten
+      ondersteuning: check_in
+    - id: expert
+      naam: Expert
+      label: Veel, ik programmeer of bouw apps
+      ondersteuning: geen
+  # Volgorde: van veel naar geen ondersteuning.
+  ondersteuning:
+    - id: meebouwen
+      naam: Meebouwen
+      tekst: Team DO bouwt de eerste versie samen met je.
+      stap: Vraag begeleiding aan. Team DO bouwt de eerste versie samen met je.
+    - id: opstart
+      naam: Opstartsessie
+      tekst: Team DO helpt je in één sessie op weg.
+      stap: Vraag een opstartsessie aan bij Team DO. Je krijgt in één uur de basis uitgelegd.
+    - id: check_in
+      naam: Check-in
+      tekst: Je bouwt zelf; Team DO kijkt één keer mee.
+      stap: Plan na je eerste versie een korte check-in met Team DO.
+    - id: geen
+      naam: Geen
+      tekst: Je kunt zelfstandig aan de slag.
+  # Per tool: het niveau waarmee je zonder extra begeleiding start. Lager? Dan minimaal deze ondersteuning.
+  per_tool:
+    - tool: claude_code
+      minimaal: gevorderd
+      ondersteuning_als_lager: meebouwen
+      opmerking: Claude Code vraagt ervaring met programmeren. Met jouw ervaring adviseer ik het alleen met begeleiding van Team DO.
+    - tool: azure_openai
+      minimaal: expert
+      ondersteuning_als_lager: meebouwen
+      opmerking: Azure OpenAI vraagt technische kennis. Met jouw ervaring adviseer ik het alleen met begeleiding van Team DO.
+    - tool: hubbi
+      minimaal: basis
+      ondersteuning_als_lager: opstart
+      opmerking: Voor HubBI is een opstartsessie met Team DO handig als je nog niets hebt gebouwd.
+
+# "Zo pak je het aan" op de adviescard: concrete stappen met een vaste id. De coach mag ze anders verwoorden, maar
+# voegt geen stappen toe. Bij Aan de slag met voorwaarden worden de voorwaarden zelf stappen.
+aanpak:
+  per_tool:
+    m365_copilot:
+      - { id: copilot_licentie, tekst: Vraag de licentie Copilot for Microsoft 365 aan met de knop hieronder. }
+      - { id: copilot_proberen, tekst: Probeer het eerst met een test-mail of een oefendocument zonder persoonsgegevens. }
+      - { id: copilot_controleren, tekst: Lees elke tekst van Copilot na voordat je hem verstuurt of gebruikt. }
+    copilot_workflows:
+      - { id: workflows_licentie, tekst: Vraag de licentie Copilot for Microsoft 365 aan; daarin zit Copilot workflows. }
+      - { id: workflows_klein, tekst: Bouw eerst één stap van je workflow en test die met je eigen mailbox of map. }
+      - { id: workflows_eigenaar, tekst: Noteer wie de workflow beheert als jij afwezig bent. }
+    hubbi:
+      - { id: hubbi_licentie, tekst: Vraag een HubBI-licentie aan met de knop hieronder. }
+      - { id: hubbi_testomgeving, tekst: Bouw je proces eerst in de testomgeving van HubBI, met testgegevens. }
+      - { id: hubbi_leesrechten, tekst: Gebruik de goedgekeurde koppeling met alleen de rechten die je nodig hebt. }
+    ai_flows:
+      - { id: aiflows_licentie, tekst: Vraag de AI Flows-add-on voor HubBI aan met de knop hieronder. }
+      - { id: aiflows_testomgeving, tekst: Bouw je flow eerst in de testomgeving van HubBI, met testgegevens. }
+      - { id: aiflows_controle, tekst: Laat een collega je flow testen voordat je hem aanzet. }
+    claude_code:
+      - { id: claudecode_licentie, tekst: Vraag een Claude Code-licentie aan bij Team DO met de knop hieronder. }
+      - { id: claudecode_lokaal, tekst: Bouw eerst een prototype op je eigen laptop, met testdata. }
+      - { id: claudecode_git, tekst: Zet je code in de IJK-omgeving op GitHub, zodat een collega kan meekijken. }
+    azure_openai:
+      - { id: azure_aanvragen, tekst: Vraag toegang tot Azure OpenAI aan bij Team DO. }
+      - { id: azure_testdata, tekst: Test het model eerst met testdata, nooit met echte gegevens. }
+      - { id: azure_controle, tekst: Laat een mens de uitkomsten van het model controleren. }
+  # Tool buiten de toolbox, of een tool zonder eigen stappen.
+  algemeen:
+    - { id: algemeen_testdata, tekst: Werk eerst met testgegevens en fictieve voorbeelden. }
+    - { id: algemeen_klein, tekst: Begin klein en probeer het eerst zelf uit. }
+    - { id: algemeen_eigenaar, tekst: Noteer wie de oplossing beheert als jij afwezig bent. }
+  # Per vervolgactie (uitkomst) als er geen account kan worden aangevraagd.
+  toetsing:
+    - { id: toetsing_indienen, tekst: Dien je aanvraag in met de knop hieronder. }
+    # TODO: valideren door toetsers: binnen welke termijn nemen zij contact op?
+    - { id: toetsing_contact, tekst: De toetser krijgt een melding in Teams en neemt contact met je op. }
+    - { id: toetsing_voorbereiden, tekst: Schrijf in de tussentijd op welke gegevens je nodig hebt en waarom. }
+    - { id: toetsing_wachten, tekst: Bouw nog niets met echte gegevens tot het advies van de toetser er is. }
+  alleen_vastleggen:
+    - { id: rood_alternatief, tekst: Kies voor de aanpak hierboven in plaats van je oorspronkelijke plan. }
+    - { id: rood_opnieuw, tekst: Doorloop de wizard opnieuw met de nieuwe aanpak voor een nieuw advies. }
+  alleen_vastleggen_geen_alternatief:
+    # TODO: valideren door Team DO: termijn.
+    - { id: rood_contact, tekst: Team DO neemt contact met je op om te kijken wat wel kan. }
+    - { id: rood_niet_zelf, tekst: Ga in de tussentijd niet zelf een andere tool of route zoeken. }
+    - { id: rood_opschrijven, tekst: Schrijf op welk probleem je wilt oplossen; dat helpt in het gesprek. }

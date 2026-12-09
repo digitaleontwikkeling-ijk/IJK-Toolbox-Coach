@@ -5,6 +5,7 @@
  */
 import { expect, test, type FrameLocator, type Page } from "@playwright/test";
 import { createServer, type Server } from "node:http";
+import { beantwoordFase1 } from "./hulp";
 
 const APP = "http://localhost:3103";
 let host: Server;
@@ -43,9 +44,7 @@ for (const breedte of [1000, 360]) {
     // Sessiecookie werkt cross-site (SameSite=None; Secure; Partitioned): de API's zijn bereikbaar.
     await tab.getByLabel("Jouw use case").fill("Ik wil voor mezelf een prototype bouwen met testdata.");
     await tab.getByRole("button", { name: "Volgende →" }).click();
-    if (await tab.getByRole("heading", { name: /De coach heeft nog|Ik heb nog/ }).isVisible().catch(() => false)) {
-      await tab.getByRole("button", { name: "Volgende →" }).click();
-    }
+    await beantwoordFase1(tab);
     await expect(tab.getByRole("heading", { name: /Welke tool past/ })).toBeVisible();
     await expect(tab.getByRole("heading", { name: "Claude Code", level: 3 })).toBeVisible();
     // Geen horizontaal scrollen binnen het tabblad.

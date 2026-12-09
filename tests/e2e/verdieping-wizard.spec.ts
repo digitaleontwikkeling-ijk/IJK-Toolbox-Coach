@@ -3,7 +3,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { geenRodeVlaggen, kies, kiesImpact, login, naarChecks, naarStap3, rustigeVerdieping, vinkAan } from "./hulp";
+import { beantwoordFase1, geenRodeVlaggen, kies, kiesImpact, login, naarChecks, naarStap3, rustigeVerdieping, vinkAan } from "./hulp";
 
 test("vragen verschijnen alleen als ze nodig zijn; terugzetten naar openbare gegevens haalt ze weer weg", async ({ page }) => {
   await login(page, "Testmedewerker Chris");
@@ -78,23 +78,28 @@ test("verduidelijkende vragen: meerdere antwoorden kiezen, en 'Iets anders' met 
   await expect(gegevens).toContainText("Je kunt meerdere antwoorden kiezen.");
   await vinkAan(page, "verduidelijking-0", "Interne werkinformatie, zoals werkinstructies");
   await vinkAan(page, "verduidelijking-0", "Weet ik niet zeker");
-  await vinkAan(page, "verduidelijking-1", "Mijn team of een paar collega's");
-  await vinkAan(page, "verduidelijking-1", "Iets anders");
-  const eigen = page.getByLabel("Jouw eigen antwoord op: Wie gaat de oplossing gebruiken?");
+  // De vraag over gebruik komt uit de minimale informatie (tools.yaml); de coach vraagt het niet nog een keer.
+  await expect(page.getByRole("group", { name: /Wie gaat de oplossing gebruiken/ })).toHaveCount(0);
+  await vinkAan(page, "verduidelijking-3", "Regelmatig, voor mijn team");
+  await vinkAan(page, "verduidelijking-3", "Iets anders");
+  const eigen = page.getByLabel("Jouw eigen antwoord op: Hoe vaak gebruik je het, en voor wie?");
   await expect(eigen).toBeFocused();
   await eigen.fill("Twee externe adviseurs");
 
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(r.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
 
-  // Vooruit en terug: alle keuzes en het eigen antwoord staan er nog.
+  // Zonder antwoord op de verplichte vragen geen tooladvies.
   await page.getByRole("button", { name: "Volgende →" }).click();
+  await expect(page.locator(".foutmelding")).toContainText("Zonder dit antwoord kan ik geen tool adviseren.");
+  await beantwoordFase1(page);
+  // Vooruit en terug: alle keuzes en het eigen antwoord staan er nog.
   await expect(page.getByRole("heading", { name: /Welke tool past/ })).toBeVisible();
   await page.getByRole("button", { name: "← Terug" }).click();
   await expect(page.getByLabel("Interne werkinformatie, zoals werkinstructies")).toBeChecked();
   await expect(page.getByLabel("Weet ik niet zeker")).toBeChecked();
-  await expect(page.getByLabel("Mijn team of een paar collega's")).toBeChecked();
-  await expect(page.getByLabel("Jouw eigen antwoord op: Wie gaat de oplossing gebruiken?")).toHaveValue("Twee externe adviseurs");
+  await expect(page.getByLabel("Regelmatig, voor mijn team")).toBeChecked();
+  await expect(page.getByLabel("Jouw eigen antwoord op: Hoe vaak gebruik je het, en voor wie?")).toHaveValue("Twee externe adviseurs");
 
   // De antwoorden helpen de coach bij het voorinvullen van de checks.
   await page.getByRole("button", { name: "Volgende →" }).click();
