@@ -1,6 +1,6 @@
 /** De wizard via het Hermes-protocol (nagebootste Hermes API-server). */
 import { expect, test } from "@playwright/test";
-import { geenRodeVlaggen, kies, kiesImpact, login, naarStap3, naarChecks } from "./hulp";
+import { beantwoordFase1, geenRodeVlaggen, kies, kiesImpact, login, naarStap3, naarChecks } from "./hulp";
 
 test("volledige wizard via Hermes: tooladvies, voorinvullen en uitleg", async ({ page }) => {
   await login(page, "Testmedewerker Anna");
@@ -20,6 +20,8 @@ test("Hermes faalt: de wizard valt terug op handmatig invullen en blijft bruikba
   await login(page, "Testmedewerker Bram");
   await page.getByLabel("Jouw use case").fill("Notulen van het teamoverleg laten maken #hermes-fout");
   await page.getByRole("button", { name: "Volgende →" }).click();
+  // De vragen over de minimale informatie komen uit de content (geen AI): ook zonder Hermes.
+  await beantwoordFase1(page);
   await expect(page.getByText("De coach is nu niet beschikbaar")).toBeVisible();
   await page.locator(`label[for="tool-m365_copilot"]`).click();
   await naarChecks(page, "Microsoft 365 Copilot past, verder →");

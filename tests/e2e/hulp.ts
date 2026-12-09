@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type FrameLocator, type Page } from "@playwright/test";
 
 /**
  * Inloggen. Standaard daarna naar de wizard met een nieuw, leeg idee (tests delen één database).
@@ -120,13 +120,46 @@ export async function geenRodeVlaggen(page: Page) {
 export async function naarStap3(page: Page, beschrijving: string) {
   await page.getByLabel("Jouw use case").fill(beschrijving);
   await page.getByRole("button", { name: "Volgende →" }).click();
-  // De coach kan verduidelijkende vragen stellen; die zijn niet verplicht.
-  const h = page.getByRole("heading", { name: /Welke tool past|De coach heeft nog|Ik heb nog/ });
-  await h.first().waitFor();
-  if (await page.getByRole("heading", { name: /De coach heeft nog|Ik heb nog/ }).isVisible()) {
-    await page.getByRole("button", { name: "Volgende →" }).click();
-  }
+  await beantwoordFase1(page);
   await expect(page.getByRole("heading", { name: /Welke tool past/ })).toBeVisible();
+}
+
+/** De koppen boven de vragen vóór het tooladvies (formulier en gesprek). */
+export const FASE1_VRAAGKOP = /^(De coach heeft nog|Ik heb nog|Vraag \d+ van \d+)/;
+
+/**
+ * Beantwoordt de vragen vóór het tooladvies (tools 0.10: verplicht). Een vraag zonder antwoord krijgt een eigen
+ * antwoord ("Iets anders") dat niets aan het tooladvies verandert, of het antwoord uit `antwoorden` (vraag → optie).
+ */
+export async function beantwoordFase1(page: Page | FrameLocator, antwoorden: Record<string, string> = {}) {
+  // Ook in een iframe (Teams-tabblad): dezelfde locators.
+  const scope = page as Page;
+  const kop = scope.locator("h2").filter({ hasText: FASE1_VRAAGKOP });
+  const tool = scope.getByRole("heading", { name: /Welke tool past|Mijn advies/ });
+  await expect(kop.or(tool).first()).toBeVisible();
+  for (let n = 0; n < 10 && (await kop.count()) > 0; n++) {
+    const tekst = await kop.first().innerText();
+    const velden = scope.locator('[id^="veld-verduidelijking-"]');
+    for (let i = 0; i < (await velden.count()); i++) {
+      const veld = velden.nth(i);
+      const vraag = (await veld.locator("legend").first().innerText()).trim();
+      const gewenst = Object.entries(antwoorden).find(([v]) => vraag.startsWith(v))?.[1];
+      if (gewenst) {
+        const optie = veld.locator(".keuze__opties").getByText(gewenst, { exact: true });
+        const id = await optie.getAttribute("for");
+        if (!(await scope.locator(`#${id}`).isChecked())) await optie.click();
+        continue;
+      }
+      if ((await veld.locator(".keuze__opties input:checked").count()) > 0) continue;
+      await veld.locator(".keuze__opties").getByText("Iets anders", { exact: true }).click();
+      await veld.locator('input[id$="-eigen"]').fill("zie beschrijving");
+    }
+    await scope.getByRole("button", { name: "Volgende →" }).first().click();
+    await expect(async () => {
+      const nu = (await kop.count()) ? await kop.first().innerText().catch(() => "") : "";
+      expect(nu !== tekst).toBe(true);
+    }).toPass({ timeout: 15_000 });
+  }
 }
 
 /**

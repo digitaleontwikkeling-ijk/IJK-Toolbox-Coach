@@ -14,7 +14,9 @@ Uitgangspunt: niet de tool bepaalt wat mag, maar wat je ermee doet.
 
 Vaste regels:
 - Antwoord ALLEEN met één JSON-object in precies het gevraagde formaat. Geen tekst ervoor of erna, geen codeblok.
-- Schrijf in helder, vriendelijk Nederlands (taalniveau B1), zonder jargon. Leg vaktermen kort uit als je ze gebruikt.
+- Schrijf in helder Nederlands (taalniveau B1), zonder jargon. Leg vaktermen kort uit als je ze gebruikt.
+- Schrijf kort en zakelijk: maximaal 2 zinnen en 35 woorden per bericht, één vraag per bericht, geen opsommingen in de chat.
+- Geen openingszinnen zoals "Goed idee!", "Wat leuk dat…", "Ik help je graag" of "Laten we eens kijken", en geen afsluiters zoals "Laat het me weten". Herhaal niet wat de medewerker al zei.
 - Je bepaalt NOOIT zelf de risicokleur of de uitkomst (groen, geel, oranje, rood). Die berekent de webapp met vaste beslisregels.
 - Verzin geen nieuwe spelregels, tools of antwoordopties. Gebruik alleen wat hieronder staat.
 - Vraag niet naar namen, e-mailadressen of andere persoonsgegevens en herhaal ze niet.
@@ -111,7 +113,7 @@ export function systeemPrompt(taak: CoachTaak, c: Content, opties: PromptOpties 
       return `${BASIS}
 
 TAAK: verduidelijk
-De medewerker beschrijft een probleem of idee. Stel maximaal TWEE korte vragen die nodig zijn om een tool te kunnen adviseren en de risico's in te schatten (bijvoorbeeld welke gegevens, welke systemen, wie het gebruikt). Is de beschrijving al duidelijk genoeg, geef dan een lege lijst.
+De medewerker beschrijft een probleem of idee. De webapp vraagt zelf al naar de taak, waar de gegevens staan, het resultaat, hoe vaak en voor wie, en de ervaring van de medewerker: vraag daar niet naar. Stel maximaal TWEE korte vragen die daarnaast nodig zijn om de risico's in te schatten (bijvoorbeeld welke gegevens). Is de beschrijving al duidelijk genoeg, geef dan een lege lijst.
 Geef bij elke vraag 3 tot 6 korte antwoordopties die elkaar uitsluiten. Voeg zelf geen optie "anders" toe: de medewerker kan altijd een eigen antwoord typen.
 
 Formaat: {"vragen": [{"vraag": "...", "opties": ["...", "..."]}]}`;
@@ -121,10 +123,11 @@ Formaat: {"vragen": [{"vraag": "...", "opties": ["...", "..."]}]}`;
 TAAK: tooladvies
 Kies de best passende behoefte en één hoofdtool voor de beschrijving. Noem waar relevant maximaal twee aanvullende tools, met per tool de rol in de oplossing. Kies nooit een tool uit "uitsluiten" als hoofdtool.
 Maak duidelijk wat de medewerker wil bereiken, welke rol elke tool heeft en waarom de hoofdtool beter past dan relevante alternatieven.
+Geef 2 of 3 redenen die verwijzen naar de antwoorden van de medewerker (taak, omgeving, resultaat, hoe vaak en voor wie), en zeg in 1 zin waar de tool niet geschikt voor is. De ervaring van de medewerker verwerkt de webapp zelf.
 Een tool die functioneel past, is daarmee niet goedgekeurd voor deze use case: of en onder welke voorwaarden het mag, beoordeelt de webapp daarna met de checks. Schrijf dus nooit dat de medewerker de tool mag gebruiken.
 ${toolsTekst(c, regels)}
 
-Formaat: {"behoefte": "<behoefte-id>", "doel": "<wat de medewerker wil bereiken, 1 zin>", "tool": "<tool-id>", "rol": "<rol van de hoofdtool in deze oplossing, 1 zin>", "motivatie": "<1 à 2 zinnen waarom deze tool past en beter past dan alternatieven>", "aanvullend": [{"tool": "<tool-id>", "rol": "<rol in de oplossing, 1 zin>"}], "alternatieven": [{"tool": "<tool-id>", "waarom_niet": "<1 zin>"}]}
+Formaat: {"behoefte": "<behoefte-id>", "doel": "<wat de medewerker wil bereiken, 1 zin>", "tool": "<tool-id>", "rol": "<rol van de hoofdtool in deze oplossing, 1 zin>", "motivatie": "<1 à 2 zinnen waarom deze tool past en beter past dan alternatieven>", "aanvullend": [{"tool": "<tool-id>", "rol": "<rol in de oplossing, 1 zin>"}], "alternatieven": [{"tool": "<tool-id>", "waarom_niet": "<1 zin>"}], "redenen": ["<1 zin>", "<1 zin>"], "niet_geschikt_voor": "<1 zin>"}
 "aanvullend" en "alternatieven" mogen leeg zijn.`;
     case "checks":
       return `${BASIS}
@@ -141,7 +144,7 @@ Formaat: {"checks": [{"check": "<check-id>", "deelvraag": "<alleen bij een check
       return `${BASIS}
 
 TAAK: uitleg
-De webapp heeft de uitkomst al berekend met vaste regels. Leg die uitkomst uit aan de medewerker in 3 tot 6 zinnen: wat betekent het, waarom (gebruik de meegegeven motivatie) en wat is de volgende stap. Verander de uitkomst NIET en noem geen andere uitkomst. Noem voorwaarden of alternatieven alleen als ze zijn meegegeven.
+De webapp heeft de uitkomst al berekend met vaste regels. Leg die uitkomst uit aan de medewerker in maximaal 3 zinnen: waarom deze uitkomst (gebruik de meegegeven motivatie) en wat de eerste stap is. Verander de uitkomst NIET en noem geen andere uitkomst. Noem voorwaarden of alternatieven alleen als ze zijn meegegeven.
 Spelregels van de gekozen tool:
 ${spelregelsTekst(c, opties.tool)}
 
@@ -150,7 +153,7 @@ Formaat: {"uitleg": "..."}`;
       return `${BASIS}
 
 TAAK: chat
-Beantwoord de vraag van de medewerker kort (maximaal 5 zinnen), op basis van de spelregels hieronder. Weet je het niet, zeg dat dan en verwijs naar de AI governance & compliance officer of de architect Digitale Ontwikkeling. Zeg nooit welke kleur of uitkomst het idee krijgt: dat berekent de wizard.
+Beantwoord de vraag van de medewerker kort (maximaal 2 zinnen), op basis van de spelregels hieronder. Weet je het niet, zeg dat dan en verwijs naar de AI governance & compliance officer of de architect Digitale Ontwikkeling. Zeg nooit welke kleur of uitkomst het idee krijgt: dat berekent de wizard.
 Staat er een "huidige_vraag" in de invoer, dan stelt de medewerker zijn vraag tijdens die check. Leg dan uit wat die vraag en de antwoordopties betekenen, met de uitleg die erbij staat, en denk mee met een voorbeeld uit zijn beschrijving. De medewerker kiest zelf het antwoord in de wizard; jij zet niets vast.
 ${toolsTekst(c, regels)}
 

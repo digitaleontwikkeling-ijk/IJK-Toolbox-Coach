@@ -1,6 +1,6 @@
 /** "Nieuw idee" begint altijd leeg; een onafgemaakt idee kun je bewust hervatten. */
 import { expect, test } from "@playwright/test";
-import { geenRodeVlaggen, kies, login, naarChecks } from "./hulp";
+import { beantwoordFase1, geenRodeVlaggen, kies, login, naarChecks } from "./hulp";
 
 test("Nieuw idee is leeg; onafgemaakt idee hervatten; afgerond idee komt niet terug", async ({ page }) => {
   await login(page, "Testmedewerker Chris");
@@ -25,9 +25,7 @@ test("Nieuw idee is leeg; onafgemaakt idee hervatten; afgerond idee komt niet te
 
   // Maak het idee af tot een advies.
   await page.getByRole("button", { name: "Volgende →" }).click();
-  if (await page.getByRole("heading", { name: /De coach heeft nog/ }).isVisible().catch(() => false)) {
-    await page.getByRole("button", { name: "Volgende →" }).click();
-  }
+  await beantwoordFase1(page);
   await naarChecks(page);
   await kies(page, "data", "Openbaar");
   await geenRodeVlaggen(page);

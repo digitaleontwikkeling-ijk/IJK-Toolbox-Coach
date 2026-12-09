@@ -2,6 +2,7 @@
  * Coach-taken. Elk antwoord is gevalideerd; `resultaat: null` betekent:
  * de coach is niet beschikbaar of gaf een ongeldig antwoord → handmatig invullen.
  */
+import { MAX_VERDUIDELIJKENDE_VRAGEN } from "@/domain/wizard";
 import { z } from "zod";
 import { haalEigenAdvies } from "@/db/adviezen";
 import { body, nietGevonden, route, vereisUuid } from "@/lib/api";
@@ -12,7 +13,10 @@ import { nooitHoofdtool } from "@/domain/adviesregels";
 import { actieveAdviesregels } from "@/lib/adviesregels";
 
 const beschrijving = z.string().trim().min(1).max(4000);
-const verduidelijking = z.array(z.object({ vraag: z.string().max(500), antwoord: z.string().max(1000) })).max(2).default([]);
+const verduidelijking = z
+  .array(z.object({ vraag: z.string().max(500), antwoord: z.string().max(1000), punt: z.string().regex(/^[a-z0-9_]+$/).max(64).optional() }))
+  .max(MAX_VERDUIDELIJKENDE_VRAGEN)
+  .default([]);
 const toolId = z.string().regex(/^[a-z0-9_]+$/).max(64);
 
 export const POST = route<{ taak: string }>(["medewerker"], async ({ req, gebruiker, params }) => {

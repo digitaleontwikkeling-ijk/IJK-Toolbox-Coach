@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Keuze } from "../Keuze";
 import type { StapProps } from "./types";
+import { WatIkWeet } from "./WatIkWeet";
 
 const ANDERS = "anders";
 
@@ -90,7 +91,8 @@ export function Stap1({ content, data, wijzig, fout }: StapProps & { fout: strin
 
       {data.verduidelijking.length > 0 && (
         <section aria-labelledby="verduidelijking-titel">
-          <h2 id="verduidelijking-titel">De coach heeft nog {data.verduidelijking.length === 1 ? "een vraag" : "twee vragen"}</h2>
+          <h2 id="verduidelijking-titel">De coach heeft nog {data.verduidelijking.length === 1 ? "een vraag" : `${data.verduidelijking.length} vragen`}</h2>
+          <WatIkWeet content={content} data={data} />
           {data.verduidelijking.map((v, i) => (
             <Verduidelijking
               key={i}

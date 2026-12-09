@@ -15,6 +15,7 @@ import { geldigeLink } from "@/domain/wizard";
 import { Beoordelingen, BeoordelingenKort } from "./Beoordelingen";
 import { kleurToelichting } from "@/domain/toelichting";
 import { ToolIcoon } from "./ToolIcoon";
+import { aanpakStappen, begeleidingNodig, ervaringUit, letOpPunten, ondersteuningVoor } from "@/domain/fase1";
 import { datum, kleurVan, toetserNaam, toolWeergave, type AdviesDto, type ContentDto } from "./client";
 
 interface Props {
@@ -87,6 +88,32 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
   const inzage = weergave === "inzage";
   // Toetsers en beheerders: "Waarom deze kleur?" in zinnen (uit de beslisregels; anders de korte motivatie).
   const toelichting = inzage ? kleurToelichting(r, advies) : null;
+  // Wat, waarom, hoe (v0.2): ondersteuning uit de ervaring (nooit de kleur), stappen en risico's uit de content.
+  const ervaring = advies.tooladvies.ervaring ?? ervaringUit(content.tools, advies.verduidelijking);
+  const ondersteuning = kleur.vervolgactie === "alleen_vastleggen" ? null : ondersteuningVoor(content.tools, ervaring, advies.tooladvies.tool);
+  const stappen = aanpakStappen(content.tools, {
+    vervolgactie: kleur.vervolgactie,
+    tool: advies.tooladvies.tool,
+    voorwaarden: advies.voorwaarden,
+    alternatieven: advies.alternatieven,
+    ondersteuning,
+  });
+  const letOp = letOpPunten(r, advies.antwoorden.checks);
+  const ta = t.aanpak;
+  const begeleiding =
+    begeleidingNodig(ondersteuning) && weergave === "medewerker" && typeof window !== "undefined"
+      ? `mailto:${content.tools.ervaring.team_do.email}?subject=${encodeURIComponent(
+          ta.begeleiding_onderwerp.replace("{tool}", tool).replace("{referentie}", advies.referentie),
+        )}&body=${encodeURIComponent(
+          ta.begeleiding_tekst
+            .replace("{tool}", tool)
+            .replace("{ondersteuning}", ondersteuning!.naam.toLowerCase())
+            .replace("{uitkomst}", kleur.uitkomst)
+            .replace("{referentie}", advies.referentie)
+            .replace("{link}", `${window.location.origin}${volledigPad(adviesPad(advies.id))}`),
+        )}`
+      : null;
+  const redenen = advies.tooladvies.redenen?.length ? advies.tooladvies.redenen.slice(0, 2) : advies.tooladvies.motivatie ? [advies.tooladvies.motivatie] : [];
 
   const antwoordenTabel = (
         <section>
@@ -165,10 +192,63 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
         <div>
           <div className="adviescard__kleur">Uitkomst: {kleur.id}</div>
           <h2 id="advies-kop" ref={kopRef} tabIndex={-1}>{kleur.uitkomst}</h2>
+          {compact && <p className="adviescard__tool">met {tool}</p>}
         </div>
       </div>
 
       <div className="adviescard__inhoud">
+        {compact && (
+          <>
+            <section>
+              <h3>{ta.waarom_titel}</h3>
+              {redenen.length > 0 && (
+                <p>
+                  <ToolIcoon content={content} tool={advies.tooladvies.tool} />
+                  <strong>{ta.waarom_tool.replace("{tool}", tool)}</strong> {redenen.join(" ")}
+                </p>
+              )}
+              <p><strong>{ta.waarom_kleur}</strong> {advies.motivatie}</p>
+              {(advies.tooladvies.aanvullend?.length ?? 0) > 0 && (
+                <ul className="tool-aanvullend" aria-label={content.teksten.tooladvies.aanvullend_titel}>
+                  {advies.tooladvies.aanvullend!.map((a) => (
+                    <li key={a.tool}>
+                      <ToolIcoon content={content} tool={a.tool} /> <strong>{content.tools.tools.find((x) => x.id === a.tool)?.naam ?? a.tool}</strong>
+                      {` · ${content.tools.tools.find((x) => x.id === a.tool)?.rol ?? ""}`}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {link && (
+                <p className="hulptekst" style={{ margin: 0, overflowWrap: "anywhere" }}>
+                  Link: <a href={link} rel="noopener noreferrer nofollow" target="_blank">{link}</a>
+                </p>
+              )}
+            </section>
+
+            <section>
+              <h3>{ta.stappen_titel}</h3>
+              <ol className="aanpak">{stappen.map((st) => <li key={st.id} data-stap={st.id}>{st.tekst}</li>)}</ol>
+              {ondersteuning && ondersteuning.id !== "geen" && (
+                <p className="hulptekst" style={{ margin: 0 }}>
+                  {ta.ondersteuning.replace("{naam}", ondersteuning.naam).replace("{tekst}", ondersteuning.tekst)}
+                </p>
+              )}
+            </section>
+
+            {letOp.length > 0 && (
+              <section>
+                <h3>{ta.let_op_titel}</h3>
+                <ul className="let-op">
+                  {letOp.map((l) => (
+                    <li key={l.id}><strong>{l.risico}.</strong> {ta.maatregel} {l.maatregel}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
+        )}
+
+        {!compact && (
         <section>
           <h3>Tooladvies</h3>
           <p><ToolIcoon content={content} tool={advies.tooladvies.tool} /><strong>{tool}</strong>{!compact && advies.tooladvies.motivatie ? ` — ${advies.tooladvies.motivatie}` : ""}</p>
@@ -188,7 +268,9 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
             </p>
           )}
         </section>
+        )}
 
+        {!compact && (
         <section>
           <h3>Waarom deze kleur?</h3>
           {toelichting ? (
@@ -199,41 +281,31 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
           ) : (
             <p>{advies.motivatie}</p>
           )}
-          {/* In het gesprek zei de coach dit al; toetsers kennen de werking. */}
-          {!ikVorm && !inzage && (
-            <p className="hulptekst" style={{ margin: 0 }}>
-              {t.hoe_werkt_het.kleur_hint} <HoeWerktHetLink tekst={t.hoe_werkt_het.link} href={hoeWerktHetHref()} />
-            </p>
-          )}
         </section>
+        )}
 
-        {advies.voorwaarden.length > 0 && (
+        {!compact && advies.voorwaarden.length > 0 && (
           <section>
             <h3>Voorwaarden</h3>
             <ul>{advies.voorwaarden.map((v) => <li key={v}>{v}</li>)}</ul>
           </section>
         )}
 
-        {extraRegelen.length > 0 && (
+        {!compact && extraRegelen.length > 0 && (
           <section>
             <h3>{inzage ? t.adviescard.extra_regelen_toetser : t.extra_regelen_titel}</h3>
             <ul>{extraRegelen.map((e) => <li key={e.id}>{e.naam}: {e.tekst}</li>)}</ul>
           </section>
         )}
 
-        {advies.alternatieven.length > 0 && (
+        {!compact && advies.alternatieven.length > 0 && (
           <section>
             <h3>Zo kan het wel</h3>
             <ul>{advies.alternatieven.map((a) => <li key={a}>{a}</li>)}</ul>
           </section>
         )}
 
-        {compact ? (
-          <section>
-            <h3>{t.adviescard.beoordelingen_titel}</h3>
-            <BeoordelingenKort advies={advies} content={content} />
-          </section>
-        ) : (
+        {!compact && (
           <section className="beoordelingen">
             <h3>{t.adviescard.beoordelingen_toetser}</h3>
             <p className="hulptekst" style={{ marginTop: 0 }}>{t.adviescard.beoordelingen_toetser_intro}</p>
@@ -317,6 +389,9 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
                 {contactOpnieuw ? t.contact_opnieuw.knop : actie!.knop.replace("{tool}", tool)}
               </button>
             )}
+            {begeleiding && (
+              <a className="knop knop--secundair" href={begeleiding}>{ta.begeleiding_knop}</a>
+            )}
             {klaar && onAfronden && (
               <button type="button" className="knop" onClick={onAfronden}>{t.afronden.knop}</button>
             )}
@@ -332,8 +407,21 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
 
         {compact && (
           <details className="adviescard__meer">
-            <summary>{t.adviescard.meer_over_advies}</summary>
+            <summary>{ta.achtergrond}</summary>
             <div className="adviescard__meer-inhoud">
+              <h3>{t.adviescard.beoordelingen_titel}</h3>
+              <BeoordelingenKort advies={advies} content={content} />
+              {!ikVorm && (
+                <p className="hulptekst">
+                  {t.hoe_werkt_het.kleur_hint} <HoeWerktHetLink tekst={t.hoe_werkt_het.link} href={hoeWerktHetHref()} />
+                </p>
+              )}
+              {extraRegelen.length > letOp.length && (
+                <>
+                  <h3>{t.extra_regelen_titel}</h3>
+                  <ul>{extraRegelen.map((e) => <li key={e.id}>{e.naam}: {e.tekst}</li>)}</ul>
+                </>
+              )}
               <Beoordelingen advies={advies} content={content} />
               {antwoordenTabel}
               <p className="disclaimer">{t.disclaimer}</p>

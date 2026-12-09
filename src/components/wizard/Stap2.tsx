@@ -7,6 +7,7 @@ import { Spelregels } from "../Spelregels";
 import { ToolIcoon } from "../ToolIcoon";
 import { toolNaam } from "../client";
 import type { StapProps } from "./types";
+import { ervaringUit, ondersteuningVoor } from "@/domain/fase1";
 
 interface Props extends StapProps {
   coachNietBeschikbaar: boolean;
@@ -62,7 +63,24 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
           )}
           <h3 className="tool-naam"><ToolIcoon content={content} tool={advies.tool} groot />{toolNaam(content, advies.tool)}</h3>
           <p className="tool-rol">{rolLabel(advies.tool)}{advies.rol ? ` · ${advies.rol}` : ""}</p>
-          {advies.motivatie && <p>{advies.motivatie}</p>}
+          {(advies.redenen?.length ?? 0) > 0 ? (
+            <div className="tool-redenen">
+              <h4>{content.teksten.fase1.waarom_titel}</h4>
+              <ul>{advies.redenen!.map((r) => <li key={r}>{r}</li>)}</ul>
+            </div>
+          ) : (
+            advies.motivatie && <p>{advies.motivatie}</p>
+          )}
+          {advies.niet_geschikt_voor && (
+            <p><strong>{content.teksten.fase1.niet_geschikt}</strong> {advies.niet_geschikt_voor}</p>
+          )}
+          {(() => {
+            // Vraagt de tool meer ervaring dan je hebt? Dan alleen met begeleiding (verandert de kleur niet).
+            const o = ondersteuningVoor(content.tools, ervaringUit(content.tools, data.verduidelijking), advies.tool);
+            return o?.opmerking ? (
+              <p className="tool-begeleiding"><strong>{content.teksten.fase1.begeleiding_titel}:</strong> {o.opmerking}</p>
+            ) : null;
+          })()}
           {(advies.aanvullend?.length ?? 0) > 0 && (
             <div className="tool-aanvullend">
               <h4>{ta.aanvullend_titel}</h4>

@@ -111,7 +111,7 @@ describe("schema vangt fouten in de content", () => {
 describe("beheer van de tools (tools 0.7)", () => {
   const beheer = (id: string) => content.tools.tools.find((t) => t.id === id)?.beheer;
   it("per tool wie het beheert en waar je een licentie of account aanvraagt", () => {
-    expect(content.tools.versie).toBe("0.9");
+    expect(content.tools.versie).toBe("0.10");
     expect(beheer("m365_copilot")).toMatchObject({ naam: "ICT Driessen Groep", email: "ict@driessengroep.nl" });
     expect(beheer("copilot_workflows")).toMatchObject({ naam: "ICT Driessen Groep", email: "ict@driessengroep.nl" });
     expect(beheer("hubbi")).toMatchObject({ naam: "HR tech (IJK)", email: "info@hubbi.nl" });

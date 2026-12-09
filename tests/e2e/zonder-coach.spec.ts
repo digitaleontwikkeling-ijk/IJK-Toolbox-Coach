@@ -1,11 +1,13 @@
 /** De app moet volledig bruikbaar blijven zonder AI (COACH_MODUS=uit). */
 import { expect, test } from "@playwright/test";
-import { geenRodeVlaggen, kies, kiesImpact, login, naarChecks } from "./hulp";
+import { beantwoordFase1, geenRodeVlaggen, kies, kiesImpact, login, naarChecks } from "./hulp";
 
 test("zonder coach: alles handmatig invullen geeft een advies", async ({ page }) => {
   await login(page, "Testmedewerker Chris");
   await page.getByLabel("Jouw use case").fill("Notulen van het teamoverleg automatisch laten maken.");
   await page.getByRole("button", { name: "Volgende →" }).click();
+  // De vragen vóór het tooladvies komen uit de content: ook zonder coach.
+  await beantwoordFase1(page);
 
   await expect(page.getByText("De coach is nu niet beschikbaar")).toBeVisible();
   await page.locator(`label[for="tool-m365_copilot"]`).click();

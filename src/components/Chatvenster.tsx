@@ -38,7 +38,7 @@ export function Chatvenster({ berichten, bezig, onVerstuur, uitlegLink }: Props)
           <HoeWerktHetLink tekst={uitlegLink} href={hoeWerktHetHref()} />
         </p>
       )}
-      <ol className="chat__berichten" ref={lijst} aria-live="polite" aria-relevant="additions">
+      <ol className="chat__berichten" ref={lijst} aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label="Berichten">
         {berichten.length === 0 && (
           <li className="chat__bericht chat__bericht--coach">
             <span className="chat__wie">Coach</span>

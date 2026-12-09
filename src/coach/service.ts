@@ -3,6 +3,7 @@
  * ongeldig antwoord geeft elke functie `null`: de wizard valt dan terug op
  * handmatig invullen. De app werkt dus ook volledig zonder AI.
  */
+import { zonderOpvulling } from "./schrijfregels";
 import type { Content } from "../content/laad-content";
 import { HermesCoachClient, type HermesInstellingen } from "./HermesCoachClient";
 import { MockCoachClient } from "./MockCoachClient";
@@ -115,12 +116,13 @@ export class CoachService {
       console.warn('Coach-taak "uitleg": noemt een andere uitkomst dan berekend, geweigerd.');
       return null;
     }
-    return uitleg;
+    return zonderOpvulling(uitleg, this.content.teksten.schrijfregels);
   }
 
   async chat(invoer: ChatInvoer, ctx: CoachContext) {
     const ruw = await this.vraag("chat", (c) => c.chat(invoer, ctx));
-    return this.valideer("chat", chatSchema, ruw)?.antwoord ?? null;
+    const antwoord = this.valideer("chat", chatSchema, ruw)?.antwoord ?? null;
+    return antwoord ? zonderOpvulling(antwoord, this.content.teksten.schrijfregels) : null;
   }
 }
 

@@ -1,0 +1,178 @@
+/**
+ * Fase 1 (tools 0.10): eerst genoeg weten, dan pas tooladvies. Pure functies, zonder AI.
+ *
+ * - Welke punten uit `minimum_info` zijn al bekend (uit de beschrijving of uit een antwoord)? REUSE → ASK:
+ *   wat de beschrijving al zegt, wordt niet gevraagd.
+ * - Welke vragen stelt de wizard daarom nog (ervaring altijd)?
+ * - Welk ervaringsniveau en welke ondersteuning horen bij het antwoord en de tool? Ervaring verandert nooit de kleur.
+ * - Welke stappen staan er in "Zo pak je het aan", en welke punten onder "Let op"?
+ */
+import type { Regelset, ToolsConfig } from "./content-schema";
+
+/** Komt het trefwoord voor? Korte woorden (3 tekens of minder) alleen als heel woord. */
+export function komtVoor(tekst: string, woord: string): boolean {
+  const t = tekst.toLowerCase();
+  const w = woord.toLowerCase();
+  if (w.length > 3) return t.includes(w);
+  return new RegExp(`(^|[^\\p{L}\\p{N}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^\\p{L}\\p{N}])`, "u").test(t);
+}
+
+export interface VerduidelijkingItem {
+  vraag: string;
+  antwoord: string;
+  opties?: string[];
+  gekozen?: string[];
+  punt?: string;
+}
+
+export interface Punt {
+  id: string;
+  naam: string;
+  bekend: boolean;
+  /** Waar het vandaan komt: de beschrijving, een antwoord, of (nog) nergens. */
+  bron: "beschrijving" | "antwoord" | null;
+}
+
+/** Zegt de beschrijving dit punt al? Elke groep trefwoorden moet een treffer hebben. */
+export function inBeschrijving(p: ToolsConfig["minimum_info"][number], beschrijving: string): boolean {
+  if (p.altijd_vragen || p.herkennen.length === 0) return false;
+  return p.herkennen.every((groep) => groep.some((w) => komtVoor(beschrijving, w)));
+}
+
+/** De checklist "Wat we al weten". */
+export function punten(tools: ToolsConfig, beschrijving: string, verduidelijking: VerduidelijkingItem[]): Punt[] {
+  return tools.minimum_info.map((p) => {
+    if (verduidelijking.some((v) => v.punt === p.id && v.antwoord.trim())) return { id: p.id, naam: p.naam, bekend: true, bron: "antwoord" };
+    if (inBeschrijving(p, beschrijving)) return { id: p.id, naam: p.naam, bekend: true, bron: "beschrijving" };
+    return { id: p.id, naam: p.naam, bekend: false, bron: null };
+  });
+}
+
+/** Zijn alle punten bekend? Pas dan geeft de coach een tooladvies. */
+export function genoegVoorTooladvies(tools: ToolsConfig, beschrijving: string, verduidelijking: VerduidelijkingItem[]): boolean {
+  return punten(tools, beschrijving, verduidelijking).every((p) => p.bekend);
+}
+
+/** De vragen voor de punten die de beschrijving nog niet zegt (ervaring altijd), in de volgorde van de content. */
+export function vragenVoorPunten(tools: ToolsConfig, beschrijving: string): { vraag: string; opties: string[]; punt: string }[] {
+  return tools.minimum_info
+    .filter((p) => !inBeschrijving(p, beschrijving))
+    .map((p) => ({
+      vraag: p.vraag,
+      opties: p.id === "ervaring" ? tools.ervaring.niveaus.map((n) => n.label) : p.opties,
+      punt: p.id,
+    }));
+}
+
+/** Het ervaringsniveau uit het antwoord op de ervaringsvraag, of null (niet beantwoord of een eigen antwoord). */
+export function ervaringUit(tools: ToolsConfig, verduidelijking: VerduidelijkingItem[]): string | null {
+  const v = verduidelijking.find((x) => x.punt === "ervaring");
+  if (!v) return null;
+  const gekozen = v.gekozen?.length ? v.gekozen : [v.antwoord];
+  // Bij meer dan één gekozen niveau telt het laagste (de meeste ondersteuning).
+  const ids = tools.ervaring.niveaus.filter((n) => gekozen.includes(n.label)).map((n) => n.id);
+  return ids[0] ?? null;
+}
+
+export interface Ondersteuning {
+  id: string;
+  naam: string;
+  tekst: string;
+  stap?: string;
+  /** Vraagt de tool meer ervaring dan de medewerker heeft? Dan deze uitleg bij het tooladvies. */
+  opmerking?: string;
+}
+
+/**
+ * De ondersteuning bij een ervaringsniveau en een tool. Vraagt de tool een hoger niveau, dan minimaal de
+ * ondersteuning uit `per_tool` (de zwaarste van de twee). Geen niveau bekend: null.
+ */
+export function ondersteuningVoor(tools: ToolsConfig, ervaring: string | null | undefined, tool: string): Ondersteuning | null {
+  const e = tools.ervaring;
+  const niveau = e.niveaus.findIndex((n) => n.id === ervaring);
+  if (niveau < 0) return null;
+  const volgorde = e.ondersteuning.map((o) => o.id);
+  let id = e.niveaus[niveau]!.ondersteuning;
+  const eis = e.per_tool.find((p) => p.tool === tool);
+  const lager = eis ? niveau < e.niveaus.findIndex((n) => n.id === eis.minimaal) : false;
+  if (eis && lager && volgorde.indexOf(eis.ondersteuning_als_lager) < volgorde.indexOf(id)) id = eis.ondersteuning_als_lager;
+  const o = e.ondersteuning.find((x) => x.id === id)!;
+  return { id: o.id, naam: o.naam, tekst: o.tekst, ...(o.stap ? { stap: o.stap } : {}), ...(eis && lager ? { opmerking: eis.opmerking } : {}) };
+}
+
+/** Is begeleiding van Team DO nodig (meebouwen of opstart)? Dan toont de adviescard "Begeleiding aanvragen". */
+export function begeleidingNodig(o: Ondersteuning | null): boolean {
+  return o?.id === "meebouwen" || o?.id === "opstart";
+}
+
+export interface AanpakStap {
+  id: string;
+  tekst: string;
+}
+
+export const MIN_STAPPEN = 3;
+export const MAX_STAPPEN = 5;
+
+/**
+ * "Zo pak je het aan": 3 tot 5 concrete stappen, uit de content (geen vrije tekst van de coach).
+ * - Direct aan de slag: de stappen van de tool.
+ * - Met voorwaarden: elke voorwaarde wordt een stap, aangevuld met de stappen van de tool.
+ * - Eerst toetsen: wat er nu gebeurt en wat je al kunt doen.
+ * - Niet op deze manier: het alternatief als plan, of Team DO neemt contact op.
+ * Begeleiding (meebouwen, opstart, check-in) komt er als stap bij, behalve bij Niet op deze manier.
+ */
+export function aanpakStappen(
+  tools: ToolsConfig,
+  invoer: { vervolgactie: string; tool: string; voorwaarden: string[]; alternatieven: string[]; ondersteuning: Ondersteuning | null },
+): AanpakStap[] {
+  const a = tools.aanpak;
+  const vanTool = a.per_tool[invoer.tool] ?? a.algemeen;
+  const steun = invoer.ondersteuning?.stap ? [{ id: `ondersteuning_${invoer.ondersteuning.id}`, tekst: invoer.ondersteuning.stap }] : [];
+  let stappen: AanpakStap[];
+  switch (invoer.vervolgactie) {
+    case "accountaanvraag":
+      stappen = [vanTool[0]!, ...steun, ...vanTool.slice(1)];
+      break;
+    case "accountaanvraag_met_voorwaarden":
+      stappen = [
+        vanTool[0]!,
+        ...steun,
+        ...invoer.voorwaarden.map((v, i) => ({ id: `voorwaarde_${i + 1}`, tekst: v })),
+        ...vanTool.slice(1),
+      ];
+      break;
+    case "toetsing":
+      stappen = [...a.toetsing.slice(0, 2), ...steun, ...a.toetsing.slice(2)];
+      break;
+    default:
+      stappen = invoer.alternatieven.length
+        ? [...invoer.alternatieven.map((x, i) => ({ id: `alternatief_${i + 1}`, tekst: x })), ...a.alleen_vastleggen]
+        : [...a.alleen_vastleggen_geen_alternatief];
+  }
+  // Dubbele teksten eruit, maximaal vijf; te weinig? Aanvullen met de algemene stappen.
+  const uniek = stappen.filter((s, i) => stappen.findIndex((x) => x.tekst === s.tekst) === i);
+  for (const s of a.algemeen) if (uniek.length < MIN_STAPPEN && !uniek.some((x) => x.id === s.id)) uniek.push(s);
+  return uniek.slice(0, MAX_STAPPEN);
+}
+
+export interface LetOp {
+  id: string;
+  risico: string;
+  maatregel: string;
+}
+
+/**
+ * "Let op": maximaal drie risico's, elk met een maatregel. Uit de gekozen antwoorden waar de regelset iets bij
+ * zegt wat je extra moet regelen (bijvoorbeeld bij Afhankelijkheid). Geen risico's: een lege lijst (dan geen kop).
+ */
+export function letOpPunten(regelset: Regelset, checks: Record<string, unknown>): LetOp[] {
+  const lijst = (v: unknown): string[] =>
+    typeof v === "string" ? [v] : Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+  return regelset.checks
+    .flatMap((c) =>
+      c.antwoorden
+        .filter((a) => a.extra_regelen && lijst(checks[c.id]).includes(a.id))
+        .map((a) => ({ id: `${c.id}.${a.id}`, risico: `${c.naam}: ${a.kort ?? a.label}`, maatregel: a.extra_regelen! })),
+    )
+    .slice(0, 3);
+}

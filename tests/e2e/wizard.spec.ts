@@ -139,7 +139,9 @@ test("rode vlag: Niet op deze manier, met alternatief en zonder aanvraagknop", a
   await expect(card).toContainText("een oplossing met echte gegevens die zonder toetsing openstaat");
   await expect(card).toContainText("Eerst toetsen, dan pas delen.");
   await expect(card).not.toContainText("Rode vlag");
-  await expect(card).toContainText("Zo kan het wel");
+  // Het alternatief staat als plan bij "Zo pak je het aan".
+  await expect(card.getByRole("heading", { name: "Zo pak je het aan" })).toBeVisible();
+  await expect(card.locator("ol.aanpak")).toContainText("Eerst toetsen, dan pas delen.");
   await expect(card.getByRole("button", { name: /Account aanvragen|Aanvraag indienen/ })).toHaveCount(0);
 
   // Ook hier kun je afronden: het gesprek wordt opgeruimd, het advies blijft in het register.
@@ -171,8 +173,8 @@ test("meerdere antwoorden: collega's én klanten bij Gebruikers → de hoogste k
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("Extern/klanten (Gebruikers).");
-  // Beide gekozen antwoorden staan op de adviescard (onder "Meer over dit advies").
-  await card.getByText(/^Meer over dit advies/).click();
+  // Beide gekozen antwoorden staan op de adviescard (onder "Achtergrond").
+  await card.getByText(/^Achtergrond/).click();
   const rij = card.getByRole("row", { name: /3\. Gebruikers/ });
   await expect(rij).toContainText("Collega's");
   await expect(rij).toContainText("Extern/klanten");

@@ -7,7 +7,10 @@ import { z } from "zod";
 const kort = z.string().trim().max(500);
 const id = z.string().regex(/^[a-z0-9_]+$/).max(64);
 
-export const MAX_VERDUIDELIJKENDE_VRAGEN = 2;
+/** Vragen vóór het tooladvies: de minimale informatie (tools.yaml) plus die van de coach, één tegelijk. */
+export const MAX_VERDUIDELIJKENDE_VRAGEN = 5;
+/** Vragen die de coach zelf mag toevoegen. */
+export const MAX_COACH_VRAGEN = 2;
 
 export const chatBerichtSchema = z.object({
   rol: z.enum(["coach", "medewerker"]),
@@ -46,6 +49,12 @@ export const tooladviesSchema = z.object({
   aanvullend: z.array(z.object({ tool: id, rol: z.string().max(300) })).max(2).optional(),
   /** Afgewogen alternatieven en waarom die minder passen. */
   alternatieven: z.array(z.object({ tool: id, waarom_niet: z.string().max(300) })).max(3).optional(),
+  /** Waarom deze tool: 2 of 3 redenen die naar de antwoorden verwijzen (tools 0.10). */
+  redenen: z.array(z.string().max(300)).max(3).optional(),
+  /** Waar de tool niet geschikt voor is. */
+  niet_geschikt_voor: z.string().max(300).optional(),
+  /** Ervaringsniveau van de medewerker (id uit tools.yaml). Verandert de kleur nooit. */
+  ervaring: id.optional(),
   /** Versie van de adviesregels bij dit advies (adviesregels.yaml + aantal beheerwijzigingen). */
   regelsversie: z.string().max(40).optional(),
   /** Kwam het advies van de coach, of koos de medewerker zelf? */
@@ -73,6 +82,8 @@ export const wizardDataSchema = z.object({
         /** Gekozen opties (meerdere mogelijk) en een eigen antwoord ("Iets anders"). `antwoord` = beide samen. */
         gekozen: z.array(z.string().trim().max(100)).max(6).default([]),
         eigen: z.string().max(500).default(""),
+        /** Bij een vraag over de minimale informatie: het punt (tools.yaml). Die vragen zijn verplicht. */
+        punt: id.optional(),
       }),
     )
     .max(MAX_VERDUIDELIJKENDE_VRAGEN)

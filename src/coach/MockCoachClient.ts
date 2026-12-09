@@ -35,20 +35,16 @@ export class MockCoachClient implements CoachClient {
         ],
       });
     }
-    if (!heeft(beschrijving, /mezelf|mij|collega|team|afdeling|organisatie|klanten/)) {
-      vragen.push({
-        vraag: "Wie gaat de oplossing gebruiken?",
-        opties: ["Alleen ik", "Mijn team of een paar collega's", "Mijn afdeling", "Heel IJK (de hele organisatie)", "Ook mensen buiten IJK, zoals klanten"],
-      });
-    }
+    // Wie het gebruikt, vraagt de wizard zelf (minimale informatie in tools.yaml): niet nog een keer.
     return { vragen };
   }
 
   /** Tooladvies op basis van de beheerde adviesregels (zie oefenToolkeuze). IJK gebruikt geen n8n. */
   async tooladvies({ beschrijving, verduidelijking, uitsluiten, adviesregels }: TooladviesInvoer) {
-    const tekst = [beschrijving, ...verduidelijking.map((v) => v.antwoord)].join(" ");
+    // De ervaring telt niet mee voor de toolkeuze zelf (die verwerkt de webapp: begeleiding, nooit de kleur).
+    const tekst = [beschrijving, ...verduidelijking.filter((v) => v.punt !== "ervaring").map((v) => v.antwoord)].join(" ");
     const regels = adviesregels ?? samenvoegen(this.content.adviesregels.regels, {}, this.content.tools.tools).regels;
-    return oefenToolkeuze(tekst, regels, this.content.tools, uitsluiten) ?? { fout: "geen tool meer over" };
+    return oefenToolkeuze(tekst, regels, this.content.tools, uitsluiten, verduidelijking) ?? { fout: "geen tool meer over" };
   }
 
   async checksVoorinvullen({ beschrijving, verduidelijking }: ChecksInvoer) {
@@ -117,16 +113,9 @@ export class MockCoachClient implements CoachClient {
     return { checks };
   }
 
-  async uitleg({ uitkomst, tool }: UitlegInvoer) {
-    const naam = this.content.tools.tools.find((t) => t.id === tool)?.naam ?? tool;
-    const delen = [
-      `Je advies is "${uitkomst.uitkomst}".`,
-      `Waarom? ${uitkomst.motivatie}`,
-      uitkomst.voorwaarden.length ? `Je kunt met ${naam} aan de slag als je je aan de voorwaarden houdt.` : "",
-      uitkomst.toetsers.length ? "Een toetser kijkt eerst met je mee voordat je verder gaat." : "",
-      uitkomst.alternatieven.length ? `Zo kan het wel: ${uitkomst.alternatieven.join(" ")}` : "",
-    ];
-    return { uitleg: delen.filter(Boolean).join(" ") };
+  /** Kort: de uitkomst en waarom (maximaal 2 zinnen). De stappen staan op de adviescard. */
+  async uitleg({ uitkomst }: UitlegInvoer) {
+    return { uitleg: `Je advies is "${uitkomst.uitkomst}". ${uitkomst.motivatie}` };
   }
 
   async chat({ vraag, tool, onderwerp }: ChatInvoer) {

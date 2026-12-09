@@ -295,3 +295,21 @@ hoofdtool, met waar relevant aanvullende tools en hun rol (bijvoorbeeld HubBI, m
   TODO: valideren door toetsers: HubBI gaat bij AFAS ook vóór Microsoft 365 Copilot (interpretatie).
 - **Nog niet gedaan.** Versies vergelijken naast elkaar, een vier-ogenprincipe voor wijzigingen, en het beheren van de
   vaste gegevens per tool (`tools.yaml`: naam, rol, beheer) in het scherm.
+
+## 22. Versie 0.2 na de eerste test: eerst genoeg weten, wat-waarom-hoe
+
+Feedback uit de eerste test: te veel opvultekst, te snel een tooladvies (na twee antwoorden), geen aandacht voor
+ervaring en ondersteuning, en een advies zonder "waarom" en "hoe". Keuzes:
+
+- **Minimale informatie vóór het tooladvies** (`tools.yaml` → `minimum_info`, logica in `src/domain/fase1.ts`).
+  Een punt is bekend als de beschrijving het zegt (trefwoordgroepen) of als de vraag is beantwoord. Alleen de open
+  punten worden gevraagd, ervaring altijd. De vragen van de coach komen ervoor (maximaal 5 vragen samen); de vragen
+  over de minimale informatie zijn verplicht. In het gesprek één vraag tegelijk, met "Wat ik al weet" ernaast.
+- **Ervaring verandert nooit de kleur.** `beslisInvoerUit` kent de ervaring niet. De ervaring bepaalt alleen de
+  ondersteuning (`ondersteuningVoor`) en daarmee een stap in "Zo pak je het aan" en de knop "Begeleiding aanvragen"
+  (meebouwen of opstart). In de proof of concept opent die knop een e-mail aan Team DO; een webhook
+  (`ACTIE_BEGELEIDING_URL`) volgt bij de koppeling met de echte omgeving.
+- **Stappen uit de content, niet van het taalmodel.** `aanpakStappen` kiest 3 tot 5 stappen met een vaste id. De
+  coach mag ze later anders verwoorden, maar geen stappen toevoegen.
+- **Schrijfregels** in `teksten.yaml`; `src/coach/schrijfregels.ts` controleert en haalt verboden openingen en
+  afsluiters weg uit antwoorden van de coach.

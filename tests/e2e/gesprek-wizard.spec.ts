@@ -4,7 +4,7 @@
  */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { login, naarChecks, naarStap3 } from "./hulp";
+import { beantwoordFase1, login, naarChecks, naarStap3 } from "./hulp";
 
 
 const WCAG = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
@@ -87,7 +87,7 @@ test("het gesprek: één vraag tegelijk, voorstellen bevestigen, een antwoord wi
   const advies = actief(page);
   await expect(advies.locator(".adviescard")).toBeVisible();
   await expect(page.locator("#advies-kop")).toBeFocused();
-  await expect(advies).toContainText("Het volgt uit de vaste spelregels van IJK");
+  await expect(advies).toContainText("De uitkomst volgt uit de vaste spelregels van IJK");
   // Less is more: niet nog eens dat de kleur uit de spelregels volgt; details ingeklapt.
   await expect(advies.locator(".adviescard")).not.toContainText("ik bepaal hem niet zelf");
   await expect(advies.locator(".adviescard__meer")).not.toHaveAttribute("open", "");
@@ -146,12 +146,10 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
 
   await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
-  // Eventuele vragen van de coach zijn niet verplicht.
-  await expect(actief(page).getByRole("heading", { name: /Ik heb nog|Mijn advies/ })).toBeVisible();
-  if (await actief(page).getByRole("heading", { name: /Ik heb nog/ }).isVisible()) {
-    await expect(actief(page).getByRole("heading", { name: /Ik heb nog/ })).toBeFocused();
-    await actief(page).getByRole("button", { name: "Volgende →" }).click();
-  }
+  // Eerst de vragen (één tegelijk, met "Wat ik al weet"); pas daarna het tooladvies.
+  await expect(actief(page).getByRole("heading", { name: /Vraag 1 van|Ik heb nog/ })).toBeFocused();
+  await expect(actief(page).getByRole("heading", { name: "Wat ik al weet" })).toBeVisible();
+  await beantwoordFase1(page);
 
   // Het tooladvies als vraag van de coach, met de beschrijving als antwoord erboven.
   await expect(actief(page).getByRole("heading", { name: "Mijn advies" })).toBeFocused();
