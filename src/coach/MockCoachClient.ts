@@ -113,16 +113,9 @@ export class MockCoachClient implements CoachClient {
     return { checks };
   }
 
-  async uitleg({ uitkomst, tool }: UitlegInvoer) {
-    const naam = this.content.tools.tools.find((t) => t.id === tool)?.naam ?? tool;
-    const delen = [
-      `Je advies is "${uitkomst.uitkomst}".`,
-      `Waarom? ${uitkomst.motivatie}`,
-      uitkomst.voorwaarden.length ? `Je kunt met ${naam} aan de slag als je je aan de voorwaarden houdt.` : "",
-      uitkomst.toetsers.length ? "Een toetser kijkt eerst met je mee voordat je verder gaat." : "",
-      uitkomst.alternatieven.length ? `Zo kan het wel: ${uitkomst.alternatieven.join(" ")}` : "",
-    ];
-    return { uitleg: delen.filter(Boolean).join(" ") };
+  /** Kort: de uitkomst en waarom (maximaal 2 zinnen). De stappen staan op de adviescard. */
+  async uitleg({ uitkomst }: UitlegInvoer) {
+    return { uitleg: `Je advies is "${uitkomst.uitkomst}". ${uitkomst.motivatie}` };
   }
 
   async chat({ vraag, tool, onderwerp }: ChatInvoer) {

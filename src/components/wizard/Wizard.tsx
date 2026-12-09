@@ -275,7 +275,7 @@ export function Wizard() {
         verduidelijkingGevraagd: true,
         verduidelijking: vragen.map((v) => ({ vraag: v.vraag, antwoord: "", opties: v.opties, gekozen: [], eigen: "", ...(v.punt ? { punt: v.punt } : {}) })),
         // In het gesprek staan de vragen in het gesprek zelf; in het formulier ook in de chat.
-        chat: vragen.length && weergaveRef.current === "lijst" ? [...x.chat, { rol: "coach", tekst: vragen.map((v) => v.vraag).join("\n") }] : x.chat,
+        chat: vragen.length && weergaveRef.current === "lijst" ? [...x.chat, { rol: "coach", tekst: content!.teksten.fase1.nog_vragen }] : x.chat,
       }));
       if (vragen.length) {
         // Naar de eerste vraag: het tekstveld, of de eerste keuzeknop.

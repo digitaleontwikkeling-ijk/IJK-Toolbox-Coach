@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
+      - name: gegenereerde bestanden (zoals lokaal aanwezig)
+        run: npx tsx scripts/demo-content.ts && printf '/// <reference types="next" />\n/// <reference types="next/image-types/global" />\n' > next-env.d.ts
       - name: tsc
         run: npx tsc --noEmit -p .
       - name: content
