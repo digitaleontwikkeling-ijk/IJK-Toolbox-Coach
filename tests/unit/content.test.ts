@@ -8,7 +8,7 @@ import { content, kopieRegelset, regelset } from "../helpers";
 
 describe("content-bestanden", () => {
   it("C1. de meegeleverde content is geldig en heeft een versie", () => {
-    expect(regelset.versie).toBe("0.9.1");
+    expect(regelset.versie).toBe("0.9.2");
     expect(regelset.checks.map((c) => c.id)).toEqual(["data", "systemen", "gebruikers", "autonomie", "impact", "afhankelijkheid"]);
     expect(regelset.rode_vlaggen).toHaveLength(4);
     expect(regelset.checks.find((c) => c.id === "impact")!.deelvragen.map((d) => d.id)).toEqual(["beschikbaarheid", "integriteit", "vertrouwelijkheid"]);
@@ -111,7 +111,7 @@ describe("schema vangt fouten in de content", () => {
 describe("beheer van de tools (tools 0.7)", () => {
   const beheer = (id: string) => content.tools.tools.find((t) => t.id === id)?.beheer;
   it("per tool wie het beheert en waar je een licentie of account aanvraagt", () => {
-    expect(content.tools.versie).toBe("0.10");
+    expect(content.tools.versie).toBe("0.11");
     expect(beheer("m365_copilot")).toMatchObject({ naam: "ICT Driessen Groep", email: "ict@driessengroep.nl" });
     expect(beheer("copilot_workflows")).toMatchObject({ naam: "ICT Driessen Groep", email: "ict@driessengroep.nl" });
     expect(beheer("hubbi")).toMatchObject({ naam: "HR tech (IJK)", email: "info@hubbi.nl" });

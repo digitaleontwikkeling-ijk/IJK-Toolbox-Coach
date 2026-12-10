@@ -139,9 +139,14 @@ test("rode vlag: Niet op deze manier, met alternatief en zonder aanvraagknop", a
   await expect(card).toContainText("een oplossing met echte gegevens die zonder toetsing openstaat");
   await expect(card).toContainText("Eerst toetsen, dan pas delen.");
   await expect(card).not.toContainText("Rode vlag");
-  // Het alternatief staat als plan bij "Zo pak je het aan".
+  // Waarom: de aanvullende vraag met Ja. Hoe: het alternatief en concrete stappen bij die vraag.
+  await expect(card).toContainText("Bij de aanvullende vragen antwoordde je Ja op: een oplossing met echte gegevens die zonder toetsing openstaat.");
   await expect(card.getByRole("heading", { name: "Zo pak je het aan" })).toBeVisible();
-  await expect(card.locator("ol.aanpak")).toContainText("Eerst toetsen, dan pas delen.");
+  await expect(card.locator("ol.aanpak li[data-stap=vlag_niet_openzetten]")).toBeVisible();
+  await expect(card.locator("ol.aanpak li").last()).toHaveAttribute("data-stap", "rood_opnieuw");
+  // In de antwoorden: ook bij de aanvullende vraag de kleur (rood), net als bij de checks.
+  await card.getByText(/^Achtergrond/).click();
+  await expect(card.getByRole("row", { name: /Aanvullende vragen/ })).toContainText("rood");
   await expect(card.getByRole("button", { name: /Account aanvragen|Aanvraag indienen/ })).toHaveCount(0);
 
   // Ook hier kun je afronden: het gesprek wordt opgeruimd, het advies blijft in het register.

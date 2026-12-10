@@ -3,6 +3,21 @@
 Elke inhoudelijke wijziging krijgt een nieuw versienummer in `regelset.yaml` (of `tools.yaml`).
 Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is met welke regels een advies is gegeven.
 
+## regelset 0.9.2 en tools 0.11: concreet bij Niet op deze manier
+
+Aanleiding: feedback op versie 0.2. De beslisregels zijn niet veranderd (Ja op een aanvullende vraag blijft altijd
+Niet op deze manier).
+
+- **Stappen per aanvullende vraag.** Nieuw in `regelset.yaml`: `aanpak` bij de aanvullende vragen met een alternatief.
+  Bij Ja staan die stappen onder "Zo pak je het aan" (bijvoorbeeld bij een IJK-proces zonder eigenaar: wie eigenaar
+  wordt en wat die doet, wie het beheer overneemt, wat je vastlegt, en draaien op een IJK-omgeving), met als laatste
+  stap: is dit geregeld, doorloop de wizard dan opnieuw. Het alternatief zelf staat erboven ("Zo kan het wel:"). De
+  stap "Kies voor de aanpak hierboven" (verwees naar niets) is weg uit `tools.yaml`. TODO: valideren door toetsers
+- **Waarom deze uitkomst** noemt bij Ja op een aanvullende vraag de vraag en dat de uitkomst dan altijd Niet op deze
+  manier is.
+- **Je antwoorden**: ook bij de aanvullende vragen staat nu de kleur (Ja = rood, Weet ik niet zeker = oranje), net als
+  bij de checks.
+
 ## tools 0.10 en teksten: versie 0.2 na de eerste test (eerst genoeg weten, wat-waarom-hoe, korte teksten)
 
 Aanleiding: feedback van collega's op de eerste test. De regelset (checks, beslisregels, privacy en AI) is niet

@@ -31,6 +31,8 @@ aanpak:
   waarom_titel: Waarom dit advies?
   waarom_tool: "Waarom {tool}:"
   waarom_kleur: "Waarom deze uitkomst:"
+  waarom_vlag: "Bij de aanvullende vragen antwoordde je Ja op: {kort}. Dan is de uitkomst altijd {uitkomst}."
+  zo_kan_het: "Zo kan het wel:"
   stappen_titel: Zo pak je het aan
   let_op_titel: Let op
   maatregel: "Wat je doet:"

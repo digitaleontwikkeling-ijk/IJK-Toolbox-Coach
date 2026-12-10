@@ -123,7 +123,15 @@ export const MAX_STAPPEN = 5;
  */
 export function aanpakStappen(
   tools: ToolsConfig,
-  invoer: { vervolgactie: string; tool: string; voorwaarden: string[]; alternatieven: string[]; ondersteuning: Ondersteuning | null },
+  invoer: {
+    vervolgactie: string;
+    tool: string;
+    voorwaarden: string[];
+    alternatieven: string[];
+    ondersteuning: Ondersteuning | null;
+    /** Niet op deze manier door een aanvullende vraag: de stappen die bij die vraag horen (regelset). */
+    vlagStappen?: AanpakStap[];
+  },
 ): AanpakStap[] {
   const a = tools.aanpak;
   const vanTool = a.per_tool[invoer.tool] ?? a.algemeen;
@@ -144,15 +152,28 @@ export function aanpakStappen(
     case "toetsing":
       stappen = [...a.toetsing.slice(0, 2), ...steun, ...a.toetsing.slice(2)];
       break;
-    default:
-      stappen = invoer.alternatieven.length
-        ? [...invoer.alternatieven.map((x, i) => ({ id: `alternatief_${i + 1}`, tekst: x })), ...a.alleen_vastleggen]
+    default: {
+      // Eerst wat je concreet doet: de stappen bij de aanvullende vraag, of anders het alternatief zelf.
+      const plan = invoer.vlagStappen?.length
+        ? invoer.vlagStappen
+        : invoer.alternatieven.map((x, i) => ({ id: `alternatief_${i + 1}`, tekst: x }));
+      stappen = plan.length
+        ? [...plan.slice(0, MAX_STAPPEN - a.alleen_vastleggen.length), ...a.alleen_vastleggen]
         : [...a.alleen_vastleggen_geen_alternatief];
+    }
   }
-  // Dubbele teksten eruit, maximaal vijf; te weinig? Aanvullen met de algemene stappen.
+  // Dubbele teksten eruit, maximaal vijf; te weinig? Aanvullen met de algemene stappen (vóór de laatste stap
+  // "doorloop de wizard opnieuw" bij Niet op deze manier).
   const uniek = stappen.filter((s, i) => stappen.findIndex((x) => x.tekst === s.tekst) === i);
-  for (const s of a.algemeen) if (uniek.length < MIN_STAPPEN && !uniek.some((x) => x.id === s.id)) uniek.push(s);
+  const slot = invoer.vervolgactie === "alleen_vastleggen" && plan(invoer) ? uniek.splice(-a.alleen_vastleggen.length) : [];
+  for (const s of a.algemeen) if (uniek.length + slot.length < MIN_STAPPEN && !uniek.some((x) => x.id === s.id)) uniek.push(s);
+  uniek.push(...slot);
   return uniek.slice(0, MAX_STAPPEN);
+}
+
+/** Is er bij Niet op deze manier een plan (stappen bij de vraag of een alternatief)? */
+function plan(invoer: { alternatieven: string[]; vlagStappen?: AanpakStap[] }): boolean {
+  return (invoer.vlagStappen?.length ?? 0) > 0 || invoer.alternatieven.length > 0;
 }
 
 export interface LetOp {

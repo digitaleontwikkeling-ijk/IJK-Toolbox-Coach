@@ -88,6 +88,8 @@ const rodeVlagSchema = z.object({
   uitleg: tekst.optional(),
   kort: tekst,
   alternatief: tekst.optional(),
+  /** "Zo pak je het aan" bij ja: concrete stappen (regelset 0.9.2). */
+  aanpak: z.array(z.object({ id, tekst })).max(4).default([]),
 });
 
 /**
@@ -179,6 +181,7 @@ export const regelsetSchema = z
     dubbel(r.kleuren.map((k) => k.id), "kleur", fout);
     dubbel(r.checks.map((c) => c.id), "check", fout);
     dubbel(r.rode_vlaggen.map((v) => v.id), "rode vlag", fout);
+    dubbel(r.rode_vlaggen.flatMap((v) => v.aanpak.map((a) => a.id)), "aanpakstap bij een rode vlag", fout);
     dubbel(r.extra_vragen.map((e) => e.id), "extra vraag", fout);
 
     if (!kleurIds.has(r.rode_vlag_kleur)) fout(`rode_vlag_kleur: onbekende kleur "${r.rode_vlag_kleur}"`);
@@ -412,6 +415,8 @@ export const tekstenSchema = z.object({
     waarom_titel: tekst,
     waarom_tool: tekst,
     waarom_kleur: tekst,
+    waarom_vlag: tekst,
+    zo_kan_het: tekst,
     stappen_titel: tekst,
     let_op_titel: tekst,
     maatregel: tekst,
