@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.10"
+versie: "0.11"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -250,9 +250,10 @@ aanpak:
     - { id: toetsing_contact, tekst: De toetser krijgt een melding in Teams en neemt contact met je op. }
     - { id: toetsing_voorbereiden, tekst: Schrijf in de tussentijd op welke gegevens je nodig hebt en waarom. }
     - { id: toetsing_wachten, tekst: Bouw nog niets met echte gegevens tot het advies van de toetser er is. }
+  # Bij Niet op deze manier komen eerst de stappen bij de aanvullende vraag (regelset, rode_vlaggen.aanpak) en
+  # daarna deze stap.
   alleen_vastleggen:
-    - { id: rood_alternatief, tekst: Kies voor de aanpak hierboven in plaats van je oorspronkelijke plan. }
-    - { id: rood_opnieuw, tekst: Doorloop de wizard opnieuw met de nieuwe aanpak voor een nieuw advies. }
+    - { id: rood_opnieuw, tekst: Is dit geregeld? Doorloop de wizard dan opnieuw voor een nieuw advies. }
   alleen_vastleggen_geen_alternatief:
     # TODO: valideren door Team DO: termijn.
     - { id: rood_contact, tekst: Team DO neemt contact met je op om te kijken wat wel kan. }

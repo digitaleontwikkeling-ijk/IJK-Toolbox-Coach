@@ -144,6 +144,25 @@ describe("16. Zo pak je het aan: 3 tot 5 concrete stappen, uit de content", () =
     expect(stappen.map((s) => s.tekst)).toContain("Wijs een eigenaar aan.");
   });
 
+  it("rood door een aanvullende vraag: de stappen bij die vraag, en als laatste opnieuw de wizard doorlopen", () => {
+    const vlag = content.regelset.rode_vlaggen.find((v) => v.id === "proces_zonder_eigenaar")!;
+    const stappen = aanpakStappen(tools, {
+      vervolgactie: "alleen_vastleggen",
+      tool: "claude_code",
+      voorwaarden: [],
+      alternatieven: [vlag.alternatief!],
+      ondersteuning: null,
+      vlagStappen: vlag.aanpak,
+    });
+    expect(stappen.map((s) => s.id)).toEqual([...vlag.aanpak.map((a) => a.id), "rood_opnieuw"]);
+    // Niet alleen "wijs een eigenaar aan": wie, wat en hoe.
+    expect(stappen[0]!.tekst).toContain("leidinggevende");
+  });
+
+  it("elke aanvullende vraag met een alternatief heeft concrete stappen", () => {
+    for (const v of content.regelset.rode_vlaggen) if (v.alternatief) expect(v.aanpak.length, v.id).toBeGreaterThanOrEqual(2);
+  });
+
   it("rood zonder alternatief: Team DO neemt contact op", () => {
     const stappen = aanpakStappen(tools, { vervolgactie: "alleen_vastleggen", tool: "hubbi", voorwaarden: [], alternatieven: [], ondersteuning: null });
     expect(stappen[0]!.id).toBe("rood_contact");

@@ -97,6 +97,7 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
     voorwaarden: advies.voorwaarden,
     alternatieven: advies.alternatieven,
     ondersteuning,
+    vlagStappen: vlaggenJa.flatMap((v) => v.aanpak),
   });
   const letOp = letOpPunten(r, advies.antwoorden.checks);
   const ta = t.aanpak;
@@ -175,9 +176,20 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
               <tr>
                 <th scope="row">{t.aanvullende_vragen.titel}</th>
                 <td>
-                  {vlaggenJa.length || vlaggenOnzeker.length
-                    ? [...vlaggenJa.map((v) => `Ja: ${v.kort}`), ...vlaggenOnzeker.map((v) => `Weet ik niet zeker: ${v.kort}`)].join("; ")
-                    : t.aanvullende_vragen.geen}
+                  {/* Net als bij de checks: per antwoord de kleur die het oplevert (Ja = altijd rood). */}
+                  {vlaggenJa.length || vlaggenOnzeker.length ? (
+                    [
+                      ...vlaggenJa.map((v) => ({ v, label: `Ja: ${v.kort}`, k: kleurVan(content, r.rode_vlag_kleur) })),
+                      ...vlaggenOnzeker.map((v) => ({ v, label: `Weet ik niet zeker: ${v.kort}`, k: kleurVan(content, r.rode_vlag_onzeker.minimale_uitkomst) })),
+                    ].map(({ v, label, k }) => (
+                      <div key={v.id}>
+                        {label}{" "}
+                        {k && <span className="badge-kleur" style={{ background: k.hex, color: k.tekstkleur }}>{k.id}</span>}
+                      </div>
+                    ))
+                  ) : (
+                    t.aanvullende_vragen.geen
+                  )}
                 </td>
               </tr>
             </tbody>
@@ -207,7 +219,12 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
                   <strong>{ta.waarom_tool.replace("{tool}", tool)}</strong> {redenen.join(" ")}
                 </p>
               )}
-              <p><strong>{ta.waarom_kleur}</strong> {advies.motivatie}</p>
+              <p>
+                <strong>{ta.waarom_kleur}</strong>{" "}
+                {vlaggenJa.length
+                  ? ta.waarom_vlag.replace("{kort}", vlaggenJa.map((v) => v.kort).join("; ")).replace("{uitkomst}", kleur.uitkomst)
+                  : advies.motivatie}
+              </p>
               {(advies.tooladvies.aanvullend?.length ?? 0) > 0 && (
                 <ul className="tool-aanvullend" aria-label={content.teksten.tooladvies.aanvullend_titel}>
                   {advies.tooladvies.aanvullend!.map((a) => (
@@ -227,6 +244,9 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
 
             <section>
               <h3>{ta.stappen_titel}</h3>
+              {kleur.vervolgactie === "alleen_vastleggen" && advies.alternatieven.length > 0 && (
+                <p><strong>{ta.zo_kan_het}</strong> {advies.alternatieven.join(" ")}</p>
+              )}
               <ol className="aanpak">{stappen.map((st) => <li key={st.id} data-stap={st.id}>{st.tekst}</li>)}</ol>
               {ondersteuning && ondersteuning.id !== "geen" && (
                 <p className="hulptekst" style={{ margin: 0 }}>

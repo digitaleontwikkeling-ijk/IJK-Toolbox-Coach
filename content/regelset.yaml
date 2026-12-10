@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.9.1"
+versie: "0.9.2"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -279,6 +279,11 @@ rode_vlaggen:
     uitleg: Copilot workflows draaien standaard op je eigen account binnen Microsoft 365. Dat telt hier niet mee.
     kort: een persoonlijke inlog of wachtwoorden/API-keys in de code
     alternatief: Gebruik IJK-credentials.
+    # "Zo pak je het aan" bij ja (regelset 0.9.2). TODO: valideren door toetsers
+    aanpak:
+      - { id: vlag_credentials, tekst: "Vraag Team DO om IJK-credentials (een serviceaccount) voor de koppeling, in plaats van je eigen inlog." }
+      - { id: vlag_secrets_uit_code, tekst: "Haal wachtwoorden en API-keys uit je code. Team DO helpt je ze veilig op te slaan." }
+      - { id: vlag_secrets_wijzigen, tekst: "Stonden ze al in code die anderen kunnen zien? Laat het wachtwoord of de key dan vervangen." }
   - id: ai_beslist_over_mensen
     nummer: 2
     # Alleen gesteld als bij Autonomie "Beslissen" is gekozen; anders is het antwoord "nee" (regelset 0.8, B7).
@@ -291,11 +296,22 @@ rode_vlaggen:
     vraag: Zet je een oplossing met echte gegevens zonder toetsing open voor klanten of op internet?
     kort: een oplossing met echte gegevens die zonder toetsing openstaat
     alternatief: Eerst toetsen, dan pas delen.
+    # TODO: valideren door toetsers
+    aanpak:
+      - { id: vlag_niet_openzetten, tekst: "Zet de oplossing niet open voor klanten of op internet. Staat hij al open, haal hem dan offline." }
+      - { id: vlag_testgegevens, tekst: "Werk tot de toetsing alleen met testgegevens." }
+      - { id: vlag_toetsing_aanvragen, tekst: "Beschrijf wie er toegang krijgt en welke gegevens zichtbaar zijn; dat hebben de toetsers nodig." }
   - id: proces_zonder_eigenaar
     nummer: 4
     vraag: Gaat een proces binnen IJK draaien op een persoonlijke oplossing zonder eigenaar of beheer?
     kort: een IJK-proces op een persoonlijke oplossing zonder eigenaar of beheer
     alternatief: Wijs een eigenaar aan en regel het beheer.
+    # TODO: valideren door toetsers
+    aanpak:
+      - { id: vlag_eigenaar_kiezen, tekst: "Bespreek met je leidinggevende wie eigenaar wordt. De eigenaar beslist over wijzigingen en is het aanspreekpunt als het niet werkt." }
+      - { id: vlag_beheer_afspreken, tekst: "Spreek af wie de oplossing dagelijks beheert en wie het overneemt bij vakantie, ziekte of vertrek." }
+      - { id: vlag_vastleggen, tekst: "Schrijf op wat de oplossing doet, waar hij draait en wat je doet als hij niet werkt, zodat een collega hem kan overnemen." }
+      - { id: vlag_ijk_omgeving, tekst: "Laat de oplossing draaien op een IJK-omgeving of IJK-account, niet op je eigen account of laptop. Team DO helpt je daarbij." }
 
 # "Weet ik niet zeker" bij een aanvullende vraag: de uitkomst is minstens deze kleur en beide toetsers
 # kijken mee, zodat er altijd iemand naar de twijfel kijkt (keuze IJK, regelset 0.9).
