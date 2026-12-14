@@ -25,6 +25,10 @@ fase1:
   waarom_titel: Waarom deze tool?
   niet_geschikt: "Niet geschikt voor:"
   begeleiding_titel: Begeleiding
+  eigen_leeg: Je koos "Iets anders". Vul je eigen antwoord in, of kies een van de antwoorden.
+  te_vaag: "Je beschrijving is nog te algemeen om een tool te adviseren. Beschrijf een concrete taak: wat doe je nu, hoe vaak, en wat moet eruit komen?"
+  te_vaag_voorbeeld: "Bijvoorbeeld: Ik wil elke week de notulen van ons teamoverleg samenvatten tot een actielijst voor mijn team."
+  geen_toestemming: Deze tool past mogelijk bij je doel. Dat is nog geen toestemming; de zes checks bepalen wat je ermee mag doen.
 
 # Adviescard: wat, waarom, hoe.
 aanpak:
@@ -39,6 +43,14 @@ aanpak:
   achtergrond: Achtergrond (checks, privacy en AI, je antwoorden)
   ondersteuning: "Ondersteuning van Team DO: {naam}. {tekst}"
   begeleiding_knop: Begeleiding aanvragen
+  alleen_begeleiding: Vraag eerst begeleiding aan bij Team DO. Een licentie vraag je pas aan als duidelijk is dat de tool past.
+  nog_niet_ingediend: "Je aanvraag is nog niet ingediend. De toetsers zien hem pas als je op ‘{knop}’ klikt."
+  impact_uitleg: "{niveau} bij {deelvraag} betekent: {voorbeeld}"
+  geldig_titel: Geldt dit advies nog?
+  geldig:
+    - Dit advies geldt voor je idee zoals je het nu hebt beschreven.
+    - Wordt het doel ruimer, gebruik je andere gegevens of krijgen meer mensen toegang? Laat het dan opnieuw beoordelen met ‘Er is iets veranderd’ bij Mijn aanvragen. Je huidige advies blijft bewaard.
+    - Uitproberen is geen vrijgave voor vast gebruik. Wil je de oplossing echt in gebruik nemen (productie), laat hem dan ook opnieuw beoordelen.
   begeleiding_onderwerp: "Begeleiding bij {tool} ({referentie})"
   begeleiding_tekst: |-
     Hallo Team Digitale Ontwikkeling,
@@ -278,9 +290,9 @@ fase2_uitleg:
 
 # Melding bij een nieuw idee als er nog een onafgemaakt idee is. {beschrijving} = begin van dat idee.
 onafgemaakt:
-  melding: "Je hebt nog een onafgemaakt idee: \"{beschrijving}\""
+  melding: "Je hebt nog een onafgemaakt idee: \"{beschrijving}\". Ga je daarmee verder, of stop je ermee en begin je opnieuw?"
   knop: Verder met dat idee
-  verwijderen: Verwijder dat idee
+  verwijderen: Stop met dat idee en begin opnieuw
   bevestig: "Weet je zeker dat je je onafgemaakte idee wilt verwijderen? Je antwoorden en het gesprek worden gewist."
   verwijderd: Je onafgemaakte idee is verwijderd.
 
@@ -288,6 +300,9 @@ onafgemaakt:
 afronden:
   knop: Afronden
   bevestiging: "Klaar. Je advies {referentie} is afgerond en staat hieronder. Hier volg je ook de status."
+
+status_nog_niet_ingediend: Nog niet ingediend bij de toetsers
+mijn_aanvragen_bewaard: Je eerdere adviezen blijven hier staan, ook als je een nieuw advies vraagt. Zo is altijd terug te zien wat er eerder is geadviseerd.
 
 statussen:
   advies_gegeven: Advies gegeven
@@ -305,7 +320,14 @@ besluiten:
 
 toetsing:
   titel: Toetsing
-  intro: Aanvragen die bij jouw rol als toetser horen. Bekijk de antwoorden en leg je besluit vast. Je inzage wordt vastgelegd in de audit-log.
+  intro: Aanvragen die bij jouw rol als toetser horen. Bekijk de antwoorden en leg je advies vast. Je inzage wordt vastgelegd in de audit-log.
+  welke: "Je ziet aanvragen met ‘Eerst toetsen’ die de medewerker heeft ingediend, en ter informatie adviezen met ‘Niet op deze manier’. Adviezen met ‘Direct aan de slag’ of ‘Aan de slag met voorwaarden’ komen niet bij de toetsers."
+  waarom_jij_titel: Waarom krijg jij deze aanvraag?
+  waarom_jij_intro: "Je beoordeelt als {rol}. Dit hoort bij jouw rol:"
+  waarom_jij_geen: Bij deze aanvraag horen geen antwoorden specifiek bij jouw rol; je kijkt mee omdat alle toetsers zijn gevraagd.
+  wat_vragen_we: "Geef je advies: kan het zo, kan het onder voorwaarden (noem ze), of kan het niet (zeg wat wel kan)."
+  afwijking_titel: Afwijkingen van het voorstel van de coach
+  afwijking: "Bij {vraag} stelde de coach ‘{voorstel}’ voor; de medewerker koos ‘{gekozen}’."
   besluit_titel: Advies
   besluit_label: Jouw advies
   besluit_rol: Namens welke rol geef je je advies?
@@ -406,12 +428,13 @@ gesprek:
   wijzig: Wijzig
   jouw_antwoord: "Jouw antwoord:"
   klaar: Dat waren alle vragen. Klopt alles, dan bereken ik je advies met de vaste spelregels van IJK.
+  afwijking: "Let op: bij {vraag} stelde ik ‘{voorstel}’ voor, op basis van je beschrijving. Jij koos ‘{gekozen}’. Klopt dat? Pas het anders aan met Wijzig."
   naar_gesprek: Terug naar het gesprek
   # Fase 1 als gesprek (wat wil je bereiken, vragen van de coach, tooladvies).
   # Eén alinea per regel.
   fase1_intro:
     - Ik zoek een passende tool uit de IJK Toolbox en kijk daarna of en hoe je ermee aan de slag kunt.
-    - Beschrijf wat je wilt oplossen. Je hoeft nog niet aan een tool te denken.
+    - Beschrijf een concrete taak die je wilt oplossen. Je hoeft nog niet aan een tool te denken.
   # Label van het tekstveld (gesprek en formulier) en de kop boven de beschrijving bij een advies in Mijn aanvragen.
   beschrijving_label: Jouw use case
   fase1_vraag: Welke uitdaging wil je oplossen, of welk idee heb je?
@@ -420,8 +443,8 @@ gesprek:
   kop_tool: Mijn advies
   kop_fase2: Hoe gaat fase 2 in zijn werk?
   beschrijving_hulp: >-
-    Bijvoorbeeld: "Ik wil elke week een overzicht van openstaande facturen, zodat mijn team weet wat er openstaat."
-    Gebruik geen echte namen of gegevens van personen.
+    Noem wat je nu doet, hoe vaak, en wat eruit moet komen. Bijvoorbeeld: "Ik wil elke week een overzicht van
+    openstaande facturen, zodat mijn team weet wat er openstaat." Gebruik geen echte namen of gegevens van personen.
   leest: Ik lees je use case…
   # In het gesprek praat de coach zelf (ik-vorm); het formulier gebruikt de teksten elders in dit bestand.
   verduidelijking_kop_een: Ik heb nog een vraag
@@ -483,7 +506,7 @@ gesprek:
         use case voor een breder doeleinde of door een grotere groep collega's gaat worden ingezet.
     knop: Vervolg de vragen
   niet_beantwoord: (niet beantwoord)
-  tooladvies_intro: "Op basis van wat je vertelt, past deze tool het best bij jouw use case:"
+  tooladvies_intro: "Op basis van wat je vertelt, past deze tool mogelijk bij je doel:"
   tool_vraag: Welke tool wil je gebruiken?
 
 privacy:

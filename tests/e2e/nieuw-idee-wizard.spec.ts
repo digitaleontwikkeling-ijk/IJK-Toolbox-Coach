@@ -49,11 +49,11 @@ test("een onafgemaakt idee kun je ook verwijderen", async ({ page }) => {
   await expect(page.locator(".info[role=status]")).toContainText("Je hebt nog een onafgemaakt idee");
   // Eerst annuleren in de bevestiging: er gebeurt niets.
   page.once("dialog", (d) => void d.dismiss());
-  await page.getByRole("button", { name: "Verwijder dat idee" }).click();
+  await page.getByRole("button", { name: "Stop met dat idee en begin opnieuw" }).click();
   await expect(page.getByRole("link", { name: "Verder met dat idee" })).toBeVisible();
   // Dan bevestigen: het idee is weg en de melding komt niet terug.
   page.once("dialog", (d) => void d.accept());
-  await page.getByRole("button", { name: "Verwijder dat idee" }).click();
+  await page.getByRole("button", { name: "Stop met dat idee en begin opnieuw" }).click();
   await expect(page.getByText("Je onafgemaakte idee is verwijderd.")).toBeVisible();
   await expect(page.getByText("Je hebt nog een onafgemaakt idee")).toHaveCount(0);
   await expect(beschrijving).toBeFocused();

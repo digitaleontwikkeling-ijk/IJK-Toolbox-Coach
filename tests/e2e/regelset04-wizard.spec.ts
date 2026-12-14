@@ -58,7 +58,7 @@ test("AI-risico: AI keurt zelfstandig facturen goed (scenario 11, regelset 0.8)"
   // Op de adviescard onder "Let op": wat je extra moet regelen, alleen bij het gekozen antwoord, met wat je doet.
   await expect(card.getByRole("heading", { name: "Let op" })).toBeVisible();
   await expect(card.locator(".let-op")).toContainText("Persoonlijke oplossing.");
-  await expect(card.locator(".let-op")).toContainText("Wat je doet: + documentatie, security");
+  await expect(card.locator(".let-op")).toContainText("Wat je doet: Schrijf op hoe je oplossing werkt");
   await expect(card).not.toContainText("Bedrijfsoplossing: + monitoring");
 });
 

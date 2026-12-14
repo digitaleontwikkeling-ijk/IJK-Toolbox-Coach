@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Adviescard } from "./Adviescard";
 import { AlleAntwoorden } from "./AlleAntwoorden";
-import { korteTitel } from "@/domain/toelichting";
+import { afwijkingen, kleurToelichting, korteTitel } from "@/domain/toelichting";
 import { Keuze } from "./Keuze";
 import { api, ApiFoutClient, isTerInformatie, toetserNaam, useContent, type AdviesDto, type ContentDto } from "./client";
 
@@ -54,6 +54,7 @@ export function AdviesInzage({ id, modus }: { id: string; modus: "toetsing" | "b
                 {advies.tooladvies.regelsversie ? ` · Adviesregels ${advies.tooladvies.regelsversie}` : ""}
               </p>
             </div>
+            {modus === "toetsing" && <WaaromJij advies={advies} content={content} />}
             <Adviescard advies={advies} content={content} weergave="inzage" />
             <AlleAntwoorden advies={advies} content={content} />
           </div>
@@ -61,6 +62,47 @@ export function AdviesInzage({ id, modus }: { id: string; modus: "toetsing" | "b
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * Voor de toetser: waarom deze aanvraag bij jouw rol hoort (de antwoorden en beoordelingen die bij je rol horen),
+ * wat we van je vragen, en waar de medewerker koos voor minder risico dan de coach voorstelde.
+ */
+function WaaromJij({ advies, content }: { advies: AdviesDto; content: ContentDto }) {
+  const t = content.teksten.toetsing;
+  const rollen = advies.openRollen ?? [];
+  const toelichting = kleurToelichting(content.regelset, advies);
+  const lijst = afwijkingen(content.regelset, advies.antwoorden.checks, advies.coachVoorstellen);
+  if (rollen.length === 0 && lijst.length === 0) return null;
+  return (
+    <section className="paneel paneel--vlak" aria-labelledby="waarom-jij">
+      {rollen.length > 0 && (
+        <>
+          <h2 id="waarom-jij">{t.waarom_jij_titel}</h2>
+          {rollen.map((rol) => {
+            const zinnen = toelichting?.voorRol[rol] ?? [];
+            return (
+              <div key={rol}>
+                <p style={{ marginBottom: 0 }}>{t.waarom_jij_intro.replace("{rol}", toetserNaam(content, rol))}</p>
+                {zinnen.length ? <ul>{zinnen.map((z) => <li key={z}>{z}</li>)}</ul> : <p>{t.waarom_jij_geen}</p>}
+              </div>
+            );
+          })}
+          <p>{t.wat_vragen_we}</p>
+        </>
+      )}
+      {lijst.length > 0 && (
+        <>
+          <h3 id={rollen.length ? undefined : "waarom-jij"}>{t.afwijking_titel}</h3>
+          <ul>
+            {lijst.map((a) => (
+              <li key={a.sleutel}>{t.afwijking.replace("{vraag}", a.vraag).replace("{voorstel}", a.voorstel).replace("{gekozen}", a.gekozen)}</li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
   );
 }
 

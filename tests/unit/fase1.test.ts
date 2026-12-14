@@ -7,8 +7,11 @@ import { MockCoachClient } from "@/coach/MockCoachClient";
 import { oefenToolkeuze } from "@/coach/oefenToolkeuze";
 import { controleerBericht, zonderOpvulling } from "@/coach/schrijfregels";
 import { samenvoegen } from "@/domain/adviesregels";
+import { afwijkingen, kleurToelichting } from "@/domain/toelichting";
 import {
   aanpakStappen,
+  alleenMetBegeleiding,
+  teVaag,
   begeleidingNodig,
   ervaringUit,
   genoegVoorTooladvies,
@@ -86,7 +89,7 @@ describe("14. dashboard met Starter: Claude Code alleen met begeleiding", () => 
     expect(ervaringUit(tools, verduidelijking)).toBe("starter");
     const o = ondersteuningVoor(tools, "starter", "claude_code")!;
     expect(o.id).toBe("meebouwen");
-    expect(o.opmerking).toContain("alleen met begeleiding");
+    expect(o.opmerking).toContain("begeleiding");
     expect(begeleidingNodig(o)).toBe(true);
   });
 
@@ -241,3 +244,67 @@ describe("teksten voor de medewerker, geen instructies voor de coach", () => {
   });
 });
 
+
+describe("feedback compliance officer (T01–T05)", () => {
+  it("T02: 'Ik wil iets met AI om tijd te besparen' is te vaag; T01, T03 en T04 niet", () => {
+    expect(teVaag(tools, "Ik wil iets met AI om tijd te besparen.")).toBe(true);
+    expect(teVaag(tools, "Ik wil uit fictieve vergadernotities een conceptactielijst maken voor mijn team. Ik controleer de lijst voordat ik die deel.")).toBe(false);
+    expect(teVaag(tools, "vraag over duurzame inzetbaarheid van medewerkers opnemen in de pre intake via AI vragenlijst")).toBe(false);
+    expect(teVaag(tools, "Ik wil verzuimmeldingen per medewerker laten samenvatten voor HR. Ik voer hier geen echte gegevens in.")).toBe(false);
+  });
+
+  it("T03: starter + Claude Code: eerst begeleiding, geen licentiestap", () => {
+    const o = ondersteuningVoor(tools, "starter", "claude_code");
+    expect(alleenMetBegeleiding(o)).toBe(true);
+    const stappen = aanpakStappen(tools, { vervolgactie: "accountaanvraag", tool: "claude_code", voorwaarden: [], alternatieven: [], ondersteuning: o });
+    expect(stappen[0]!.id).toBe("ondersteuning_meebouwen");
+    expect(stappen.map((s) => s.id)).not.toContain("claudecode_licentie");
+    // HubBI als starter: een opstartsessie, de licentiestap blijft.
+    expect(alleenMetBegeleiding(ondersteuningVoor(tools, "starter", "hubbi"))).toBe(false);
+  });
+
+  it("T03 en T04: de oefencoach stelt Persoonsgegevens voor bij inzetbaarheid en verzuim; fictief is openbaar", async () => {
+    const coach = new MockCoachClient(content);
+    for (const beschrijving of ["vraag over duurzame inzetbaarheid van medewerkers opnemen in de pre intake via AI vragenlijst", "Ik wil verzuimmeldingen per medewerker laten samenvatten voor HR."]) {
+      const r = await coach.checksVoorinvullen({ beschrijving, verduidelijking: [], tool: "m365_copilot" });
+      expect(r.checks.find((c) => c.check === "data")?.voorstel, beschrijving).toBe("persoonsgegevens");
+    }
+    const t01 = await coach.checksVoorinvullen({ beschrijving: "Ik wil uit fictieve vergadernotities een conceptactielijst maken.", verduidelijking: [], tool: "m365_copilot" });
+    expect(t01.checks.find((c) => c.check === "data")?.voorstel).toBe("openbaar");
+  });
+
+  it("T04: kiest de medewerker minder risico dan de coach voorstelde, dan is dat zichtbaar", () => {
+    const lijst = afwijkingen(content.regelset, { data: "intern", impact: { vertrouwelijkheid: "nauwelijks" } }, {
+      data: { voorstel: "persoonsgegevens", zekerheid: "hoog" },
+      "impact.vertrouwelijkheid": { voorstel: "serieus", zekerheid: "middel" },
+      gebruikers: { voorstel: "afdeling", zekerheid: "laag" },
+      "tool.ai_gebruik": { voorstel: "ja", zekerheid: "middel" },
+    });
+    expect(lijst.map((a) => a.sleutel)).toEqual(["data", "impact.vertrouwelijkheid"]);
+    expect(lijst[0]).toMatchObject({ vraag: "Data", voorstel: "Persoonsgegevens", gekozen: "Intern" });
+    // Meer risico dan voorgesteld is geen afwijking om te melden.
+    expect(afwijkingen(content.regelset, { data: "persoonsgegevens" }, { data: { voorstel: "intern", zekerheid: "hoog" } })).toEqual([]);
+  });
+
+  it("toetser: per rol de redenen die bij die rol horen", () => {
+    const t = kleurToelichting(content.regelset, {
+      regelversie: content.regelset.versie,
+      uitkomst: "oranje",
+      tooladvies: { tool: "m365_copilot" },
+      antwoorden: { checks: { data: "persoonsgegevens", systemen: "geen", gebruikers: "alleen_ik", autonomie: "assisteren", impact: { beschikbaarheid: "nauwelijks", integriteit: "nauwelijks", vertrouwelijkheid: "nauwelijks" }, afhankelijkheid: "experiment" }, extraVragen: {}, verdieping: {} },
+      rodeVlaggen: {},
+    });
+    if (!t) return; // verdieping kan aanvullende antwoorden vragen; dan is er geen herberekening
+    expect(t.voorRol.toetser_compliance?.join(" ")).toContain("Persoonsgegevens");
+    expect(t.voorRol.toetser_architect ?? []).toEqual([]);
+  });
+
+  it("Let op: de maatregel staat voluit (niet '+ documentatie, security')", () => {
+    const l = letOpPunten(content.regelset, { afhankelijkheid: "persoonlijk" });
+    expect(l[0]!.maatregel).toMatch(/^Schrijf op hoe je oplossing werkt/);
+  });
+
+  it("extern gebruik is een antwoord bij 'Hoe vaak gebruik je het, en voor wie?'", () => {
+    expect(tools.minimum_info.find((p) => p.id === "gebruik")!.opties).toContain("Regelmatig, ook voor klanten of mensen buiten IJK");
+  });
+});

@@ -15,7 +15,7 @@ import { geldigeLink } from "@/domain/wizard";
 import { Beoordelingen, BeoordelingenKort } from "./Beoordelingen";
 import { kleurToelichting } from "@/domain/toelichting";
 import { ToolIcoon } from "./ToolIcoon";
-import { aanpakStappen, begeleidingNodig, ervaringUit, letOpPunten, ondersteuningVoor } from "@/domain/fase1";
+import { aanpakStappen, alleenMetBegeleiding, begeleidingNodig, ervaringUit, letOpPunten, ondersteuningVoor } from "@/domain/fase1";
 import { datum, kleurVan, toetserNaam, toolWeergave, type AdviesDto, type ContentDto } from "./client";
 
 interface Props {
@@ -80,7 +80,11 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
   // Rood zonder alternatief: Team DO neemt contact op. Mislukte de melding, dan kan het opnieuw.
   const contactNodig = kleur.contact_als_geen_alternatief && kleur.vervolgactie === "alleen_vastleggen" && advies.alternatieven.length === 0;
   const contactOpnieuw = contactNodig && advies.status === "advies_gegeven";
-  const actieKanNog = advies.status === "advies_gegeven" && (actie?.knop || contactOpnieuw);
+  // Vraagt de tool meer ervaring dan de medewerker heeft (meebouwen)? Dan eerst begeleiding, geen accountaanvraag.
+  const eerstBegeleiding =
+    isAccountaanvraag &&
+    alleenMetBegeleiding(ondersteuningVoor(content.tools, advies.tooladvies.ervaring ?? ervaringUit(content.tools, advies.verduidelijking), advies.tooladvies.tool));
+  const actieKanNog = advies.status === "advies_gegeven" && !eerstBegeleiding && (actie?.knop || contactOpnieuw);
   // Klaar = geen vervolgactie meer open: al uitgevoerd, of bij deze uitkomst hoort er geen.
   const klaar = !actieKanNog;
   // Medewerker: compact (less is more); details onder "Meer over dit advies". Toetsers en beheerders: alles open.
@@ -99,8 +103,21 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
     ondersteuning,
     vlagStappen: vlaggenJa.flatMap((v) => v.aanpak),
   });
-  const letOp = letOpPunten(r, advies.antwoorden.checks);
   const ta = t.aanpak;
+  const letOp = letOpPunten(r, advies.antwoorden.checks);
+  // Waarom deze uitkomst bij Impact: het voorbeeld bij het gekozen niveau, voor de deelvragen die de kleur bepalen.
+  const impactCheck = r.checks.find((c) => c.id === "impact");
+  const impactAntwoorden = advies.antwoorden.checks.impact;
+  const impactUitleg =
+    impactCheck && impactAntwoorden && typeof impactAntwoorden === "object" && !Array.isArray(impactAntwoorden) && kleur.id !== r.kleuren[0]?.id
+      ? impactCheck.deelvragen.flatMap((d) => {
+          const a = impactCheck.antwoorden.find((x) => x.id === (impactAntwoorden as Record<string, string>)[d.id]);
+          const voorbeeld = a ? d.voorbeelden[a.id] : undefined;
+          return a && a.kleur === kleur.id && voorbeeld
+            ? [ta.impact_uitleg.replace("{niveau}", a.label).replace("{deelvraag}", d.naam).replace("{voorbeeld}", voorbeeld)]
+            : [];
+        })
+      : [];
   const begeleiding =
     begeleidingNodig(ondersteuning) && weergave === "medewerker" && typeof window !== "undefined"
       ? `mailto:${content.tools.ervaring.team_do.email}?subject=${encodeURIComponent(
@@ -234,6 +251,8 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
                   ? ta.waarom_vlag.replace("{kort}", vlaggenJa.map((v) => v.kort).join("; ")).replace("{uitkomst}", kleur.uitkomst)
                   : advies.motivatie}
               </p>
+              {/* Impact: wat het gekozen niveau betekent, bijvoorbeeld Groot bij Beschikbaarheid. */}
+              {!vlaggenJa.length && impactUitleg.map((u) => <p key={u}>{u}</p>)}
               {(advies.tooladvies.aanvullend?.length ?? 0) > 0 && (
                 <ul className="tool-aanvullend" aria-label={content.teksten.tooladvies.aanvullend_titel}>
                   {advies.tooladvies.aanvullend!.map((a) => (
@@ -373,13 +392,25 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
             <p>{t.statussen[advies.status]}</p>
           </section>
         ) : (
+        <>
+        {compact && (
+          <section>
+            <h3>{ta.geldig_titel}</h3>
+            <ul>{ta.geldig.map((g) => <li key={g}>{g}</li>)}</ul>
+          </section>
+        )}
         <section>
           <h3>Wat nu?</h3>
           {/* aria-live: na het indienen hoort een schermlezer meteen wat er is gebeurd. */}
           <div aria-live="polite">
             {advies.status === "advies_gegeven" ? (
               <>
-                <p>{(ikVorm && t.gesprek.vervolgactie_uitleg[kleur.vervolgactie]) || actie?.uitleg}</p>
+                <p>{eerstBegeleiding ? ta.alleen_begeleiding : (ikVorm && t.gesprek.vervolgactie_uitleg[kleur.vervolgactie]) || actie?.uitleg}</p>
+                {kleur.vervolgactie === "toetsing" && weergave === "medewerker" && actie?.knop && (
+                  <p className="info" style={{ margin: "0 0 0.75rem" }}>
+                    <strong>{ta.nog_niet_ingediend.replace("{knop}", actie.knop.replace("{tool}", tool))}</strong>
+                  </p>
+                )}
                 {isAccountaanvraag && beheer && weergave === "medewerker" && (
                   <p className="hulptekst">{t.aanvraag_naar.replace("{beheer}", beheerTekst)}</p>
                 )}
@@ -419,7 +450,7 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
               </button>
             )}
             {begeleiding && (
-              <a className="knop knop--secundair" href={begeleiding}>{ta.begeleiding_knop}</a>
+              <a className={eerstBegeleiding ? "knop" : "knop knop--secundair"} href={begeleiding}>{ta.begeleiding_knop}</a>
             )}
             {klaar && onAfronden && (
               <button type="button" className="knop" onClick={onAfronden}>{t.afronden.knop}</button>
@@ -432,6 +463,7 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
             )}
           </div>
         </section>
+        </>
         )}
 
         {compact && (

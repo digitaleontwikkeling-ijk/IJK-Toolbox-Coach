@@ -187,7 +187,7 @@ describe("toetsing", () => {
       rodeVlaggen: { persoonlijke_inlog_of_secrets: false, open_zonder_toetsing: false, proces_zonder_eigenaar: false },
       uitkomst: "oranje",
       dpiaSignaal: true,
-      regelversie: "0.9.2",
+      regelversie: "0.9.3",
       besluiten: [],
     });
     await roep(toetsingRoute.GET as Handler, { gebruiker: COMPLIANCE });

@@ -54,13 +54,14 @@ export class MockCoachClient implements CoachClient {
       checks.push({ check, voorstel, zekerheid, ...(vervolgvraag ? { vervolgvraag } : {}) });
 
     // Data
-    if (/verzuim|\bhr\b|hr-|cv|kandidat|salaris|persoonsgegevens|medewerkergegevens|over personen/.test(t)) {
+    // Gezondheid (verzuim, inzetbaarheid) zijn bijzondere persoonsgegevens: altijd Persoonsgegevens voorstellen.
+    if (/verzuim|inzetbaar|gezond|ziek|medisch|\bhr\b|hr-|cv|kandidat|salaris|persoonsgegevens|medewerkergegevens|over personen/.test(t)) {
       zet("data", "persoonsgegevens", "hoog");
     } else if (/weet ik niet zeker/.test(t)) {
       zet("data", "weet_niet", "laag", "Staan er gegevens in die je aan een persoon kunt koppelen, zoals namen?");
     } else if (/klantgegevens|vertrouwelijk|contract/.test(t)) {
       zet("data", "vertrouwelijk", "middel", "Staan er namen of andere gegevens over personen in?");
-    } else if (/testdata|openba/.test(t)) {
+    } else if (/testdata|openba|fictie|fictief|fictieve|verzonnen/.test(t)) {
       zet("data", "openbaar", "middel");
     } else {
       zet("data", "intern", "laag", "Gebruik je gegevens over personen, zoals namen of e-mailadressen?");
@@ -97,11 +98,11 @@ export class MockCoachClient implements CoachClient {
     else if (/verwerk|schrijf|bijwerken/.test(t)) deel("integriteit", "serieus");
     else if (/overzicht|dashboard|rapport/.test(t)) deel("integriteit", "beperkt");
     else deel("integriteit", "nauwelijks");
-    if (/verzuim|gezond/.test(t)) {
+    if (/verzuim|inzetbaar|gezond|ziek|medisch/.test(t)) {
       deel("vertrouwelijkheid", "serieus", "laag", "Gaat het om gezondheidsgegevens die op straat kunnen komen? Kies dan Groot.");
     }
     else if (/\bhr\b|hr-|cv|kandidat|salaris|persoonsgegevens|klantgegevens/.test(t)) deel("vertrouwelijkheid", "serieus");
-    else if (/testdata|openbaar/.test(t)) deel("vertrouwelijkheid", "nauwelijks");
+    else if (/testdata|openbaar|fictie/.test(t)) deel("vertrouwelijkheid", "nauwelijks");
     else deel("vertrouwelijkheid", "beperkt");
 
     // Afhankelijkheid

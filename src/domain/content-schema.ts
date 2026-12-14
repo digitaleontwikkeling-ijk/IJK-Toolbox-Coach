@@ -43,6 +43,8 @@ const antwoordSchema = z.object({
   alternatief: tekst.optional(),
   /** Wat je extra moet regelen bij dit antwoord. */
   extra_regelen: tekst.optional(),
+  /** Hetzelfde voluit, als maatregel onder "Let op" op de adviescard (regelset 0.9.3). */
+  let_op: tekst.optional(),
 });
 
 const hulpSchema = z.array(z.object({ kop: tekst.optional(), tekst })).default([]);
@@ -344,6 +346,8 @@ export const toolsSchema = z
         }),
       )
       .min(1),
+    /** Te vaag om te adviseren: korter dan dit aantal woorden en geen taak of resultaat te herkennen (tools 0.13). */
+    te_vaag: z.object({ min_woorden: z.number().int().min(1) }),
     ervaring: z.object({
       team_do: z.object({ naam: tekst, email: z.string().trim().regex(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i) }),
       niveaus: z.array(z.object({ id, naam: tekst, label: tekst, ondersteuning: id })).min(2),
@@ -420,6 +424,10 @@ export const tekstenSchema = z.object({
     waarom_titel: tekst,
     niet_geschikt: tekst,
     begeleiding_titel: tekst,
+    eigen_leeg: tekst,
+    te_vaag: tekst,
+    te_vaag_voorbeeld: tekst,
+    geen_toestemming: tekst,
   }),
   aanpak: z.object({
     waarom_titel: tekst,
@@ -433,6 +441,11 @@ export const tekstenSchema = z.object({
     achtergrond: tekst,
     ondersteuning: tekst,
     begeleiding_knop: tekst,
+    alleen_begeleiding: tekst,
+    nog_niet_ingediend: tekst,
+    impact_uitleg: tekst,
+    geldig_titel: tekst,
+    geldig: z.array(tekst).min(1),
     begeleiding_onderwerp: tekst,
     begeleiding_tekst: tekst,
   }),
@@ -441,6 +454,9 @@ export const tekstenSchema = z.object({
   spelregels_kopjes: z.object({ zelf_doen: tekst, eerst_toetsen: tekst, altijd: tekst }),
   vervolgacties: z.record(z.enum(VERVOLGACTIES), z.object({ knop: z.string(), uitleg: tekst })),
   statussen: z.record(z.enum(STATUSSEN), tekst),
+  /** Status "Advies gegeven" bij Eerst toetsen: nog niet ingediend bij de toetsers. */
+  status_nog_niet_ingediend: tekst,
+  mijn_aanvragen_bewaard: tekst,
   afronden: z.object({ knop: tekst, bevestiging: tekst }),
   onafgemaakt: z.object({ melding: tekst, knop: tekst, verwijderen: tekst, bevestig: tekst, verwijderd: tekst }),
   fase2_uitleg: z.object({
@@ -488,6 +504,13 @@ export const tekstenSchema = z.object({
     titel: tekst,
     intro: tekst,
     besluit_titel: tekst,
+    welke: tekst,
+    waarom_jij_titel: tekst,
+    waarom_jij_intro: tekst,
+    waarom_jij_geen: tekst,
+    wat_vragen_we: tekst,
+    afwijking_titel: tekst,
+    afwijking: tekst,
     besluit_label: tekst,
     besluit_rol: tekst,
     besluit_als: tekst,
@@ -579,6 +602,7 @@ export const tekstenSchema = z.object({
     wijzig: tekst,
     jouw_antwoord: tekst,
     klaar: tekst,
+    afwijking: tekst,
     naar_gesprek: tekst,
     fase1_intro: z.array(tekst).min(1),
     beschrijving_label: tekst,

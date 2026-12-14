@@ -9,6 +9,7 @@ export default function Pagina() {
     <Bewaakt rollen={["toetser_compliance", "toetser_architect"]}>
       <h1>{t.titel}</h1>
       <p className="instructie">{t.intro}</p>
+      <p className="hulptekst">{t.welke}</p>
       <AdviezenLijst modus="toetsing" />
     </Bewaakt>
   );
