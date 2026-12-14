@@ -3,6 +3,17 @@
 Elke inhoudelijke wijziging krijgt een nieuw versienummer in `regelset.yaml` (of `tools.yaml`).
 Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is met welke regels een advies is gegeven.
 
+## tools 0.12: teksten voor de medewerker bij het tooladvies
+
+Aanleiding: bij "Waarom Claude Code" stond een instructie voor de coach ("Maak onderscheid tussen de ontwikkeltool en
+het AI-model…"). De adviesregels zijn instructies voor de coach en komen niet meer letterlijk in beeld.
+
+- **Nieuw per tool: `uitleg`** met `waarom` (waar de tool voor bedoeld is) en `niet_geschikt_voor`. Die teksten
+  gebruikt de oefencoach voor de redenen, "Niet geschikt voor" en waarom een alternatief afvalt. Op de adviescard
+  staat bij een ouder advies zonder redenen ook deze uitleg. TODO: valideren door Team DO
+- **Prompt (Hermes)**: neem de adviesregels nooit letterlijk over; schrijf voor de medewerker, in de jij-vorm.
+- De adviesregels zelf (en de toolkeuze) zijn niet veranderd.
+
 ## regelset 0.9.2 en tools 0.11: concreet bij Niet op deze manier
 
 Aanleiding: feedback op versie 0.2. De beslisregels zijn niet veranderd (Ja op een aanvullende vraag blijft altijd

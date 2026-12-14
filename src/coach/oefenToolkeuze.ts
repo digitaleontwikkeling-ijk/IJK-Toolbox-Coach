@@ -44,6 +44,11 @@ export function oefenToolkeuze(
 ): OefenAdvies | null {
   const actief = regels.filter((r) => r.actief);
   const naam = (id: string) => tools.tools.find((t) => t.id === id)?.naam ?? id;
+  // De adviesregels zijn instructies voor de coach; aan de medewerker tonen we de teksten uit tools.yaml (uitleg).
+  const nietGeschikt = (id: string) => {
+    const t = tools.tools.find((x) => x.id === id);
+    return t ? `Niet geschikt voor ${kleineLetter(t.uitleg.niet_geschikt_voor)}` : "";
+  };
   const geldt = (r: Adviesregel) => r.trefwoorden.length === 0 || r.trefwoorden.some((w) => komtVoor(tekst, w));
 
   // 1. Score per tool
@@ -61,7 +66,7 @@ export function oefenToolkeuze(
   for (const r of actief.filter((x) => x.soort === "uitsluiting" && x.tool !== "algemeen")) {
     if (r.nooit_hoofdtool || (r.trefwoorden.length > 0 && geldt(r))) {
       uitgesloten.add(r.tool);
-      if ((score.get(r.tool) ?? 0) > 0) waaromNiet.set(r.tool, eersteZin(r.tekst));
+      if ((score.get(r.tool) ?? 0) > 0) waaromNiet.set(r.tool, nietGeschikt(r.tool));
     }
   }
 
@@ -80,7 +85,7 @@ export function oefenToolkeuze(
         score.set(ander, eigen - 0.5);
         werkte = true;
       }
-      if (s > 0) waaromNiet.set(ander, waaromNiet.get(ander) ?? `${naam(r.tool)} gaat hier vóór ${naam(ander)}: ${kleineLetter(r.titel)}.`);
+      if (s > 0) waaromNiet.set(ander, waaromNiet.get(ander) ?? nietGeschikt(ander));
     }
     if (werkte || r.boven.some((x) => (score.get(x) ?? 0) > 0)) toegepast.push(r);
   }
@@ -105,10 +110,9 @@ export function oefenToolkeuze(
   const behoefte =
     tools.behoeften.find((b) => b.tools[0] === hoofdtool) ?? tools.behoeften.find((b) => b.tools.includes(hoofdtool)) ?? tools.behoeften[0]!;
   const woorden = herkend.get(hoofdtool) ?? [];
-  const regel = toegepast.find((r) => r.tool === hoofdtool) ?? actief.find((r) => r.tool === hoofdtool && r.soort === "algemeen");
   const motivatie = [
     woorden.length ? `In je beschrijving herken ik: ${woorden.slice(0, 4).join(", ")}.` : "Ik herken in je beschrijving geen duidelijke toepassing; kijk dus goed of dit klopt.",
-    regel ? eersteZin(regel.tekst) : beschrijving ? eersteZin(beschrijving.tekst) : "",
+    toolInfo.uitleg.waarom,
   ]
     .filter(Boolean)
     .join(" ");
@@ -126,17 +130,16 @@ export function oefenToolkeuze(
     woorden.length
       ? `Je noemt ${opsomming(woorden.slice(0, 3).map((w) => `"${w}"`))}: daar is ${toolInfo.naam} voor bedoeld.`
       : `Ik herken geen duidelijke toepassing. Kijk dus goed of ${toolInfo.naam} past.`,
-    regel ? eersteZin(regel.tekst) : beschrijving ? eersteZin(beschrijving.tekst) : "",
+    toolInfo.uitleg.waarom,
     omgeving ? `Je gegevens staan hier: ${kleineLetter(omgeving)}.` : gebruik ? `Je gebruikt het zo: ${kleineLetter(gebruik)}.` : "",
   ]
     .filter(Boolean)
     .map((r) => r.slice(0, 300));
-  const uitsluiting = actief.find((r) => r.tool === hoofdtool && r.soort === "uitsluiting");
-  const niet_geschikt_voor = uitsluiting ? eersteZin(uitsluiting.tekst).slice(0, 300) : undefined;
+  const niet_geschikt_voor = toolInfo.uitleg.niet_geschikt_voor.slice(0, 300);
 
   return {
     redenen,
-    ...(niet_geschikt_voor ? { niet_geschikt_voor } : {}),
+    niet_geschikt_voor,
     behoefte: behoefte.id,
     doel: `Je wilt: ${kleineLetter(behoefte.omschrijving)}.`,
     tool: hoofdtool,

@@ -311,6 +311,16 @@ export const toolsSchema = z
               licentienaam: tekst.optional(),
             })
             .optional(),
+          /**
+           * Teksten voor de medewerker bij het tooladvies (tools 0.12). De adviesregels zijn instructies voor de
+           * coach en komen nooit letterlijk in beeld.
+           */
+          uitleg: z.object({
+            /** Waar de tool voor bedoeld is, in één of twee korte zinnen. */
+            waarom: tekst,
+            /** Waar de tool niet geschikt voor is (ook gebruikt als de tool als alternatief afvalt). */
+            niet_geschikt_voor: tekst,
+          }),
           /** Optioneel logo, bijvoorbeeld iconen/hubbi.png (png, svg of webp, max. 200 kB). */
           icoon: z
             .string()
