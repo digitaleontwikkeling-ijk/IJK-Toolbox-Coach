@@ -123,6 +123,7 @@ Formaat: {"vragen": [{"vraag": "...", "opties": ["...", "..."]}]}`;
 TAAK: tooladvies
 Kies de best passende behoefte en één hoofdtool voor de beschrijving. Noem waar relevant maximaal twee aanvullende tools, met per tool de rol in de oplossing. Kies nooit een tool uit "uitsluiten" als hoofdtool.
 Maak duidelijk wat de medewerker wil bereiken, welke rol elke tool heeft en waarom de hoofdtool beter past dan relevante alternatieven.
+De adviesregels zijn instructies voor jou: neem ze nooit letterlijk over in je antwoord ("Maak onderscheid…", "Adviseer…", "Overweeg…"). Schrijf voor de medewerker, in de jij-vorm.
 Geef 2 of 3 redenen die verwijzen naar de antwoorden van de medewerker (taak, omgeving, resultaat, hoe vaak en voor wie), en zeg in 1 zin waar de tool niet geschikt voor is. De ervaring van de medewerker verwerkt de webapp zelf.
 Een tool die functioneel past, is daarmee niet goedgekeurd voor deze use case: of en onder welke voorwaarden het mag, beoordeelt de webapp daarna met de checks. Schrijf dus nooit dat de medewerker de tool mag gebruiken.
 ${toolsTekst(c, regels)}

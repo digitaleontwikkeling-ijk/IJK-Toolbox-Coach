@@ -210,3 +210,34 @@ describe("17. korte coachberichten, zonder opvulling", () => {
     expect(controleerBericht("Een. Twee. Drie.", r)).toContain("meer dan 2 zinnen");
   });
 });
+
+describe("teksten voor de medewerker, geen instructies voor de coach", () => {
+  // De adviesregels zijn instructies voor de coach ("Maak onderscheid…", "Adviseer…"); die komen nooit in beeld.
+  const instructie = /^(Adviseer|Overweeg|Maak onderscheid|Maak in het advies|Zie |Betreft|Stel het nooit|Gebruik .* vooral wanneer)|de medewerker|use case/i;
+  const beschrijvingen = [
+    "Ik wil een dashboard bouwen voor mijn afdeling",
+    "Ik wil een interne webapplicatie ontwikkelen met AI",
+    "Elke week een herinnering in Teams sturen als een SharePoint-lijst is bijgewerkt",
+    "Elke maand de verlofaanvragen in AFAS controleren en een melding sturen",
+    "Mails samenvatten en een conceptantwoord schrijven",
+    "Documenten in AFAS laten classificeren met AI",
+  ];
+
+  it("elke tool heeft een korte uitleg en waar hij niet geschikt voor is", () => {
+    for (const t of tools.tools) {
+      for (const x of [t.uitleg.waarom, t.uitleg.niet_geschikt_voor]) {
+        expect(controleerBericht(x, content.teksten.schrijfregels), `${t.id}: ${x}`).toEqual([]);
+        expect(x, t.id).not.toMatch(instructie);
+      }
+    }
+  });
+
+  it("het tooladvies van de oefencoach bevat geen regelteksten", () => {
+    for (const b of beschrijvingen) {
+      const a = oefenToolkeuze(b, regels, tools, [])!;
+      const teksten = [a.motivatie, ...a.redenen, a.niet_geschikt_voor ?? "", ...a.alternatieven.map((x) => x.waarom_niet)];
+      for (const t of teksten.flatMap((x) => x.split(/(?<=[.!?])\s+/))) expect(t, `${b}: ${t}`).not.toMatch(instructie);
+    }
+  });
+});
+

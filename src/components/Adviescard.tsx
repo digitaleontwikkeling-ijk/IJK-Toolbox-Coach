@@ -114,7 +114,16 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
             .replace("{link}", `${window.location.origin}${volledigPad(adviesPad(advies.id))}`),
         )}`
       : null;
-  const redenen = advies.tooladvies.redenen?.length ? advies.tooladvies.redenen.slice(0, 2) : advies.tooladvies.motivatie ? [advies.tooladvies.motivatie] : [];
+  // Geen redenen opgeslagen (ouder advies)? Dan de vaste uitleg van de tool, niet de oude motivatie: die kon
+  // instructies voor de coach bevatten.
+  const uitlegTool = content.tools.tools.find((x) => x.id === advies.tooladvies.tool)?.uitleg.waarom;
+  const redenen = advies.tooladvies.redenen?.length
+    ? advies.tooladvies.redenen.slice(0, 2)
+    : uitlegTool
+      ? [uitlegTool]
+      : advies.tooladvies.motivatie
+        ? [advies.tooladvies.motivatie]
+        : [];
 
   const antwoordenTabel = (
         <section>
