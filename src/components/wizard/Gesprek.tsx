@@ -12,6 +12,7 @@
  */
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ChatBericht } from "@/domain/wizard";
+import { afwijkingen } from "@/domain/toelichting";
 import { Keuze } from "../Keuze";
 import type { StapProps } from "./types";
 import { afgeleidBij, beurten, isAfgerond, type Beurt } from "./velden";
@@ -216,6 +217,12 @@ export function Gesprek({ content, data, wijzig, coachBezig, coachNietBeschikbaa
           <li className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
             <span className="gesprek__wie">Coach</span>
             <p ref={klaarRef} tabIndex={-1} style={{ margin: 0 }}>{t.klaar}</p>
+            {/* Koos je minder risico dan ik voorstelde? Dan vraag ik nog één keer of dat klopt (de uitkomst blijft uit je antwoorden komen). */}
+            {afwijkingen(content.regelset, data.checks, data.coachVoorstellen).map((a) => (
+              <p key={a.sleutel} className="info afwijking">
+                {t.afwijking.replace("{vraag}", a.vraag).replace("{voorstel}", a.voorstel).replace("{gekozen}", a.gekozen)}
+              </p>
+            ))}
             <Chat bij="klaar" berichten={berichtenBij("klaar")} bezig={chatBezig} label={t.chat_label_klaar} t={t} onVerstuur={onChat} />
           </li>
         )}

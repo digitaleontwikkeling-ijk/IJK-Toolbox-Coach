@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.12"
+versie: "0.13"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -140,7 +140,7 @@ minimum_info:
       - Systemen aan elkaar koppelen
       - Een eigen app of tool bouwen
     herkennen:
-      - [samenvat, schrijf, mail, notulen, tekst, document, overzicht, dashboard, rapport, automatis, koppel, verwerk, app, applicatie, bouw, herinner, verstuur, zoek, analyse, controleer]
+      - [samenvat, schrijf, mail, notulen, tekst, document, overzicht, dashboard, rapport, automatis, koppel, verwerk, app, applicatie, bouw, herinner, verstuur, zoek, analyse, controleer, prototype, keur, beoordeel, vragenlijst, intake, actielijst]
   - id: omgeving
     naam: Omgeving
     vraag: Waar staan de gegevens die je nodig hebt?
@@ -170,13 +170,19 @@ minimum_info:
       - Regelmatig, voor mezelf
       - Regelmatig, voor mijn team
       - Regelmatig, voor de afdeling of heel IJK
+      - Regelmatig, ook voor klanten of mensen buiten IJK
     herkennen:
       - [elke dag, dagelijks, elke week, wekelijks, maandelijks, elke maand, eenmalig, één keer, een keer, regelmatig, steeds, telkens, elk kwartaal]
-      - [mezelf, voor mij, mijn team, team, collega, afdeling, organisatie, iedereen, klanten]
+      - [mezelf, voor mij, mijn team, team, collega, afdeling, organisatie, iedereen, klanten, extern, buiten ijk]
   - id: ervaring
     naam: Ervaring
     vraag: Hoeveel ervaring heb je met het bouwen of automatiseren van digitale oplossingen?
     altijd_vragen: true
+
+# Te vaag om te adviseren (tools 0.13): een korte beschrijving zonder taak en zonder resultaat. Dan vraagt de coach
+# eerst om een concreet werkdoel, nog vóór de vragen en het tooladvies. TODO: valideren door Team DO
+te_vaag:
+  min_woorden: 15
 
 # Ervaring en ondersteuning. Ervaring verandert nooit de kleur van het advies; wel het tooladvies (een tool die
 # meer ervaring vraagt, alleen met begeleiding) en de stappen in "Zo pak je het aan".
@@ -224,11 +230,14 @@ ervaring:
     - tool: claude_code
       minimaal: gevorderd
       ondersteuning_als_lager: meebouwen
-      opmerking: Claude Code vraagt ervaring met programmeren. Met jouw ervaring adviseer ik het alleen met begeleiding van Team DO.
+      # Lager niveau: eerst begeleiding, geen licentie aanvragen (knop en stap vervallen). TODO: valideren door Team DO
+      eerst_begeleiding: true
+      opmerking: Claude Code vraagt ervaring met programmeren. Vraag daarom nog geen licentie aan, maar begeleiding; Team DO bekijkt met je of Claude Code past en bouwt mee.
     - tool: azure_openai
       minimaal: expert
       ondersteuning_als_lager: meebouwen
-      opmerking: Azure OpenAI vraagt technische kennis. Met jouw ervaring adviseer ik het alleen met begeleiding van Team DO.
+      eerst_begeleiding: true
+      opmerking: Azure OpenAI vraagt technische kennis. Vraag daarom nog geen toegang aan, maar begeleiding; Team DO bekijkt met je wat past.
     - tool: hubbi
       minimaal: basis
       ondersteuning_als_lager: opstart
@@ -239,7 +248,8 @@ ervaring:
 aanpak:
   per_tool:
     m365_copilot:
-      - { id: copilot_licentie, tekst: Vraag de licentie Copilot for Microsoft 365 aan met de knop hieronder. }
+      # TODO: valideren door ICT/Team DO: kan dit met Copilot Chat in het gewone account, en moet de leidinggevende akkoord geven?
+      - { id: copilot_licentie, tekst: "Probeer het eerst met Copilot Chat in je gewone Microsoft 365-account. Is dat niet genoeg? Vraag dan de uitgebreide licentie aan, met akkoord van je leidinggevende." }
       - { id: copilot_proberen, tekst: Probeer het eerst met een test-mail of een oefendocument zonder persoonsgegevens. }
       - { id: copilot_controleren, tekst: Lees elke tekst van Copilot na voordat je hem verstuurt of gebruikt. }
     copilot_workflows:

@@ -81,6 +81,8 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
               <p className="tool-begeleiding"><strong>{content.teksten.fase1.begeleiding_titel}:</strong> {o.opmerking}</p>
             ) : null;
           })()}
+          {/* Tooladvies is geen toestemming: dat bepalen de zes checks. */}
+          <p className="hulptekst tool-geen-toestemming">{content.teksten.fase1.geen_toestemming}</p>
           {(advies.aanvullend?.length ?? 0) > 0 && (
             <div className="tool-aanvullend">
               <h4>{ta.aanvullend_titel}</h4>

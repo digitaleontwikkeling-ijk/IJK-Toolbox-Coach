@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { geldigeLink, MAX_VERDUIDELIJKENDE_VRAGEN, type WizardData } from "@/domain/wizard";
-import { ervaringUit, vragenVoorPunten } from "@/domain/fase1";
+import { ervaringUit, teVaag, vragenVoorPunten } from "@/domain/fase1";
 import { Adviescard } from "../Adviescard";
 import { Chatvenster, CHAT_INVOER_ID } from "../Chatvenster";
 import { Stappenbalk } from "../Stappenbalk";
@@ -260,6 +260,11 @@ export function Wizard() {
       setFout("Beschrijf eerst wat je wilt bereiken.");
       return;
     }
+    // Te vaag om te adviseren ("Ik wil iets met AI om tijd te besparen")? Eerst een concreet werkdoel.
+    if (!d.verduidelijkingGevraagd && teVaag(content!.tools, d.beschrijving)) {
+      setFout(`${content!.teksten.fase1.te_vaag} ${content!.teksten.fase1.te_vaag_voorbeeld}`);
+      return;
+    }
     setFout(null);
     if (!d.verduidelijkingGevraagd) {
       const r = await coach<{ vragen: { vraag: string; opties: string[] }[] }>("verduidelijk", { beschrijving: d.beschrijving });
@@ -289,7 +294,7 @@ export function Wizard() {
     // Pas tooladvies als alle punten bekend zijn (de vragen over de minimale informatie zijn verplicht).
     const open = dataRef.current!.verduidelijking.findIndex((v) => v.punt && !v.antwoord.trim());
     if (open >= 0) {
-      setFout(content!.teksten.fase1.verplicht);
+      setFout(document.getElementById(`verduidelijking-${open}-eigen`) ? content!.teksten.fase1.eigen_leeg : content!.teksten.fase1.verplicht);
       if (weergaveRef.current === "lijst") {
         setTimeout(() => (document.querySelector(`#veld-verduidelijking-${open} input, #verduidelijking-${open}`) as HTMLElement | null)?.focus(), 50);
       }
@@ -397,6 +402,7 @@ export function Wizard() {
       await api(`/api/concept/${vorige.id}`, { method: "DELETE" });
       setVorige(null);
       setVorigeVerwijderd(true);
+      // De knop is weg: zet de focus op de beschrijving, waar je opnieuw begint.
       setTimeout(() => document.getElementById("beschrijving")?.focus(), 30);
     } catch {
       setFout("Het onafgemaakte idee kon niet worden verwijderd. Probeer het opnieuw.");

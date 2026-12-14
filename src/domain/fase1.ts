@@ -39,6 +39,20 @@ export function inBeschrijving(p: ToolsConfig["minimum_info"][number], beschrijv
   return p.herkennen.every((groep) => groep.some((w) => komtVoor(beschrijving, w)));
 }
 
+/**
+ * Is de beschrijving te vaag om te adviseren? Kort (minder dan `te_vaag.min_woorden` woorden) én geen taak en geen
+ * resultaat te herkennen, zoals "Ik wil iets met AI om tijd te besparen". Dan eerst een concreet werkdoel.
+ */
+export function teVaag(tools: ToolsConfig, beschrijving: string): boolean {
+  const woordenAantal = beschrijving.trim().split(/\s+/).filter(Boolean).length;
+  if (woordenAantal >= tools.te_vaag.min_woorden) return false;
+  const herkend = (id: string) => {
+    const p = tools.minimum_info.find((x) => x.id === id);
+    return p ? inBeschrijving(p, beschrijving) : false;
+  };
+  return !herkend("taak") && !herkend("resultaat");
+}
+
 /** De checklist "Wat we al weten". */
 export function punten(tools: ToolsConfig, beschrijving: string, verduidelijking: VerduidelijkingItem[]): Punt[] {
   return tools.minimum_info.map((p) => {
@@ -81,6 +95,8 @@ export interface Ondersteuning {
   stap?: string;
   /** Vraagt de tool meer ervaring dan de medewerker heeft? Dan deze uitleg bij het tooladvies. */
   opmerking?: string;
+  /** En dan eerst begeleiding, zonder licentie- of accountaanvraag (per tool in tools.yaml). */
+  eerstBegeleiding?: boolean;
 }
 
 /**
@@ -97,12 +113,20 @@ export function ondersteuningVoor(tools: ToolsConfig, ervaring: string | null | 
   const lager = eis ? niveau < e.niveaus.findIndex((n) => n.id === eis.minimaal) : false;
   if (eis && lager && volgorde.indexOf(eis.ondersteuning_als_lager) < volgorde.indexOf(id)) id = eis.ondersteuning_als_lager;
   const o = e.ondersteuning.find((x) => x.id === id)!;
-  return { id: o.id, naam: o.naam, tekst: o.tekst, ...(o.stap ? { stap: o.stap } : {}), ...(eis && lager ? { opmerking: eis.opmerking } : {}) };
+  return { id: o.id, naam: o.naam, tekst: o.tekst, ...(o.stap ? { stap: o.stap } : {}), ...(eis && lager ? { opmerking: eis.opmerking, ...(eis.eerst_begeleiding ? { eerstBegeleiding: true } : {}) } : {}) };
 }
 
 /** Is begeleiding van Team DO nodig (meebouwen of opstart)? Dan toont de adviescard "Begeleiding aanvragen". */
 export function begeleidingNodig(o: Ondersteuning | null): boolean {
   return o?.id === "meebouwen" || o?.id === "opstart";
+}
+
+/**
+ * Vraagt de tool meer ervaring dan je hebt, en staat bij die tool eerst_begeleiding aan? Dan eerst begeleiding: geen licentie of account
+ * aanvragen (die stap en de knop vervallen); Team DO bekijkt eerst of de tool past.
+ */
+export function alleenMetBegeleiding(o: Ondersteuning | null | undefined): boolean {
+  return !!o?.eerstBegeleiding;
 }
 
 export interface AanpakStap {
@@ -138,12 +162,13 @@ export function aanpakStappen(
   const steun = invoer.ondersteuning?.stap ? [{ id: `ondersteuning_${invoer.ondersteuning.id}`, tekst: invoer.ondersteuning.stap }] : [];
   let stappen: AanpakStap[];
   switch (invoer.vervolgactie) {
+    // Vraagt de tool meer ervaring dan je hebt (opmerking)? Dan eerst begeleiding en geen licentie aanvragen.
     case "accountaanvraag":
-      stappen = [vanTool[0]!, ...steun, ...vanTool.slice(1)];
+      stappen = alleenMetBegeleiding(invoer.ondersteuning) ? [...steun, ...vanTool.slice(1)] : [vanTool[0]!, ...steun, ...vanTool.slice(1)];
       break;
     case "accountaanvraag_met_voorwaarden":
       stappen = [
-        vanTool[0]!,
+        ...(alleenMetBegeleiding(invoer.ondersteuning) ? [] : [vanTool[0]!]),
         ...steun,
         ...invoer.voorwaarden.map((v, i) => ({ id: `voorwaarde_${i + 1}`, tekst: v })),
         ...vanTool.slice(1),
@@ -193,7 +218,7 @@ export function letOpPunten(regelset: Regelset, checks: Record<string, unknown>)
     .flatMap((c) =>
       c.antwoorden
         .filter((a) => a.extra_regelen && lijst(checks[c.id]).includes(a.id))
-        .map((a) => ({ id: `${c.id}.${a.id}`, risico: `${c.naam}: ${a.kort ?? a.label}`, maatregel: a.extra_regelen! })),
+        .map((a) => ({ id: `${c.id}.${a.id}`, risico: `${c.naam}: ${a.kort ?? a.label}`, maatregel: a.let_op ?? a.extra_regelen! })),
     )
     .slice(0, 3);
 }

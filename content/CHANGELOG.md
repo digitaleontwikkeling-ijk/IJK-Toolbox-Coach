@@ -3,6 +3,42 @@
 Elke inhoudelijke wijziging krijgt een nieuw versienummer in `regelset.yaml` (of `tools.yaml`).
 Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is met welke regels een advies is gegeven.
 
+## regelset 0.9.3, tools 0.13 en teksten: feedback van de AI governance & compliance officer
+
+Aanleiding: test met vijf scenario's (T01–T05, december 2026). De beslisregels (kleuren, toetsers, signalen) zijn
+niet veranderd. TODO: valideren door toetsers en Team DO
+
+- **Vaag doel eerst concreet maken** (T02). Nieuw in `tools.yaml`: `te_vaag` (korter dan 15 woorden en geen taak of
+  resultaat te herkennen). Dan vraagt de coach om een concreet werkdoel, met een voorbeeld, nog vóór de vragen.
+  De intro en de hulptekst bij de beschrijving vragen om een concrete taak.
+- **"Iets anders" zonder eigen antwoord** geeft nu de melding wat je moet doen (was: "Kies een antwoord").
+- **Tooladvies is geen toestemming.** Bij het tooladvies: "Deze tool past mogelijk bij je doel. Dat is nog geen
+  toestemming; de zes checks bepalen wat je ermee mag doen."
+- **Extern gebruik** is een antwoord bij "Hoe vaak gebruik je het, en voor wie?".
+- **Data: Intern** zegt nu dat je bij namen van collega's (notulen, actielijst) ook Persoonsgegevens kiest.
+- **Systemen: lezen of koppelen?** Nieuwe hulptekst: alleen ophalen (ook via een koppeling) is Lezen; gegevens in een
+  ander systeem zetten of wijzigen is Koppelen of Schrijven. Aparte vragen (welke systemen, terugschrijven,
+  automatisch of na bevestiging) zijn een wijziging van de check: voorgelegd aan de toetsers.
+- **Impact op de adviescard.** Bij "Waarom deze uitkomst" staat wat het gekozen niveau betekent, bijvoorbeeld "Groot
+  bij Beschikbaarheid betekent: een kritisch IJK-proces of de dienstverlening aan klanten valt langdurig uit."
+- **Let op voluit.** Nieuw bij de antwoorden van Afhankelijkheid: `let_op` (bijvoorbeeld "Schrijf op hoe je oplossing
+  werkt en laat de beveiliging controleren…" in plaats van "+ documentatie, security").
+- **Begeleiding dringender** (T03). Vraagt de tool meer ervaring dan je hebt en is meebouwen nodig (Claude Code, Azure
+  OpenAI), dan is "Begeleiding aanvragen" de hoofdknop, verdwijnt de knop voor de licentie en de licentiestap.
+- **Microsoft 365 Copilot**: eerst Copilot Chat in het gewone account; de uitgebreide licentie met akkoord van je
+  leidinggevende (T01, T02). TODO: valideren door ICT
+- **Opnieuw laten beoordelen en productie.** Op de adviescard: "Geldt dit advies nog?" (doel ruimer, andere gegevens,
+  meer gebruikers: "Er is iets veranderd"; uitproberen is geen vrijgave voor productie).
+- **Eerst toetsen: nog niet ingediend.** Op de adviescard en bij Mijn aanvragen staat dat de toetsers de aanvraag pas
+  zien na "Aanvraag indienen voor toetsing". Bij Mijn aanvragen: eerdere adviezen blijven bewaard (T05).
+- **Afwijkingen van het voorstel van de coach** (T04). Kiest de medewerker minder risico dan de coach voorstelde
+  (zekerheid hoog of middel), dan vraagt de coach aan het eind of dat klopt, en ziet de toetser het.
+- **Toetser: waarom krijg jij deze aanvraag?** Per rol de antwoorden en beoordelingen die bij die rol horen, en wat we
+  vragen. Het overzicht zegt welke aanvragen bij de toetsers komen (Eerst toetsen na indienen; Niet op deze manier
+  ter informatie).
+- **Oefencoach** herkent inzetbaarheid, gezondheid en ziekte als persoonsgegevens, en fictieve gegevens als testdata.
+- **Onafgemaakt idee**: de knop heet "Stop met dat idee en begin opnieuw".
+
 ## tools 0.12: teksten voor de medewerker bij het tooladvies
 
 Aanleiding: bij "Waarom Claude Code" stond een instructie voor de coach ("Maak onderscheid tussen de ontwikkeltool en

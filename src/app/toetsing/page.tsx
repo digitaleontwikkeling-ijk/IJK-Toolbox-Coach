@@ -12,6 +12,7 @@ export default async function ToetsingPagina() {
     <>
       <h1>{t.titel}</h1>
       <p className="instructie">{t.intro}</p>
+      <p className="hulptekst">{t.welke}</p>
       <AdviezenLijst modus="toetsing" />
     </>
   );

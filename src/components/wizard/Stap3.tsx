@@ -7,6 +7,7 @@
 import type { Check } from "@/domain/content-schema";
 import type { OpenVraag } from "@/domain/verdieping";
 import { Keuze } from "../Keuze";
+import { afwijkingen } from "@/domain/toelichting";
 import type { StapProps } from "./types";
 import { alleVelden, alsLijst, JA_NEE, naarJaNee, verdiepingVan, zichtbareVlaggen } from "./velden";
 
@@ -232,6 +233,11 @@ export function Stap3({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
             }
           />
         </div>
+      ))}
+      {afwijkingen(content.regelset, data.checks, data.coachVoorstellen).map((x) => (
+        <p key={x.sleutel} className="info afwijking">
+          {content.teksten.gesprek.afwijking.replace("{vraag}", x.vraag).replace("{voorstel}", x.voorstel).replace("{gekozen}", x.gekozen)}
+        </p>
       ))}
     </>
   );

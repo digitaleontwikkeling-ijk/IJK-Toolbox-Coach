@@ -39,6 +39,7 @@ export function MijnAanvragen() {
         Hier staan je adviezen en aanvragen. Is er iets veranderd aan je idee? Doorloop de wizard dan opnieuw: elke nieuwe
         toepassing of wijziging krijgt een eigen advies.
       </p>
+      {content && <p className="hulptekst">{content.teksten.mijn_aanvragen_bewaard}</p>}
       {afgerond && content && (
         <p className="info" role="status">{content.teksten.afronden.bevestiging.replace("{referentie}", afgerond)}</p>
       )}
@@ -59,7 +60,12 @@ export function MijnAanvragen() {
                   <span className="aanvraag__ref">{a.referentie}</span>
                   <span>{datum(a.aangemaaktOp)}</span>
                   <span className="badge-kleur" style={{ background: k.hex, color: k.tekstkleur }}>{k.uitkomst}</span>
-                  <span className="status">Status: {content.teksten.statussen[a.status]}</span>
+                  <span className="status">
+                    Status:{" "}
+                    {a.status === "advies_gegeven" && k.vervolgactie === "toetsing"
+                      ? content.teksten.status_nog_niet_ingediend
+                      : content.teksten.statussen[a.status]}
+                  </span>
                 </div>
                 <p style={{ margin: 0 }}>
                   <ToolIcoon content={content} tool={a.tooladvies.tool} /><strong>{toolWeergave(content, a.tooladvies)}</strong> · {a.beschrijving.length > 160 ? `${a.beschrijving.slice(0, 160)}…` : a.beschrijving}

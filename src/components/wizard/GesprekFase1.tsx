@@ -81,7 +81,8 @@ export function GesprekFase1(props: Props) {
   // Eén vraag tegelijk: begin bij de eerste vraag zonder antwoord.
   const eersteOpen = Math.max(0, vragen.findIndex((v) => !v.antwoord.trim()));
   const [huidige, setHuidige] = useState(eersteOpen);
-  const [vraagFout, setVraagFout] = useState(false);
+  // Welke melding: geen antwoord, of "Iets anders" aangevinkt zonder eigen tekst (dan staat het tekstveld er).
+  const [vraagFout, setVraagFout] = useState<string | null>(null);
   const nr = Math.min(huidige, Math.max(0, vragen.length - 1));
   const actief =
     data.stap === 1
@@ -207,11 +208,11 @@ export function GesprekFase1(props: Props) {
           i={nr}
           v={v}
           zet={(w) => {
-            setVraagFout(false);
+            setVraagFout(null);
             wijzig((d) => ({ ...d, verduidelijking: d.verduidelijking.map((x, j) => (j === nr ? { ...x, ...w } : x)) }));
           }}
         />
-        {vraagFout && <p className="foutmelding" role="alert">{f1.verplicht}</p>}
+        {vraagFout && <p className="foutmelding" role="alert">{vraagFout}</p>}
         <WatIkWeet content={content} data={data} />
         {laatste && chat("verduidelijking")}
         <div className="knoppen">
@@ -221,10 +222,10 @@ export function GesprekFase1(props: Props) {
             disabled={!!coachBezig}
             onClick={() => {
               if (v.punt && !v.antwoord.trim()) {
-                setVraagFout(true);
+                setVraagFout(document.getElementById(`verduidelijking-${nr}-eigen`) ? f1.eigen_leeg : f1.verplicht);
                 return;
               }
-              setVraagFout(false);
+              setVraagFout(null);
               if (laatste) props.onVolgende1();
               else {
                 setHuidige(nr + 1);

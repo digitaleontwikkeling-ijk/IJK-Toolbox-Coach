@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.9.2"
+versie: "0.9.3"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -91,7 +91,7 @@ checks:
       - { id: openbaar, label: Openbaar, kleur: groen,
           uitleg: "Informatie die iedereen mag zien, zoals teksten op de website van IJK of openbare cijfers." }
       - { id: intern, label: Intern, kleur: groen,
-          uitleg: "Informatie voor medewerkers van IJK, zoals werkinstructies of interne overzichten, zonder gegevens over personen." }
+          uitleg: "Informatie voor medewerkers van IJK, zoals werkinstructies of interne overzichten, zonder gegevens over personen. Staan er namen van collega's in, zoals in notulen of een actielijst? Kies dan ook Persoonsgegevens." }
       - { id: persoonsgegevens, label: Persoonsgegevens, kleur: oranje,
           uitleg: "Naam, e-mailadres, personeelsnummer, of alles wat je direct of indirect aan een persoon kunt koppelen." }
       - { id: vertrouwelijk, label: Vertrouwelijk/gevoelig, kleur: oranje,
@@ -107,6 +107,9 @@ checks:
     toetser: toetser_architect
     meerdere: true
     hulp:
+      # Regelset 0.9.3: uitleg naar aanleiding van de test (lezen of koppelen). TODO: valideren door toetsers
+      - kop: Lezen of koppelen?
+        tekst: "Kijk naar wat er met de gegevens gebeurt. Haalt de oplossing alleen gegevens op, ook via een koppeling? Kies Lezen. Zet hij gegevens in een ander systeem of wijzigt hij iets? Kies Koppelen of Schrijven."
       - kop: Voorwaarde bij Lezen
         tekst: Via een goedgekeurde koppeling en met IJK-credentials (alleen lezen).
     antwoorden:
@@ -119,7 +122,7 @@ checks:
         kleur: geel
         voorwaarde: Gebruik de goedgekeurde koppeling en IJK-credentials met alleen leesrechten.
       - { id: koppelen, label: Koppelen, kleur: oranje,
-          uitleg: "De oplossing verbindt twee of meer systemen met elkaar, zodat er gegevens worden uitgewisseld." }
+          uitleg: "De oplossing verbindt twee of meer systemen met elkaar, zodat gegevens van het ene naar het andere systeem gaan. Alleen gegevens ophalen is Lezen." }
       - { id: schrijven, label: Schrijven in bedrijfssystemen, kleur: oranje,
           uitleg: "De oplossing maakt, wijzigt of verwijdert gegevens in een bedrijfssysteem, zoals AFAS." }
 
@@ -243,18 +246,22 @@ checks:
         kort: Persoonlijke oplossing
         kleur: groen
         extra_regelen: "+ documentatie, security"
+        # Voluit voor "Let op" op de adviescard (regelset 0.9.3). TODO: valideren door toetsers
+        let_op: Schrijf op hoe je oplossing werkt en laat de beveiliging controleren, zoals wie toegang heeft en waar wachtwoorden staan.
       - id: team
         uitleg: "Je team rekent op de oplossing in het dagelijkse werk. Als hij stopt, heeft je team er last van."
         label: Vast onderdeel van het werk van mijn team (teamoplossing)
         kort: Teamoplossing
         kleur: oranje
         extra_regelen: "+ eigenaarschap, beheer, logging"
+        let_op: Spreek af wie eigenaar is en wie het beheer doet, en zorg dat je kunt terugzien wat de oplossing heeft gedaan (logging).
       - id: bedrijf
         uitleg: "Een IJK-proces of de dienstverlening aan klanten hangt van de oplossing af."
         label: Vast onderdeel van een IJK-proces (bedrijfsoplossing)
         kort: Bedrijfsoplossing
         kleur: oranje
         extra_regelen: "+ monitoring, architectuur, continuïteit, lifecycle management"
+        let_op: Laat de oplossing bewaken (monitoring) en de architectuur toetsen, regel wat er gebeurt bij uitval, en plan onderhoud en vervanging (lifecycle management).
 
 # Extra vragen die alleen bij een bepaald antwoord worden gesteld.
 # (De vraag "Gaat het advies over mensen?" is in regelset 0.8 opgegaan in de AI-vraag over invloed op mensen.)
