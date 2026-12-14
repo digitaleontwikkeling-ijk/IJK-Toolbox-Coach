@@ -230,10 +230,13 @@ ervaring:
     - tool: claude_code
       minimaal: gevorderd
       ondersteuning_als_lager: meebouwen
+      # Lager niveau: eerst begeleiding, geen licentie aanvragen (knop en stap vervallen). TODO: valideren door Team DO
+      eerst_begeleiding: true
       opmerking: Claude Code vraagt ervaring met programmeren. Vraag daarom nog geen licentie aan, maar begeleiding; Team DO bekijkt met je of Claude Code past en bouwt mee.
     - tool: azure_openai
       minimaal: expert
       ondersteuning_als_lager: meebouwen
+      eerst_begeleiding: true
       opmerking: Azure OpenAI vraagt technische kennis. Vraag daarom nog geen toegang aan, maar begeleiding; Team DO bekijkt met je wat past.
     - tool: hubbi
       minimaal: basis

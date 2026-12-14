@@ -95,6 +95,8 @@ export interface Ondersteuning {
   stap?: string;
   /** Vraagt de tool meer ervaring dan de medewerker heeft? Dan deze uitleg bij het tooladvies. */
   opmerking?: string;
+  /** En dan eerst begeleiding, zonder licentie- of accountaanvraag (per tool in tools.yaml). */
+  eerstBegeleiding?: boolean;
 }
 
 /**
@@ -111,7 +113,7 @@ export function ondersteuningVoor(tools: ToolsConfig, ervaring: string | null | 
   const lager = eis ? niveau < e.niveaus.findIndex((n) => n.id === eis.minimaal) : false;
   if (eis && lager && volgorde.indexOf(eis.ondersteuning_als_lager) < volgorde.indexOf(id)) id = eis.ondersteuning_als_lager;
   const o = e.ondersteuning.find((x) => x.id === id)!;
-  return { id: o.id, naam: o.naam, tekst: o.tekst, ...(o.stap ? { stap: o.stap } : {}), ...(eis && lager ? { opmerking: eis.opmerking } : {}) };
+  return { id: o.id, naam: o.naam, tekst: o.tekst, ...(o.stap ? { stap: o.stap } : {}), ...(eis && lager ? { opmerking: eis.opmerking, ...(eis.eerst_begeleiding ? { eerstBegeleiding: true } : {}) } : {}) };
 }
 
 /** Is begeleiding van Team DO nodig (meebouwen of opstart)? Dan toont de adviescard "Begeleiding aanvragen". */
@@ -120,11 +122,11 @@ export function begeleidingNodig(o: Ondersteuning | null): boolean {
 }
 
 /**
- * Vraagt de tool meer ervaring dan je hebt én is meebouwen nodig? Dan eerst begeleiding: geen licentie of account
+ * Vraagt de tool meer ervaring dan je hebt, en staat bij die tool eerst_begeleiding aan? Dan eerst begeleiding: geen licentie of account
  * aanvragen (die stap en de knop vervallen); Team DO bekijkt eerst of de tool past.
  */
 export function alleenMetBegeleiding(o: Ondersteuning | null | undefined): boolean {
-  return !!o?.opmerking && o.id === "meebouwen";
+  return !!o?.eerstBegeleiding;
 }
 
 export interface AanpakStap {

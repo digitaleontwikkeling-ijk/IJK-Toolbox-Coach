@@ -402,6 +402,8 @@ export function Wizard() {
       await api(`/api/concept/${vorige.id}`, { method: "DELETE" });
       setVorige(null);
       setVorigeVerwijderd(true);
+      // De knop is weg: zet de focus op de beschrijving, waar je opnieuw begint.
+      setTimeout(() => document.getElementById("beschrijving")?.focus(), 30);
     } catch {
       setFout("Het onafgemaakte idee kon niet worden verwijderd. Probeer het opnieuw.");
     }

@@ -353,7 +353,7 @@ export const toolsSchema = z
       niveaus: z.array(z.object({ id, naam: tekst, label: tekst, ondersteuning: id })).min(2),
       ondersteuning: z.array(z.object({ id, naam: tekst, tekst, stap: tekst.optional() })).min(1),
       per_tool: z
-        .array(z.object({ tool: id, minimaal: id, ondersteuning_als_lager: id, opmerking: tekst }))
+        .array(z.object({ tool: id, minimaal: id, ondersteuning_als_lager: id, opmerking: tekst, eerst_begeleiding: z.boolean().default(false) }))
         .default([]),
     }),
     aanpak: z.object({
