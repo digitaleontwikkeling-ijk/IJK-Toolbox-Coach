@@ -23,10 +23,10 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   await expect(page).toHaveURL(new RegExp(`${B}/wizard/(\\?concept=.*)?$`));
   await page.getByLabel("Jouw use case").fill("HR-gegevens van mijn afdeling wekelijks automatisch in AFAS verwerken.");
   await page.getByRole("button", { name: "Volgende →" }).click();
-  // Eerst de vragen (één tegelijk), met "Wat ik al weet"; pas daarna het tooladvies.
+  // Eerst de vragen (één tegelijk), met "Dit wil ik weten voordat ik een tool adviseer"; pas daarna het tooladvies.
   const vraagKop = page.locator("h2").filter({ hasText: /^(Ik heb nog|Vraag \d+ van \d+)/ });
   await expect(vraagKop.first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Wat ik al weet" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Dit wil ik weten voordat ik een tool adviseer" })).toBeVisible();
   for (let n = 0; n < 6 && (await vraagKop.count()); n++) {
     const kop = await vraagKop.first().innerText();
     const veld = page.locator('[id^="veld-verduidelijking-"]').first();

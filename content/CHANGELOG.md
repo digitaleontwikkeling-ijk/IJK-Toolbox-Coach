@@ -3,6 +3,16 @@
 Elke inhoudelijke wijziging krijgt een nieuw versienummer in `regelset.yaml` (of `tools.yaml`).
 Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is met welke regels een advies is gegeven.
 
+
+## tools 0.14: "Wat ik al weet" in gewone zinnen
+
+- De punten die de coach minimaal wil weten vóór het tooladvies hebben begrijpelijke namen: "Wat de oplossing moet
+  doen", "Waar je gegevens staan", "Wat het oplevert", "Hoe vaak je het gebruikt, en voor wie" en "Hoeveel ervaring je
+  hebt met bouwen of automatiseren" (was: Taak, Omgeving, Resultaat, Frequentie en gebruikers, Ervaring).
+- Titel "Dit wil ik weten voordat ik een tool adviseer" (was "Wat ik al weet"); per punt staat erbij waar het
+  vandaan komt: "weet ik uit je use case", "weet ik uit je antwoord" of "vraag ik nog". Onder elkaar in plaats van op
+  één regel. Geen wijziging in de vragen of de regels.
+
 ## regelset 0.9.3, tools 0.13 en teksten: feedback van de AI governance & compliance officer
 
 Aanleiding: test met vijf scenario's (T01–T05, december 2026). De beslisregels (kleuren, toetsers, signalen) zijn

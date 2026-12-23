@@ -16,7 +16,9 @@ export function WatIkWeet({ content, data }: Pick<StapProps, "content" | "data">
         {lijst.map((p) => (
           <li key={p.id} className={p.bekend ? "wat-ik-weet__bekend" : "wat-ik-weet__open"}>
             <span aria-hidden="true">{p.bekend ? "✓" : "○"}</span> {p.naam}
-            <span className="wat-ik-weet__status"> ({p.bekend ? t.bekend : t.open})</span>
+            <span className="wat-ik-weet__status">
+              {" "}({p.bron === "beschrijving" ? t.bekend_beschrijving : p.bron === "antwoord" ? t.bekend_antwoord : t.open})
+            </span>
           </li>
         ))}
       </ul>
