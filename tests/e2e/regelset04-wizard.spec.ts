@@ -83,7 +83,7 @@ test("toetser ziet het rode advies ter informatie, zonder besluitformulier", asy
   await login(page, "Testtoetser Compliance", { nieuwIdee: false });
   await expect(page.getByRole("heading", { name: /Ter informatie/ })).toBeVisible();
   await page.getByRole("link", { name: referentie }).click();
-  await expect(page.getByText("Bij deze uitkomst is er geen aanvraag en hoef je geen advies te geven.")).toBeVisible();
+  await expect(page.getByText("Alleen ter informatie; je hoeft geen advies te geven.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Advies vastleggen" })).toHaveCount(0);
 });
 

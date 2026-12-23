@@ -94,7 +94,7 @@ test("verduidelijkende vragen: meerdere antwoorden kiezen, en 'Iets anders' met 
 
   // Zonder antwoord op de verplichte vragen geen tooladvies.
   await page.getByRole("button", { name: "Volgende →" }).click();
-  await expect(page.locator(".foutmelding")).toContainText("Zonder dit antwoord kan ik geen tool adviseren.");
+  await expect(page.locator(".foutmelding")).toContainText("Kies een antwoord; dat heb ik nodig voor het tooladvies.");
   await beantwoordFase1(page);
   // Vooruit en terug: alle keuzes en het eigen antwoord staan er nog.
   await expect(page.getByRole("heading", { name: /Welke tool past/ })).toBeVisible();

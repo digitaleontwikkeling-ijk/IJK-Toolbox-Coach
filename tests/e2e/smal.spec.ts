@@ -7,14 +7,14 @@ test("wizard en adviescard werken op een smal scherm", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Wat wil je bereiken/ })).toBeVisible();
   await expect(page.getByLabel("Je vraag aan de coach")).toBeVisible();
 
-  // Een advies met DPIA-signaal: de uitleg bevat het lange woord "gegevensbeschermingseffectbeoordeling".
+  // Een advies met DPIA-signaal: de uitleg over de DPIA past op een smal scherm.
   await naarStap3(page, "Een verzuimdashboard voor de afdeling met gegevens uit AFAS.");
   await naarChecks(page);
   await kies(page, "bijzondere_persoonsgegevens", "Nee");
   await rustigeVerdieping(page, { kwetsbare_groepen: "Ja", grote_schaal: "Ja" });
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
-  await expect(page.locator(".adviescard")).toContainText("gegevensbeschermingseffectbeoordeling");
+  await expect(page.locator(".adviescard")).toContainText("volledige DPIA (privacybeoordeling)");
 
   const overloop = await page.evaluate(() => {
     const kaart = document.querySelector(".adviescard")!.getBoundingClientRect();

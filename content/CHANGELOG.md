@@ -4,6 +4,17 @@ Elke inhoudelijke wijziging krijgt een nieuw versienummer in `regelset.yaml` (of
 Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is met welke regels een advies is gegeven.
 
 
+
+## tools 0.15 en teksten: korter ("less is more")
+
+- Alle teksten in `teksten.yaml` nagelopen en ingekort zonder de inhoud te veranderen: dubbelingen, herhalingen en
+  uitleg die al uit de knop of de kop blijkt zijn weg (onder meer de uitleg vóór fase 2, "Wat nu?", privacy en AI,
+  toetsing, beheer en "Hoe werkt de coach?"). In "Hoe werkt de coach?" zijn "Uitleg bij het advies" en "Vragen
+  tussendoor" samengevoegd, en verouderde zinnen ("hooguit twee vragen", "om een andere tool vragen") aangepast.
+- Mijn aanvragen: de zin "Je eerdere adviezen blijven hier staan …" en de melding "Klaar. Je advies … is afgerond"
+  zijn weg (`mijn_aanvragen_bewaard` en `afronden.bevestiging` vervallen).
+- tools 0.15: de opmerkingen bij ervaring, de stap bij de opstartsessie en de eerste stap bij Microsoft 365 Copilot
+  korter. Geen wijziging in de regels, vragen of antwoordopties.
 ## tools 0.14: "Wat ik al weet" in gewone zinnen
 
 - De punten die de coach minimaal wil weten vóór het tooladvies hebben begrijpelijke namen: "Wat de oplossing moet
