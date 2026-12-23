@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.13"
+versie: "0.14"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -131,7 +131,7 @@ behoeften:
 # Wat al bekend is, wordt niet gevraagd. Ervaring wordt altijd gevraagd (bron: ervaring.niveaus).
 minimum_info:
   - id: taak
-    naam: Taak
+    naam: Wat de oplossing moet doen
     vraag: Wat moet de oplossing doen?
     opties:
       - Teksten, mails of documenten maken
@@ -142,7 +142,7 @@ minimum_info:
     herkennen:
       - [samenvat, schrijf, mail, notulen, tekst, document, overzicht, dashboard, rapport, automatis, koppel, verwerk, app, applicatie, bouw, herinner, verstuur, zoek, analyse, controleer, prototype, keur, beoordeel, vragenlijst, intake, actielijst]
   - id: omgeving
-    naam: Omgeving
+    naam: Waar je gegevens staan
     vraag: Waar staan de gegevens die je nodig hebt?
     opties:
       - In Microsoft 365, zoals Outlook, Teams, Excel of SharePoint
@@ -152,7 +152,7 @@ minimum_info:
     herkennen:
       - [outlook, teams, excel, sharepoint, word, onedrive, planner, microsoft, m365, afas, systeem, database, testdata, lokaal, mailbox]
   - id: resultaat
-    naam: Resultaat
+    naam: Wat het oplevert
     vraag: Wat heb je als het klaar is?
     opties:
       - Een tekst of document
@@ -163,7 +163,7 @@ minimum_info:
     herkennen:
       - [zodat, overzicht, dashboard, rapport, document, samenvatting, melding, herinnering, mail, app, lijst, concept]
   - id: gebruik
-    naam: Frequentie en gebruikers
+    naam: Hoe vaak je het gebruikt, en voor wie
     vraag: Hoe vaak gebruik je het, en voor wie?
     opties:
       - Eén keer, voor mezelf
@@ -175,7 +175,7 @@ minimum_info:
       - [elke dag, dagelijks, elke week, wekelijks, maandelijks, elke maand, eenmalig, één keer, een keer, regelmatig, steeds, telkens, elk kwartaal]
       - [mezelf, voor mij, mijn team, team, collega, afdeling, organisatie, iedereen, klanten, extern, buiten ijk]
   - id: ervaring
-    naam: Ervaring
+    naam: Hoeveel ervaring je hebt met bouwen of automatiseren
     vraag: Hoeveel ervaring heb je met het bouwen of automatiseren van digitale oplossingen?
     altijd_vragen: true
 
