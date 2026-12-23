@@ -62,13 +62,12 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   await expect(card.getByRole("button", { name: "Aanvraag indienen voor toetsing" })).toHaveCount(0);
   await expect(card.getByRole("button", { name: "Nieuw idee" })).toBeVisible();
 
-  // Afronden: naar Mijn aanvragen, met een bevestiging.
+  // Afronden: naar Mijn aanvragen, het advies staat bovenaan.
   const ref = (await page.locator(".adviescard__voet strong").innerText()).trim();
   await card.getByRole("button", { name: "Afronden" }).click();
   await page.waitForURL(/\/mijn-aanvragen\?afgerond=/);
-  await expect(page.locator(".info[role=status]")).toContainText(`Klaar. Je advies ${ref} is afgerond`);
   const rij = page.locator(".aanvraag").first();
-  await expect(rij).toContainText(/TC-\d{4}-\d{4}/);
+  await expect(rij).toContainText(ref);
   await expect(rij).toContainText("Eerst toetsen");
   await expect(rij).toContainText("In toetsing");
 });
@@ -96,10 +95,10 @@ test("Er is iets veranderd: wizard start opnieuw met vorige antwoorden en geeft 
   await expect(page.getByRole("heading", { name: "Direct aan de slag", level: 2 })).toBeVisible();
   await expect(page.locator(".adviescard")).toContainText(/TC-\d{4}-\d{4}/);
   // Claude Code: beheer bij Team Digitale Ontwikkeling; de aanvraag gaat per e-mail naar hun adres.
-  await expect(page.locator(".adviescard")).toContainText("Met de knop hieronder opent een e-mail aan Team Digitale Ontwikkeling (digitaleontwikkeling@ijk.nl) in je mailprogramma");
+  await expect(page.locator(".adviescard")).toContainText("De knop opent een e-mail aan Team Digitale Ontwikkeling (digitaleontwikkeling@ijk.nl)");
   await page.getByRole("button", { name: "Account aanvragen voor Claude Code" }).click();
   await expect(page.locator(".adviescard")).toContainText("Status: Account aangevraagd");
-  await expect(page.locator(".adviescard")).toContainText("er is een e-mail aan Team Digitale Ontwikkeling (digitaleontwikkeling@ijk.nl) geopend");
+  await expect(page.locator(".adviescard")).toContainText("Verstuur de e-mail aan Team Digitale Ontwikkeling (digitaleontwikkeling@ijk.nl)");
   // De e-mail: aan de beheerder, met het onderwerp "Aanvraag licentie <tool> - <naam>" (opnieuw te openen).
   const mail = await page.getByRole("link", { name: "Open de e-mail aan Team Digitale Ontwikkeling opnieuw" }).getAttribute("href");
   expect(mail).toMatch(/^mailto:digitaleontwikkeling@ijk\.nl\?subject=/);

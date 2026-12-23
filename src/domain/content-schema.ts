@@ -457,8 +457,7 @@ export const tekstenSchema = z.object({
   statussen: z.record(z.enum(STATUSSEN), tekst),
   /** Status "Advies gegeven" bij Eerst toetsen: nog niet ingediend bij de toetsers. */
   status_nog_niet_ingediend: tekst,
-  mijn_aanvragen_bewaard: tekst,
-  afronden: z.object({ knop: tekst, bevestiging: tekst }),
+  afronden: z.object({ knop: tekst }),
   onafgemaakt: z.object({ melding: tekst, knop: tekst, verwijderen: tekst, bevestig: tekst, verwijderd: tekst }),
   fase2_uitleg: z.object({
     titel: tekst,

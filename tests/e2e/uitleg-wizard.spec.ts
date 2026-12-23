@@ -6,7 +6,7 @@ import { geenRodeVlaggen, kies, login, naarStap3, naarChecks } from "./hulp";
 test("uitlegpagina is zonder inloggen te lezen en toegankelijk", async ({ page }) => {
   await page.goto("/hoe-werkt-het");
   await expect(page.getByRole("heading", { name: "Hoe werkt de coach?", level: 1 })).toBeVisible();
-  await expect(page.getByText("Maar de AI agent beslist niet")).toBeVisible();
+  await expect(page.getByText("maar die beslist niet of je idee mag")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Waarom bepaalt de AI agent niet de kleur?" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Wat gaat er naar de AI agent?" })).toBeVisible();
   await expect(page).toHaveTitle(/IJK Toolbox Coach/);
