@@ -6,6 +6,14 @@ app:
   uitgangspunt: Niet de tool bepaalt wat mag, maar wat je ermee doet.
   testdata_melding: "Proof of concept: gebruik alleen testgegevens en fictieve voorbeelden."
 
+# Welkomsttekst op de startpagina (inloggen). Eén alinea per regel.
+welkom:
+  titel: Welkom bij de IJK Toolbox Coach
+  tekst:
+    - Heb je een idee om je werk slimmer te doen met een digitale tool of AI? In een kort gesprek helpt de coach je een passende tool uit de IJK Toolbox te kiezen.
+    - Daarna kijk je samen of en hoe je ermee aan de slag kunt. Zo werk je snel én verantwoord.
+  inloggen: Inloggen
+
 # Schrijfregels voor berichten van de coach (v0.2, na de eerste test). De webapp haalt verboden openingen en
 # afsluiters weg; de tests controleren de lengte. TODO: valideren door Team DO
 schrijfregels:

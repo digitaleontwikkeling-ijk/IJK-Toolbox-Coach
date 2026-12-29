@@ -14,6 +14,15 @@ test("uitlegpagina is zonder inloggen te lezen en toegankelijk", async ({ page }
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
 
+test("startpagina: welkomsttekst over wat de coach is, daarna inloggen; toegankelijk", async ({ page }) => {
+  await page.goto("/login");
+  await expect(page.getByRole("heading", { name: "Welkom bij de IJK Toolbox Coach", level: 1 })).toBeVisible();
+  await expect(page.locator(".welkom")).toContainText("passende tool uit de IJK Toolbox");
+  await expect(page.getByRole("heading", { name: "Inloggen", level: 2 })).toBeVisible();
+  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+});
+
 test("links naar de uitleg: inlogpagina, voet, chatvenster en bij 'Waarom deze kleur?'", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByRole("main").getByRole("link", { name: "Hoe werkt de coach?" })).toHaveAttribute("href", "/hoe-werkt-het");

@@ -5,6 +5,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: welkomsttekst op de startpagina
+
+- Nieuw: `welkom` in `teksten.yaml`. De startpagina (inloggen) begint met "Welkom bij de IJK Toolbox Coach" en twee
+  korte alinea's over wat de coach is en waar hij voor dient; daarna het uitgangspunt, de link naar "Hoe werkt de
+  coach?" en het inloggen. Ook in de demo. Geen wijziging in de regels.
 ## tools 0.15 en teksten: korter ("less is more")
 
 - Alle teksten in `teksten.yaml` nagelopen en ingekort zonder de inhoud te veranderen: dubbelingen, herhalingen en

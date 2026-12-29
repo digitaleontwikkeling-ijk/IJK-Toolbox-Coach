@@ -482,3 +482,8 @@ fieldset.veld legend { font-weight: 600; padding: 0; }
 .aanpak { padding-left: 1.5rem; }
 .aanpak li { margin-bottom: 0.4rem; }
 .let-op li { margin-bottom: 0.4rem; }
+
+/* Startpagina: welkomsttekst */
+.welkom { max-width: 44rem; margin-bottom: 2rem; }
+.welkom p { font-size: 1.05rem; }
+.welkom__uitgangspunt { font-style: italic; color: var(--tekst-zacht); }

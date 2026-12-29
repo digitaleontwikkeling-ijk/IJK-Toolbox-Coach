@@ -408,6 +408,7 @@ export type Status = (typeof STATUSSEN)[number];
 
 export const tekstenSchema = z.object({
   app: z.object({ naam: tekst, uitgangspunt: tekst, testdata_melding: tekst }),
+  welkom: z.object({ titel: tekst, tekst: z.array(tekst).min(1), inloggen: tekst }),
   schrijfregels: z.object({
     max_zinnen: z.number().int().min(1),
     max_woorden: z.number().int().min(5),
