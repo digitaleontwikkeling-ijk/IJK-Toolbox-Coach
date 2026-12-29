@@ -10,9 +10,9 @@ app:
 welkom:
   titel: Welkom bij de IJK Toolbox Coach
   tekst:
-    - Binnen IJK vinden we het belangrijk dat je zelf innoveert en met digitale tools en AI je werk slimmer maakt. Tegelijk willen we dat we die technologie veilig en verantwoord gebruiken, zeker als het om gegevens van collega's of klanten gaat.
-    - Daar helpt de coach je bij. In een kort gesprek kies je samen een passende tool uit de IJK Toolbox. Daarna kijk je of en hoe je ermee aan de slag kunt, en wat je daarvoor moet regelen.
-    - Zo ga je snel aan de slag, met de zekerheid dat het veilig en verantwoord is.
+    - Binnen IJK moedigen we je aan om zelf te ontdekken hoe je met digitale tools en AI je werk slimmer en makkelijker kunt maken. Daarbij vinden we het belangrijk dat je deze technologie veilig en verantwoord gebruikt, zeker wanneer je werkt met gegevens van collega's of klanten.
+    - De IJK Toolbox Coach helpt je hierbij. In een kort gesprek ontdek je welke tools het beste bij jouw idee passen. Vervolgens kijk je samen met de coach of en onder welke voorwaarden je ermee aan de slag kunt en wat je daarvoor eventueel nog moet regelen.
+    - Zo kun je met vertrouwen aan de slag met jouw idee, op een veilige en verantwoorde manier.
   inloggen: Inloggen
 
 # Schrijfregels voor berichten van de coach (v0.2, na de eerste test). De webapp haalt verboden openingen en
