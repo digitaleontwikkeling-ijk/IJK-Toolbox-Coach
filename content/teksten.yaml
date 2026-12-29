@@ -425,7 +425,6 @@ gesprek:
   # Fase 1 als gesprek (wat wil je bereiken, vragen van de coach, tooladvies).
   # Eén alinea per regel.
   fase1_intro:
-    - Ik zoek een passende tool uit de IJK Toolbox en kijk daarna of en hoe je ermee aan de slag kunt.
     - Beschrijf een concrete taak; aan een tool hoef je nog niet te denken.
   # Label van het tekstveld (gesprek en formulier) en de kop boven de beschrijving bij een advies in Mijn aanvragen.
   beschrijving_label: Jouw use case
