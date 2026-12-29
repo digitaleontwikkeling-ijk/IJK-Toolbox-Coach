@@ -484,9 +484,12 @@ fieldset.veld legend { font-weight: 600; padding: 0; }
 .let-op li { margin-bottom: 0.4rem; }
 
 /* Startpagina: welkomsttekst */
-.welkom { max-width: 44rem; margin-bottom: 2rem; }
-.welkom p { font-size: 1.05rem; }
-.welkom__uitgangspunt { font-style: italic; color: var(--tekst-zacht); }
-.welkom--compact { margin-bottom: 1.25rem; }
-.welkom--compact p { margin: 0 0 0.4rem; font-size: 1rem; }
-.welkom__titel { font-weight: 700; font-size: 1.15rem !important; }
+.welkom {
+  margin-bottom: 2rem; padding: 1.25rem 1.5rem; background: var(--zand);
+  border-left: 6px solid var(--blad); border-radius: var(--radius);
+}
+.welkom p { font-size: 1.05rem; max-width: 52rem; margin: 0 0 0.6rem; }
+.welkom p:last-child { margin-bottom: 0; }
+.welkom h1 { margin-top: 0; }
+.welkom--compact { margin-bottom: 1.5rem; }
+.welkom__titel { font-family: var(--font-titel); font-weight: 700; font-size: 1.35rem !important; margin-bottom: 0.5rem !important; }

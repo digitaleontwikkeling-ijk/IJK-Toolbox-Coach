@@ -5,7 +5,7 @@
 import type { Teksten } from "@/domain/content-schema";
 
 export function Welkom({ teksten: t, hoeWerktHet, kop = true }: {
-  teksten: Pick<Teksten, "welkom" | "app" | "hoe_werkt_het">;
+  teksten: Pick<Teksten, "welkom" | "hoe_werkt_het">;
   hoeWerktHet: string;
   kop?: boolean;
 }) {
@@ -13,7 +13,6 @@ export function Welkom({ teksten: t, hoeWerktHet, kop = true }: {
     <section className={`welkom${kop ? "" : " welkom--compact"}`} aria-labelledby="welkom-titel">
       {kop ? <h1 id="welkom-titel">{t.welkom.titel}</h1> : <p id="welkom-titel" className="welkom__titel">{t.welkom.titel}</p>}
       {t.welkom.tekst.map((alinea) => <p key={alinea}>{alinea}</p>)}
-      <p className="welkom__uitgangspunt">{t.app.uitgangspunt}</p>
       {kop && <p><a href={hoeWerktHet}>{t.hoe_werkt_het.link}</a></p>}
     </section>
   );
