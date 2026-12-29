@@ -658,3 +658,29 @@ export const tekstenSchema = z.object({
   coach_niet_beschikbaar: tekst,
 });
 export type Teksten = z.infer<typeof tekstenSchema>;
+
+/** Portaal "IJK Digitale Ontwikkeling" (content/portaal.yaml): de startpagina met de ingangen. */
+export const portaalSchema = z.object({
+  versie: tekst,
+  titel: tekst,
+  ondertitel: tekst,
+  intro: z.array(tekst).min(1),
+  binnenkort: tekst,
+  ingangen: z
+    .array(
+      z.object({
+        id: tekst,
+        icoon: z.enum(["idee", "projecten", "experimenten"]),
+        titel: tekst,
+        naam: tekst,
+        tekst: z.array(tekst).min(1),
+        lijst_titel: tekst,
+        lijst: z.array(tekst).min(1),
+        knop: tekst,
+        /** "/..." = pagina in deze app, "https://..." = andere site, null = nog niet beschikbaar. */
+        link: z.string().regex(/^(\/(?!\/)|https:\/\/)/, "begint met / of https://").nullable(),
+      }),
+    )
+    .min(1),
+});
+export type Portaal = z.infer<typeof portaalSchema>;

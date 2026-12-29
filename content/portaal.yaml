@@ -1,0 +1,62 @@
+# Startpagina (portaal) "IJK Digitale Ontwikkeling", op /portaal. Beheer: Team Digitale Ontwikkeling.
+versie: "0.1"
+
+titel: IJK Digitale Ontwikkeling
+ondertitel: Samen slimmer en beter werken met technologie, data en AI
+intro:
+  - Binnen IJK ontdekken en benutten we de mogelijkheden van digitale technologie om ons werk slimmer, makkelijker en beter te maken.
+  - "Of je nu zelf een idee hebt, benieuwd bent waar we aan werken of wilt ontdekken welke nieuwe mogelijkheden we onderzoeken: hier vind je de juiste ingang."
+
+# Staat er bij een ingang nog geen link (null), dan staat deze tekst op de plek van de knop.
+binnenkort: Binnenkort beschikbaar
+
+# link: "/" is de Toolbox Coach zelf; een andere site begint met https://
+ingangen:
+  - id: toolbox-coach
+    icoon: idee
+    titel: Ik heb een idee en wil aan de slag
+    naam: IJK Toolbox Coach
+    tekst:
+      - Heb je een idee om je eigen werk of dat van je team slimmer, makkelijker of beter te maken?
+      - Bijvoorbeeld door AI te gebruiken, een proces te automatiseren of zelf een digitale oplossing te bouwen?
+      - De IJK Toolbox Coach helpt je op weg. Je ontdekt welke tools geschikt zijn voor jouw idee, wat je ermee mag doen en welke voorwaarden eventueel gelden.
+    lijst_titel: Wat kun je hier doen?
+    lijst:
+      - Je idee of use case beschrijven.
+      - Ontdekken welke digitale tools bij jouw idee passen.
+      - Controleren of je jouw idee veilig en verantwoord kunt uitvoeren.
+      - Ontdekken welke vervolgstappen nodig zijn.
+    knop: Ga naar de IJK Toolbox Coach
+    link: /
+
+  - id: projecten
+    icoon: projecten
+    titel: Ik wil weten waar we aan werken
+    naam: Projecten Digitale Ontwikkeling IJK
+    tekst:
+      - Benieuwd welke digitale projecten er binnen IJK lopen en hoe deze bijdragen aan slimmer en beter werken?
+      - Ontdek aan welke verbeteringen Team Digitale Ontwikkeling samen met de verschillende afdelingen werkt.
+    lijst_titel: Wat vind je hier?
+    lijst:
+      - Een overzicht van lopende en afgeronde projecten.
+      - De doelen, betrokken afdelingen en voortgang.
+      - Welke digitale oplossingen worden ontwikkeld.
+      - Welke resultaten en verbeteringen zijn gerealiseerd.
+    knop: Bekijk onze projecten
+    link: null # TODO: link naar het projectenoverzicht invullen (Team DO)
+
+  - id: experimenten
+    icoon: experimenten
+    titel: Ik wil ontdekken wat er mogelijk is
+    naam: Experimenten Digitale Ontwikkeling IJK
+    tekst:
+      - Benieuwd welke nieuwe technologieën en digitale mogelijkheden we onderzoeken?
+      - Binnen Team Digitale Ontwikkeling experimenteren we met nieuwe tools, technologieën en toepassingen. Zo ontdekken we wat werkt, wat waarde kan toevoegen en welke mogelijkheden interessant zijn voor IJK.
+    lijst_titel: Wat vind je hier?
+    lijst:
+      - Experimenten met nieuwe technologie, data en AI.
+      - Prototypes en toepassingen die we uitproberen.
+      - Onze eerste ervaringen en inzichten.
+      - Mogelijkheden die we verder willen onderzoeken.
+    knop: Ontdek onze experimenten
+    link: null # TODO: link naar de experimenten invullen (Team DO)

@@ -3,7 +3,11 @@
 Elke inhoudelijke wijziging krijgt een nieuw versienummer in `regelset.yaml` (of `tools.yaml`).
 Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is met welke regels een advies is gegeven.
 
+## portaal 0.1: startpagina "IJK Digitale Ontwikkeling"
 
+- Nieuw bestand `portaal.yaml`: de teksten en links van de startpagina op `/portaal`, met drie ingangen (Toolbox Coach,
+  projecten, experimenten). Zonder link staat er "Binnenkort beschikbaar". TODO: links naar projecten en experimenten.
+  Geen wijziging in de regels, vragen of adviezen.
 
 ## tools 0.15 en teksten: korter ("less is more")
 

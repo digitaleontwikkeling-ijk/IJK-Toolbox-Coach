@@ -1,8 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import "../../src/app/globals.css";
-import { DemoKop, DemoMelding } from "./DemoOnderdelen";
-import { hoeWerktHetHref } from "@/lib/paden";
-import content from "@/demo/content.generated.json";
 
 export const metadata: Metadata = {
   title: "IJK Toolbox Coach (demo)",
@@ -10,20 +7,11 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
+/** Gedeelde basis van het portaal en de coach; de kop en voet van de coach staan in (coach)/layout.tsx. */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="nl">
-      <body>
-        <a className="skiplink" href="#inhoud">Naar de inhoud</a>
-        <DemoKop />
-        <DemoMelding />
-        <main id="inhoud" tabIndex={-1}>{children}</main>
-        <footer className="voet">
-          <a href={hoeWerktHetHref()}>{content.teksten.hoe_werkt_het.link}</a>
-          <span aria-hidden="true"> · </span>
-          <span>{content.teksten.app.uitgangspunt}</span>
-        </footer>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

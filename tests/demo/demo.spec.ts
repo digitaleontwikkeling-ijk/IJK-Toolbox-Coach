@@ -129,3 +129,10 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   await page.waitForURL(`**${B}/login/`);
   expect(fouten).toEqual([]);
 });
+
+test("demo: het portaal opent de Toolbox Coach", async ({ page }) => {
+  await page.goto(`${B}/portaal/`);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(3);
+  await page.getByRole("link", { name: "Ga naar de IJK Toolbox Coach" }).click();
+  await page.waitForURL(`**${B}/login/`);
+});

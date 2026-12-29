@@ -482,3 +482,35 @@ fieldset.veld legend { font-weight: 600; padding: 0; }
 .aanpak { padding-left: 1.5rem; }
 .aanpak li { margin-bottom: 0.4rem; }
 .let-op li { margin-bottom: 0.4rem; }
+
+/* ---------- Portaal "IJK Digitale Ontwikkeling" (/portaal) ---------- */
+.portaal { max-width: none; padding: 0 0 4rem; }
+.portaal:focus { outline: none; }
+.portaal__kop { background: var(--lucht); color: var(--wit); }
+/* Patroon uit het handboek: wit, 20% dekking op Lucht. Alleen als er naast de tekst ruimte is. */
+@media (min-width: 1200px) {
+  .portaal__kop { background: var(--lucht) url("../assets/patroon-wit-20.png") right bottom / auto 100% no-repeat; }
+}
+.portaal__binnen { max-width: var(--max-breedte); margin: 0 auto; padding: 2rem var(--ruimte) 3.5rem; }
+.portaal__binnen > * { max-width: 38rem; }
+.portaal__logo { height: 3.5rem; width: auto; display: block; margin-bottom: 2.5rem; }
+.portaal h1 { color: var(--wit); font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+.portaal__ondertitel { font-family: var(--font-titel); font-size: 1.25rem; line-height: 1.4; margin-bottom: 1.5rem; }
+.portaal__intro:last-child { margin-bottom: 0; }
+.portaal__ingangen { max-width: var(--max-breedte); margin: 0 auto; padding: 2.5rem var(--ruimte) 0; display: grid; gap: 1.5rem; }
+.ingang { display: flex; flex-direction: column; gap: 1.25rem; border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.75rem 1.5rem; min-width: 0; }
+.ingang__icoon { width: 5rem; height: auto; }
+.ingang h2 { font-size: 1.35rem; margin-bottom: 0.35rem; text-wrap: balance; }
+.ingang h3 { margin-bottom: 0.4rem; }
+.ingang p { margin-bottom: 0.75rem; }
+.ingang p:last-child { margin-bottom: 0; }
+.ingang ul { margin: 0; padding-left: 1.15rem; }
+.ingang li::marker { color: var(--blad); }
+.ingang .ingang__naam { color: var(--blad-donker); font-weight: 600; }
+.ingang .knop, .ingang__binnenkort { width: 100%; text-align: center; }
+.ingang .ingang__binnenkort { min-height: 44px; display: grid; place-items: center; background: var(--wolk); border-radius: var(--radius); font-weight: 600; }
+/* Naast elkaar: koppen, teksten, lijsten en knoppen van de drie ingangen op één lijn. */
+@media (min-width: 900px) {
+  .portaal__ingangen { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); }
+  .ingang { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+}

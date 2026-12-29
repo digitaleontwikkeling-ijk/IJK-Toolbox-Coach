@@ -11,7 +11,9 @@ import {
   spelregelsSchema,
   toolsSchema,
   type Regelset,
+  portaalSchema,
   tekstenSchema,
+  type Portaal,
   type Spelregels,
   type Teksten,
   type ToolsConfig,
@@ -24,6 +26,8 @@ export interface Content {
   /** tool-id → spelregels */
   spelregels: Record<string, Spelregels>;
   teksten: Teksten;
+  /** Startpagina "IJK Digitale Ontwikkeling". */
+  portaal: Portaal;
   /** De standaard adviesregels voor het tooladvies (beheerbaar; de database kan ze aanvullen of wijzigen). */
   adviesregels: AdviesregelsBestand;
   /** tool-id → logo als data-URI (alleen tools met een icoon). */
@@ -91,9 +95,10 @@ export function laadContent(map: string = standaardContentMap()): Content {
   const adviesregels = leesYaml(map, "adviesregels.yaml", adviesregelsBestandSchema);
   const controle = controleer(adviesregels.regels, tools.tools);
   if (controle.fouten.length) throw new ContentFout("adviesregels.yaml", controle.fouten);
+  const portaal = leesYaml(map, "portaal.yaml", portaalSchema);
   const iconen: Record<string, string> = {};
   for (const tool of tools.tools) if (tool.icoon) iconen[tool.id] = leesIcoon(map, tool.icoon);
-  return { regelset, tools, spelregels, teksten, adviesregels, iconen };
+  return { regelset, tools, spelregels, teksten, portaal, adviesregels, iconen };
 }
 
 /** Teksten die bij onderdelen van de regelset horen, moeten bij elkaar passen (klassen, check-antwoorden). */

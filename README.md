@@ -22,6 +22,9 @@ de uitkomst met vaste beslisregels; het taalmodel bepaalt nooit de kleur.** De a
 > Na de verhuizing naar de GitHub-omgeving van IJK wordt dit `https://<organisatie>.github.io/IJK-Toolbox-Coach/`.
 > Pas deze link dan aan.
 
+De startpagina **IJK Digitale Ontwikkeling** met de ingangen (Toolbox Coach, projecten, experimenten) staat op
+`/portaal`; teksten en links staan in `content/portaal.yaml`.
+
 Wat de AI precies doet (en niet doet) staat op de pagina **Hoe werkt de coach?** (`/hoe-werkt-het`).
 
 De demo draait volledig in je browser: geen server, geen database, geen AI (oefencoach), geen echte aanvragen.
