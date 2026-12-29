@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { ChatBericht } from "@/domain/wizard";
 import { hoeWerktHetHref } from "@/lib/paden";
 import { HoeWerktHetLink } from "./HoeWerktHet";
+import { CoachWie } from "./Buddy";
 
 interface Props {
   berichten: ChatBericht[];
@@ -41,19 +42,19 @@ export function Chatvenster({ berichten, bezig, onVerstuur, uitlegLink }: Props)
       <ol className="chat__berichten" ref={lijst} aria-live="polite" aria-relevant="additions" tabIndex={0} aria-label="Berichten">
         {berichten.length === 0 && (
           <li className="chat__bericht chat__bericht--coach">
-            <span className="chat__wie">Coach</span>
+            <CoachWie className="chat__wie" />
             Hoi! Ik denk met je mee. Stel gerust een vraag.
           </li>
         )}
         {berichten.map((b, i) => (
           <li key={i} className={`chat__bericht chat__bericht--${b.rol}`}>
-            <span className="chat__wie">{b.rol === "coach" ? "Coach" : "Jij"}</span>
+            {b.rol === "coach" ? <CoachWie className="chat__wie" /> : <span className="chat__wie">Jij</span>}
             {b.tekst}
           </li>
         ))}
         {bezig && (
           <li className="chat__bericht chat__bericht--coach">
-            <span className="chat__wie">Coach</span>
+            <CoachWie className="chat__wie" />
             <span>Even denken…</span>
           </li>
         )}

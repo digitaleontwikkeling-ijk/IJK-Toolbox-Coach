@@ -16,6 +16,7 @@ import { Stap2 } from "./Stap2";
 import { Verduidelijking } from "./Stap1";
 import { WatIkWeet } from "./WatIkWeet";
 import type { StapProps } from "./types";
+import { CoachWie } from "../Buddy";
 
 interface Props extends StapProps {
   fout: string | null;
@@ -45,7 +46,7 @@ function Paar({ kop, vraag, antwoord, wijzigLabel, onWijzig, t, berichten = [] }
   return (
     <li className="gesprek__paar">
       <div className="gesprek__bericht gesprek__bericht--coach">
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         {kop && <span className="gesprek__kop-klein">{kop}</span>}
         {vraag}
       </div>
@@ -114,7 +115,7 @@ export function GesprekFase1(props: Props) {
   if (actief === "beschrijving") {
     items.push(
       <li key="beschrijving" className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>{t.kop_beschrijving}</h2>
         {t.fase1_intro.map((alinea) => <p key={alinea}>{alinea}</p>)}
         <div className="veld">
@@ -198,7 +199,7 @@ export function GesprekFase1(props: Props) {
     const laatste = nr >= vragen.length - 1;
     items.push(
       <li key={`verduidelijking-actief-${nr}`} className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>
           {vragen.length === 1 ? t.verduidelijking_kop_een : f1.vraag_kop.replace("{nummer}", String(nr + 1)).replace("{totaal}", String(vragen.length))}
         </h2>
@@ -247,7 +248,7 @@ export function GesprekFase1(props: Props) {
     const klaar = advies && toolNaam && (advies.tool !== ANDERE_TOOL || advies.andereTool?.naam.trim());
     items.push(
       <li key="tool" className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>{t.kop_tool}</h2>
         {coachBezig !== "tooladvies" && advies?.bron === "coach" && advies.tool !== ANDERE_TOOL && <p>{t.tooladvies_intro}</p>}
         <Stap2 {...props} coachNietBeschikbaar={props.tooladviesNietBeschikbaar} onAnderAdvies={props.onAnderAdvies} ikVorm />
@@ -272,7 +273,7 @@ export function GesprekFase1(props: Props) {
   if (actief === "fase2") {
     items.push(
       <li key="fase2" className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>{t.kop_fase2}</h2>
         <Fase2Uitleg content={content} ikVorm />
         <div className="knoppen">
@@ -283,7 +284,7 @@ export function GesprekFase1(props: Props) {
   } else {
     items.push(
       <li key="fase2" className="gesprek__bericht gesprek__bericht--coach">
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <span className="gesprek__kop-klein">{f2.titel}</span>
         <p>{t.fase2.intro}</p>
         <details className="gesprek__hulp">

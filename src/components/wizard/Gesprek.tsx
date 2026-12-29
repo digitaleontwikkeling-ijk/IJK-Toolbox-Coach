@@ -16,6 +16,7 @@ import { afwijkingen } from "@/domain/toelichting";
 import { Keuze } from "../Keuze";
 import type { StapProps } from "./types";
 import { afgeleidBij, beurten, isAfgerond, type Beurt } from "./velden";
+import { CoachWie } from "../Buddy";
 
 interface Props extends StapProps {
   coachNietBeschikbaar: boolean;
@@ -34,13 +35,13 @@ export function Berichten({ berichten, bezig, t }: { berichten: ChatBericht[]; b
     <>
       {berichten.map((b, i) => (
         <li key={i} className={`gesprek__bericht gesprek__bericht--chat gesprek__bericht--${b.rol === "coach" ? "coach" : "jij"}`}>
-          <span className="gesprek__wie">{b.rol === "coach" ? "Coach" : "Jij"}</span>
+          {b.rol === "coach" ? <CoachWie /> : <span className="gesprek__wie">Jij</span>}
           {b.tekst}
         </li>
       ))}
       {bezig && (
         <li className="gesprek__bericht gesprek__bericht--chat gesprek__bericht--coach">
-          <span className="gesprek__wie">Coach</span>
+          <CoachWie />
           {t.denkt}
         </li>
       )}
@@ -131,7 +132,7 @@ export function Gesprek({ content, data, wijzig, coachBezig, coachNietBeschikbaa
     if (afgeleid.length === 0) return null;
     return (
       <li className="gesprek__bericht gesprek__bericht--coach" key={`${b.check.id}-bekend`}>
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <p>{t.al_bekend}</p>
         <ul>
           {afgeleid.map((a) => (
@@ -150,7 +151,7 @@ export function Gesprek({ content, data, wijzig, coachBezig, coachNietBeschikbaa
       : ({ waarde: b.gekozen[0], onKies: (id: string) => wijzig((d) => b.zet(d, [id])) } as const);
     return (
       <li className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief" id={`veld-${b.id}`} key={b.id}>
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>{b.kop}</h2>
         {b.intro && <p>{b.intro}</p>}
         {/* Een voorstel van de coach staat alleen als vooraf gekozen antwoord; de medewerker bevestigt het met Volgende. */}
@@ -169,7 +170,7 @@ export function Gesprek({ content, data, wijzig, coachBezig, coachNietBeschikbaa
   const paar = (b: Beurt) => (
     <li className="gesprek__paar" key={b.id}>
       <div className="gesprek__bericht gesprek__bericht--coach">
-        <span className="gesprek__wie">Coach</span>
+        <CoachWie />
         <span className="gesprek__kop-klein">{b.kop}</span>
         {b.vraag}
       </div>
@@ -204,7 +205,7 @@ export function Gesprek({ content, data, wijzig, coachBezig, coachNietBeschikbaa
       )}
       <ol className="gesprek">
         <li className="gesprek__bericht gesprek__bericht--coach">
-          <span className="gesprek__wie">Coach</span>
+          <CoachWie />
           {coachNietBeschikbaar ? t.intro_zonder_coach : t.intro}
         </li>
         {lijst.flatMap((b, i) => {
@@ -215,7 +216,7 @@ export function Gesprek({ content, data, wijzig, coachBezig, coachNietBeschikbaa
         })}
         {!huidige && !alleenLezen && (
           <li className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
-            <span className="gesprek__wie">Coach</span>
+            <CoachWie />
             <p ref={klaarRef} tabIndex={-1} style={{ margin: 0 }}>{t.klaar}</p>
             {/* Koos je minder risico dan ik voorstelde? Dan vraag ik nog één keer of dat klopt (de uitkomst blijft uit je antwoorden komen). */}
             {afwijkingen(content.regelset, data.checks, data.coachVoorstellen).map((a) => (

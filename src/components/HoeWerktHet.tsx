@@ -1,11 +1,17 @@
 /** Uitleg wat AI wel en niet doet in de tool. Teksten uit content/teksten.yaml (hoe_werkt_het). */
 import type { Teksten } from "@/domain/content-schema";
+import { BuddyGroot } from "./Buddy";
 
 export function HoeWerktHet({ t, isDemo = false }: { t: Teksten["hoe_werkt_het"]; isDemo?: boolean }) {
   return (
     <article className="uitleg">
-      <h1>{t.titel}</h1>
-      <p className="uitleg__intro">{t.intro}</p>
+      <div className="uitleg__kop">
+        <div>
+          <h1>{t.titel}</h1>
+          <p className="uitleg__intro">{t.intro}</p>
+        </div>
+        <BuddyGroot alt="" className="uitleg__buddy" />
+      </div>
       {isDemo && <p className="info">{t.demo_melding}</p>}
 
       <section aria-labelledby="wie-titel">

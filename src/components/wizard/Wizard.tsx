@@ -24,6 +24,7 @@ import { GesprekFase1 } from "./GesprekFase1";
 import { bevestigEigenAntwoorden, ontbrekendeVelden } from "./velden";
 import { Fase2Uitleg } from "./Fase2Uitleg";
 import type { Wijzig } from "./types";
+import { CoachWie } from "../Buddy";
 
 interface ConceptDto {
   id: string;
@@ -588,7 +589,7 @@ export function Wizard() {
           {gesprek && opAdvies && (
             <ol className="gesprek gesprek--advies">
               <li className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
-                <span className="gesprek__wie">Coach</span>
+                <CoachWie />
                 <p>{t.gesprek.advies_intro}</p>
                 <Adviescard
                   ref={adviesKopRef}
