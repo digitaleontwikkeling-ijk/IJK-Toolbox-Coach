@@ -12,9 +12,10 @@ import { ervaringUit, teVaag, vragenVoorPunten } from "@/domain/fase1";
 import { Adviescard } from "../Adviescard";
 import { Chatvenster, CHAT_INVOER_ID } from "../Chatvenster";
 import { Stappenbalk } from "../Stappenbalk";
+import { Welkom } from "../Welkom";
 import { api, ApiFoutClient, gekozenToolNaam, useContent, type AdviesDto } from "../client";
 import { ANDERE_TOOL } from "@/domain/content-schema";
-import { afgerondPad, volledigPad, wizardPad } from "@/lib/paden";
+import { afgerondPad, hoeWerktHetHref, volledigPad, wizardPad } from "@/lib/paden";
 import { Stap1 } from "./Stap1";
 import { Stap2 } from "./Stap2";
 import { Stap3 } from "./Stap3";
@@ -492,6 +493,11 @@ export function Wizard() {
 
   return (
     <>
+      {/* Welkom bij een nieuw, leeg idee: wie al is ingelogd, komt direct hier en ziet de inlogpagina niet. */}
+      {/* Tot je je use case verstuurt (typen laat hem staan, zodat de pagina niet verspringt). */}
+      {data.stap === 1 && !data.verduidelijkingGevraagd && !data.tooladvies && !data.vorigAdviesId && (
+        <Welkom teksten={t} hoeWerktHet={hoeWerktHetHref()} kop={false} />
+      )}
       <Stappenbalk teksten={t} huidig={data.stap} bereikt={afgerond ? 4 : bereikt} onKies={afgerond ? () => undefined : gaNaar} />
       {vorige && data.stap === 1 && !data.beschrijving.trim() && (
         <div className="info" role="status">

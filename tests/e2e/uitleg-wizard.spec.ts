@@ -23,6 +23,16 @@ test("startpagina: welkomsttekst over wat de coach is, daarna inloggen; toeganke
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
 
+test("welkomsttekst ook bovenaan een nieuw idee (wie al is ingelogd, ziet de inlogpagina niet)", async ({ page }) => {
+  await login(page, "Testmedewerker Bram");
+  const welkom = page.locator(".welkom");
+  await expect(welkom).toContainText("Welkom bij de IJK Toolbox Coach");
+  await page.getByLabel("Jouw use case").fill("Een prototype voor mezelf met testdata.");
+  await expect(welkom).toBeVisible();
+  await page.getByRole("button", { name: "Volgende →" }).click();
+  await expect(welkom).toHaveCount(0);
+});
+
 test("links naar de uitleg: inlogpagina, voet, chatvenster en bij 'Waarom deze kleur?'", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByRole("main").getByRole("link", { name: "Hoe werkt de coach?" })).toHaveAttribute("href", "/hoe-werkt-het");
