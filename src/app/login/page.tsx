@@ -4,6 +4,7 @@ import { config } from "@/lib/config";
 import { hoeWerktHetHref } from "@/lib/paden";
 import { EntraLogin } from "@/components/EntraLogin";
 import { NepLogin } from "@/components/NepLogin";
+import { Welkom } from "@/components/Welkom";
 
 export const metadata = { title: "Inloggen · IJK Toolbox Coach" };
 
@@ -20,9 +21,8 @@ export default async function LoginPagina({ searchParams }: { searchParams: Prom
     const e = config.entra;
     return (
       <>
-        <h1>Inloggen</h1>
-        <p>{t.app.uitgangspunt}</p>
-      <p><a href={hoeWerktHetHref()}>{t.hoe_werkt_het.link}</a></p>
+        <Welkom teksten={t} hoeWerktHet={hoeWerktHetHref()} />
+        <h2>{t.welkom.inloggen}</h2>
         <EntraLogin
           clientId={e.clientId}
           tenantId={e.tenantId}
@@ -36,9 +36,8 @@ export default async function LoginPagina({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <h1>Inloggen</h1>
-      <p>{t.app.uitgangspunt}</p>
-      <p><a href={hoeWerktHetHref()}>{t.hoe_werkt_het.link}</a></p>
+      <Welkom teksten={t} hoeWerktHet={hoeWerktHetHref()} />
+      <h2>{t.welkom.inloggen}</h2>
       <div className="info">
         <p>
           Dit is een proof of concept. In plaats van inloggen met je IJK-account (Microsoft Entra ID) kies je hier een
