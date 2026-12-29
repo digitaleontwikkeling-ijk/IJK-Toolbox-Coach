@@ -9,6 +9,8 @@ app:
 # Welkomsttekst op de startpagina (inloggen). Eén alinea per regel.
 welkom:
   titel: Welkom bij de IJK Toolbox Coach
+  # Buddy is de mascotte van de coach (src/assets/buddy*.webp).
+  buddy_alt: Buddy, de mascotte van de IJK Toolbox Coach
   tekst:
     - Binnen IJK moedigen we je aan om zelf te ontdekken hoe je met digitale tools en AI je werk slimmer en makkelijker kunt maken. Daarbij vinden we het belangrijk dat je deze technologie veilig en verantwoord gebruikt, zeker wanneer je werkt met gegevens van collega's of klanten.
     - De IJK Toolbox Coach helpt je hierbij. In een kort gesprek ontdek je welke tools het beste bij jouw idee passen. Vervolgens kijk je samen met de coach of en onder welke voorwaarden je ermee aan de slag kunt en wat je daarvoor eventueel nog moet regelen.

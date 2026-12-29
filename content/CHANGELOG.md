@@ -6,6 +6,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: Buddy, de mascotte van de coach
+
+- Buddy staat bij de welkomsttekst (startpagina en bovenaan een nieuw idee), bovenaan "Hoe werkt de coach?" en als
+  rond hoofdje naast "Coach" bij elk bericht van de coach (gesprek en chat). Nieuw: `welkom.buddy_alt`. Geen
+  wijziging in de regels.
 ## teksten: welkomsttekst op de startpagina
 
 - Nieuw: `welkom` in `teksten.yaml`. De startpagina (inloggen) begint met "Welkom bij de IJK Toolbox Coach" en twee

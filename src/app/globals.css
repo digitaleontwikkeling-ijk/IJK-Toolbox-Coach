@@ -490,6 +490,22 @@ fieldset.veld legend { font-weight: 600; padding: 0; }
 }
 .welkom p { font-size: 1.05rem; max-width: 52rem; margin: 0 0 0.6rem; }
 .welkom p:last-child { margin-bottom: 0; }
+.welkom { display: flex; gap: 1.5rem; align-items: center; }
+.welkom__tekst { flex: 1; min-width: 0; }
+.welkom__buddy { width: auto; height: 160px; flex: none; }
+.welkom--compact .welkom__buddy { height: 140px; }
+@media (max-width: 599px) {
+  .welkom { flex-direction: column-reverse; align-items: flex-start; }
+  .welkom__buddy, .welkom--compact .welkom__buddy { height: 96px; }
+}
 .welkom h1 { margin-top: 0; }
 .welkom--compact { margin-bottom: 1.5rem; }
 .welkom__titel { font-family: var(--font-titel); font-weight: 700; font-size: 1.35rem !important; margin-bottom: 0.5rem !important; }
+
+/* Buddy, de mascotte van de coach */
+.buddy-avatar { width: 1.75rem; height: 1.75rem; border-radius: 50%; flex: none; }
+.wie--coach { display: flex; align-items: center; gap: 0.4rem; }
+.uitleg__kop { display: flex; gap: 1.5rem; align-items: center; }
+.uitleg__kop > div { flex: 1; min-width: 0; }
+.uitleg__buddy { height: 150px; width: auto; flex: none; }
+@media (max-width: 599px) { .uitleg__buddy { height: 90px; } }
