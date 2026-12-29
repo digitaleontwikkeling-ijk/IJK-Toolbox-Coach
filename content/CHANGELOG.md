@@ -14,6 +14,8 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 - Dezelfde welkomsttekst (compact) staat bovenaan een nieuw idee in de wizard, tot je je use case verstuurt: wie al
   is ingelogd, komt direct in de wizard en ziet de inlogpagina niet. De eerste zin van de coach ("Ik zoek een passende tool …") is daarom weg
   (dubbel met de welkomsttekst).
+- Welkomsttekst uitgebreid (zelf innoveren, en tegelijk veilig en verantwoord omgaan met technologie en gegevens) en
+  opvallender (vlak met een groene rand, grotere titel). "Niet de tool bepaalt wat mag …" staat er niet meer onder.
 ## tools 0.15 en teksten: korter ("less is more")
 
 - Alle teksten in `teksten.yaml` nagelopen en ingekort zonder de inhoud te veranderen: dubbelingen, herhalingen en
