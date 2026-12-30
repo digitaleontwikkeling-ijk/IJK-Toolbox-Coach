@@ -50,7 +50,8 @@ test("links naar de uitleg: inlogpagina, voet, chatvenster en bij 'Waarom deze k
   await kies(page, "data", "Openbare informatie");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
-  await expect(page.locator(".adviescard")).toContainText("Deze kleur is berekend met de vaste spelregels van IJK, niet door de AI agent.");
+  // De link naar de uitleg staat in de voet van elke pagina.
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Hoe werkt de coach?" })).toBeVisible();
 });
 
 test("na het tooladvies volgt eerst uitleg over fase 2: werking, vragen en waarom, en wat er daarna gebeurt", async ({ page }) => {

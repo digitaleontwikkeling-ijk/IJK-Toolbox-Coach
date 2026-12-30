@@ -130,7 +130,8 @@ test("aanvullende vraag 'Weet ik niet zeker' → Eerst toetsen, met beide toetse
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("Niet zeker bij: een oplossing met echte gegevens die zonder toetsing openstaat.");
-  await expect(card).toContainText("Weet ik niet zeker: een oplossing met echte gegevens die zonder toetsing openstaat");
+  await card.getByText(/^Achtergrond bij jouw advies/).click();
+  await expect(card.locator(".achtergrond")).toContainText("Toegang voor anderen: Weet ik niet zeker");
   await expect(card).toContainText("AI governance & compliance officer");
   await expect(card).toContainText("architect Digitale Ontwikkeling");
 });

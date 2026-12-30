@@ -14,7 +14,8 @@ test("wizard en adviescard werken op een smal scherm", async ({ page }) => {
   await rustigeVerdieping(page, { kwetsbare_groepen: "Ja", grote_schaal: "Ja" });
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
-  await expect(page.locator(".adviescard")).toContainText("volledige DPIA (privacybeoordeling)");
+  await page.locator(".adviescard").getByText(/^Achtergrond bij jouw advies/).click();
+  await expect(page.locator(".adviescard")).toContainText("uitgebreide privacybeoordeling (DPIA)");
 
   const overloop = await page.evaluate(() => {
     const kaart = document.querySelector(".adviescard")!.getBoundingClientRect();

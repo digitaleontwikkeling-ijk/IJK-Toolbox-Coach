@@ -6,13 +6,13 @@
  */
 import { forwardRef } from "react";
 import { alsLijst } from "./Keuze";
-import { HoeWerktHetLink } from "./HoeWerktHet";
-import { adviesPad, hoeWerktHetHref, volledigPad } from "@/lib/paden";
+import { adviesPad, volledigPad } from "@/lib/paden";
 import { aanvraagMailto, openMail } from "@/lib/aanvraagMail";
 import { licentieNaam, standaardSjabloon } from "@/domain/mailsjablonen";
 import { ANDERE_TOOL } from "@/domain/content-schema";
 import { geldigeLink } from "@/domain/wizard";
-import { Beoordelingen, BeoordelingenKort } from "./Beoordelingen";
+import { Beoordelingen } from "./Beoordelingen";
+import { Achtergrond } from "./Achtergrond";
 import { kleurToelichting } from "@/domain/toelichting";
 import { ToolIcoon } from "./ToolIcoon";
 import { aanpakStappen, alleenMetBegeleiding, begeleidingNodig, ervaringUit, letOpPunten, ondersteuningVoor } from "@/domain/fase1";
@@ -141,87 +141,6 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
       : advies.tooladvies.motivatie
         ? [advies.tooladvies.motivatie]
         : [];
-
-  const antwoordenTabel = (
-        <section>
-          <h3>{weergave === "inzage" ? "Antwoorden" : "Je antwoorden"}</h3>
-          <table className="antwoorden">
-            <caption className="sr-only">Antwoorden per check en op de aanvullende vragen</caption>
-            <tbody>
-              {r.checks.map((c) => {
-                const ruw = advies.antwoorden.checks[c.id];
-                const badge = (id: string | undefined, voor?: string) => {
-                  const a = c.antwoorden.find((x) => x.id === id);
-                  if (!a) return <div key={voor ?? "leeg"}>{voor ? `${voor}: ` : ""}—</div>;
-                  const ak = kleurVan(content, a.kleur)!;
-                  return (
-                    <div key={voor ?? a.id}>
-                      {voor && <>{voor}: </>}
-                      {a.label}{" "}
-                      <span className="badge-kleur" style={{ background: ak.hex, color: ak.tekstkleur }}>{ak.id}</span>
-                    </div>
-                  );
-                };
-                const perDeel = ruw && typeof ruw === "object" && !Array.isArray(ruw) ? ruw : {};
-                const ids = alsLijst(ruw);
-                return (
-                  <tr key={c.id}>
-                    <th scope="row">{c.nummer}. {c.naam}</th>
-                    <td>
-                      {c.deelvragen.length > 0
-                        ? c.deelvragen.map((d) => badge(perDeel[d.id], d.naam))
-                        : ids.length === 0
-                          ? "—"
-                          : c.antwoorden.filter((x) => ids.includes(x.id)).map((a) => badge(a.id))}
-                    </td>
-                  </tr>
-                );
-              })}
-              {r.extra_vragen
-                .filter((e) => e.id in advies.antwoorden.extraVragen)
-                .map((e) => (
-                  <tr key={e.id}>
-                    <th scope="row">{e.vraag}</th>
-                    <td>
-                      {advies.antwoorden.extraVragen[e.id] === "onzeker"
-                        ? "Weet ik niet zeker"
-                        : advies.antwoorden.extraVragen[e.id]
-                          ? "Ja"
-                          : "Nee"}
-                    </td>
-                  </tr>
-                ))}
-              {r.gegevens
-                .filter((g) => advies.antwoorden.verdieping?.[g.id] !== undefined)
-                .map((g) => (
-                  <tr key={g.id}>
-                    <th scope="row">{g.vraag}</th>
-                    <td>{g.antwoorden.find((x) => x.id === advies.antwoorden.verdieping![g.id])?.label ?? "—"}</td>
-                  </tr>
-                ))}
-              <tr>
-                <th scope="row">{t.aanvullende_vragen.titel}</th>
-                <td>
-                  {/* Net als bij de checks: per antwoord de kleur die het oplevert (Ja = altijd rood). */}
-                  {vlaggenJa.length || vlaggenOnzeker.length ? (
-                    [
-                      ...vlaggenJa.map((v) => ({ v, label: `Ja: ${v.kort}`, k: kleurVan(content, r.rode_vlag_kleur) })),
-                      ...vlaggenOnzeker.map((v) => ({ v, label: `Weet ik niet zeker: ${v.kort}`, k: kleurVan(content, r.rode_vlag_onzeker.minimale_uitkomst) })),
-                    ].map(({ v, label, k }) => (
-                      <div key={v.id}>
-                        {label}{" "}
-                        {k && <span className="badge-kleur" style={{ background: k.hex, color: k.tekstkleur }}>{k.id}</span>}
-                      </div>
-                    ))
-                  ) : (
-                    t.aanvullende_vragen.geen
-                  )}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </section>
-  );
 
   return (
     <article className="adviescard" aria-labelledby="advies-kop">
@@ -492,24 +411,9 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
 
         {compact && (
           <details className="adviescard__meer">
-            <summary>{ta.achtergrond}</summary>
+            <summary>{t.achtergrond.titel}</summary>
             <div className="adviescard__meer-inhoud">
-              <h3>{t.adviescard.beoordelingen_titel}</h3>
-              <BeoordelingenKort advies={advies} content={content} />
-              {!ikVorm && (
-                <p className="hulptekst">
-                  {t.hoe_werkt_het.kleur_hint} <HoeWerktHetLink tekst={t.hoe_werkt_het.link} href={hoeWerktHetHref()} />
-                </p>
-              )}
-              {extraRegelen.length > letOp.length && (
-                <>
-                  <h3>{t.extra_regelen_titel}</h3>
-                  <ul>{extraRegelen.map((e) => <li key={e.id}>{e.naam}: {e.tekst}</li>)}</ul>
-                </>
-              )}
-              <Beoordelingen advies={advies} content={content} />
-              {antwoordenTabel}
-              <p className="disclaimer">{t.disclaimer}</p>
+              <Achtergrond advies={advies} content={content} />
             </div>
           </details>
         )}

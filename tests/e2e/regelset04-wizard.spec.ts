@@ -48,13 +48,15 @@ test("AI-risico: AI keurt zelfstandig facturen goed (scenario 11, regelset 0.8)"
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
-  await expect(card).toContainText("AI: Beperkt risico");
-  await expect(card).toContainText("Uitlegbaarheid: Gedeeltelijk: ik kan dit voor een deel uitleggen. (jouw antwoord)");
-  await expect(card).toContainText("Privacy: niet van toepassing");
-  // De toelichting en je antwoorden staan ingeklapt onder "Achtergrond".
-  await expect(card.getByRole("row", { name: /5\. Gevolgen/ })).toHaveCount(0);
-  await card.getByText(/^Achtergrond/).click();
-  await expect(card.getByRole("row", { name: /5\. Gevolgen/ })).toContainText("Integriteit: Serieuze gevolgen");
+  // De achtergrond (privacy en AI, techniek, je antwoorden) staat ingeklapt.
+  const achtergrond = card.locator(".achtergrond");
+  await expect(achtergrond).toBeHidden();
+  await card.getByText(/^Achtergrond bij jouw advies/).click();
+  await expect(achtergrond).toContainText("AI: beperkt risico vastgesteld");
+  await expect(achtergrond).toContainText("De uitkomsten van de AI zijn volgens jouw inschatting gedeeltelijk uitlegbaar.");
+  await expect(achtergrond).toContainText("Uitlegbaarheid van AI-uitkomsten: Gedeeltelijk");
+  await expect(achtergrond).toContainText("Privacy: niet van toepassing");
+  await expect(achtergrond).toContainText("Integriteit: serieuze gevolgen");
   // Op de adviescard onder "Let op": wat je extra moet regelen, alleen bij het gekozen antwoord, met wat je doet.
   await expect(card.getByRole("heading", { name: "Waar moet je rekening mee houden?" })).toBeVisible();
   await expect(card.locator(".let-op")).toContainText("Gebruik en beheer: persoonlijk gebruik");
