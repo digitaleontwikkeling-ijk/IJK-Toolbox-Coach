@@ -77,7 +77,7 @@ test("verduidelijkende vragen: meerdere antwoorden kiezen, en 'Iets anders' met 
   // De focus staat op de eerste keuze van de eerste vraag.
   await expect(gegevens.getByRole("checkbox").first()).toBeFocused();
   await expect(gegevens).toContainText("Je kunt meerdere antwoorden kiezen.");
-  await vinkAan(page, "verduidelijking-0", "Interne werkinformatie, zoals werkinstructies");
+  await vinkAan(page, "verduidelijking-0", "Interne informatie");
   await vinkAan(page, "verduidelijking-0", "Weet ik niet zeker");
   // De vraag over gebruik komt uit de minimale informatie (tools.yaml); de coach vraagt het niet nog een keer.
   await expect(page.getByRole("group", { name: /Wie gaat de oplossing gebruiken/ })).toHaveCount(0);
@@ -99,15 +99,17 @@ test("verduidelijkende vragen: meerdere antwoorden kiezen, en 'Iets anders' met 
   // Vooruit en terug: alle keuzes en het eigen antwoord staan er nog.
   await expect(page.getByRole("heading", { name: /Welke tool past/ })).toBeVisible();
   await page.getByRole("button", { name: "← Terug" }).click();
-  await expect(page.getByLabel("Interne werkinformatie, zoals werkinstructies")).toBeChecked();
+  await expect(page.getByLabel("Interne informatie", { exact: true })).toBeChecked();
   await expect(page.getByLabel("Weet ik niet zeker")).toBeChecked();
   await expect(page.getByLabel("Regelmatig, door mijn team")).toBeChecked();
   await expect(page.getByLabel("Jouw eigen antwoord op: Hoe vaak en door wie wordt jouw oplossing gebruikt?")).toHaveValue("Twee externe adviseurs");
 
-  // De antwoorden helpen de coach bij het voorinvullen van de checks.
+  // REUSE: de vraag over gegevens is gelijk aan check 1; het antwoord uit fase 1 geldt daar (niet opnieuw vragen).
   await page.getByRole("button", { name: "Volgende →" }).click();
   await naarChecks(page);
-  await expect(page.locator("#veld-data > fieldset").first().getByLabel("Weet ik niet zeker", { exact: true }).first()).toBeChecked();
+  const data = page.locator("#veld-data > fieldset").first();
+  await expect(data.getByLabel("Weet ik niet zeker", { exact: true }).first()).toBeChecked();
+  await expect(data.getByLabel("Interne informatie", { exact: true })).toBeChecked();
 });
 
 test("aanvullende vraag 'Weet ik niet zeker' → Eerst toetsen, met beide toetsers", async ({ page }) => {

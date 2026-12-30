@@ -23,17 +23,9 @@ export class MockCoachClient implements CoachClient {
   async verduidelijk({ beschrijving }: VerduidelijkInvoer) {
     const vragen: { vraag: string; opties: string[] }[] = [];
     if (!heeft(beschrijving, /gegevens|data|testdata|persoon|klant/)) {
-      vragen.push({
-        vraag: "Met welke gegevens ga je werken?",
-        opties: [
-          "Persoonsgegevens",
-          "Klantgegevens of andere vertrouwelijke informatie",
-          "Interne werkinformatie, zoals werkinstructies",
-          "Openbare informatie",
-          "Alleen testdata",
-          "Weet ik niet zeker",
-        ],
-      });
+      // Dezelfde vraag en antwoorden als check 1 (Gegevens): dan hergebruikt de wizard het antwoord in fase 2.
+      const data = this.content.regelset.checks.find((c) => c.id === "data");
+      if (data) vragen.push({ vraag: data.vraag, opties: data.antwoorden.map((x) => x.label).slice(0, 6) });
     }
     // Wie het gebruikt, vraagt de wizard zelf (minimale informatie in tools.yaml): niet nog een keer.
     return { vragen };

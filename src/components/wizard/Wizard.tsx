@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import { geldigeLink, MAX_VERDUIDELIJKENDE_VRAGEN, type WizardData } from "@/domain/wizard";
-import { ervaringUit, teVaag, vragenVoorPunten } from "@/domain/fase1";
+import { checksUitFase1, ervaringUit, teVaag, vragenVoorPunten } from "@/domain/fase1";
 import { Adviescard } from "../Adviescard";
 import { Chatvenster, CHAT_INVOER_ID } from "../Chatvenster";
 import { Stappenbalk } from "../Stappenbalk";
@@ -224,6 +224,13 @@ export function Wizard() {
     wijzig((x) => {
       const checks = { ...x.checks };
       const coachVoorstellen = { ...x.coachVoorstellen };
+      // REUSE: wat de medewerker in fase 1 al op dezelfde vraag antwoordde, geldt hier en hoeft niet opnieuw.
+      const hergebruikt = Object.entries(checksUitFase1(r, x.verduidelijking)).filter(([id]) => checks[id] === undefined);
+      for (const [id, ids] of hergebruikt) {
+        const check = r.checks.find((c) => c.id === id);
+        checks[id] = check?.meerdere ? ids : ids[0]!;
+      }
+      const bevestigd = [...new Set([...x.bevestigd, ...hergebruikt.map(([id]) => id)])];
       for (const v of voorstellen ?? []) {
         const check = r.checks.find((c) => c.id === v.check);
         const voorstel = { voorstel: v.voorstel, zekerheid: v.zekerheid, vervolgvraag: v.vervolgvraag };
@@ -234,7 +241,7 @@ export function Wizard() {
           const perDeel = huidig && typeof huidig === "object" && !Array.isArray(huidig) ? { ...huidig } : {};
           perDeel[v.deelvraag] ??= v.voorstel;
           checks[v.check] = perDeel;
-        } else {
+        } else if (!hergebruikt.some(([id]) => id === v.check)) {
           coachVoorstellen[v.check] = voorstel;
           checks[v.check] ??= check?.meerdere ? [v.voorstel] : v.voorstel;
         }
@@ -245,13 +252,13 @@ export function Wizard() {
         return deel ? `${check?.naam} – ${deel.naam}` : check?.naam;
       };
       const vragen = (voorstellen ?? [])
-        .filter((v) => v.vervolgvraag && v.zekerheid !== "hoog")
+        .filter((v) => v.vervolgvraag && v.zekerheid !== "hoog" && !hergebruikt.some(([id]) => id === v.check))
         .map((v) => `Over ${naamVan(v)}: ${v.vervolgvraag}`);
       // In het gesprek stelt de coach zijn twijfel bij de vraag zelf; in de lijst via de chat.
       const chat = vragen.length && weergaveRef.current === "lijst"
         ? [...x.chat, { rol: "coach" as const, tekst: `Ik heb de checks alvast ingevuld. Bij een paar twijfel ik:\n${vragen.join("\n")}` }]
         : x.chat;
-      return { ...x, checks, coachVoorstellen, checksVoorgesteld: true, chat };
+      return { ...x, checks, coachVoorstellen, bevestigd, checksVoorgesteld: true, chat };
     });
   }
 

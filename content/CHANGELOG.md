@@ -18,6 +18,13 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## Hergebruik: "Met welke gegevens ga je werken?" maar één keer
+
+- Stelt de coach in fase 1 precies de vraag van een check (zoals "Met welke gegevens ga je werken?", met dezelfde
+  antwoorden), dan geldt dat antwoord in fase 2 en wordt check 1 niet opnieuw gevraagd (REUSE). In het gesprek staat
+  het als beantwoord, met Wijzig. Met een eigen antwoord ("Iets anders") wordt het niet hergebruikt. De oefencoach
+  stelt de vraag nu met de antwoorden van check 1 (zonder "Alleen testdata"). Geen wijziging in de regels.
 ## regelset 0.9.5: vragen en antwoorden in fase 2 verbeterd (tekst van IJK)
 
 - Alle vragen, antwoorden en uitleg in fase 2 in de verwoording van IJK. Alleen teksten en namen zijn veranderd; de

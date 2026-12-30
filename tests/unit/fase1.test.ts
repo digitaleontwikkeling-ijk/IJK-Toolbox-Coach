@@ -13,6 +13,7 @@ import {
   alleenMetBegeleiding,
   teVaag,
   begeleidingNodig,
+  checksUitFase1,
   ervaringUit,
   genoegVoorTooladvies,
   letOpPunten,
@@ -306,5 +307,19 @@ describe("feedback compliance officer (T01–T05)", () => {
 
   it("extern gebruik is een antwoord bij 'Hoe vaak en door wie wordt jouw oplossing gebruikt?'", () => {
     expect(tools.minimum_info.find((p) => p.id === "gebruik")!.opties).toContain("Regelmatig, ook door klanten of relaties buiten IJK");
+  });
+});
+
+describe("REUSE: een vraag uit fase 1 die gelijk is aan een check, wordt in fase 2 niet opnieuw gesteld", () => {
+  const data = content.regelset.checks.find((c) => c.id === "data")!;
+  const item = (gekozen: string[], eigen = "") => ({ vraag: data.vraag, antwoord: [...gekozen, eigen].filter(Boolean).join("; "), opties: data.antwoorden.map((a) => a.label), gekozen, eigen });
+  it("de oefencoach stelt de vraag van check 1 met dezelfde antwoorden", async () => {
+    const r = await new MockCoachClient(content).verduidelijk({ beschrijving: "Een overzicht van verlof voor mijn team" });
+    expect(r.vragen[0]).toEqual({ vraag: data.vraag, opties: data.antwoorden.map((a) => a.label) });
+  });
+  it("gekozen antwoorden worden de antwoorden van de check; een eigen antwoord niet", () => {
+    expect(checksUitFase1(content.regelset, [item(["Persoonsgegevens", "Interne informatie"])])).toEqual({ data: ["persoonsgegevens", "intern"] });
+    expect(checksUitFase1(content.regelset, [item(["Persoonsgegevens"], "en ook iets anders")])).toEqual({});
+    expect(checksUitFase1(content.regelset, [{ vraag: "Wie gebruikt het?", antwoord: "x", gekozen: ["x"] }])).toEqual({});
   });
 });
