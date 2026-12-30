@@ -143,12 +143,18 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
         : [];
 
   return (
+    <>
+    {compact && (
+      <div className="adviescard__boven">
+        <p className="adviescard__boven-kop">{ta.kop}</p>
+        <p>{ta.intro}</p>
+      </div>
+    )}
     <article className="adviescard" aria-labelledby="advies-kop">
       <div className="adviescard__kop" style={{ background: kleur.hex, color: kleur.tekstkleur }}>
         <span className="adviescard__hex" aria-hidden="true" />
         <div>
-          <div className="adviescard__kleur">{compact ? ta.kop : `Uitkomst: ${kleur.id}`}</div>
-          {compact && <p className="adviescard__intro">{ta.intro}</p>}
+          {!compact && <div className="adviescard__kleur">Uitkomst: {kleur.id}</div>}
           <h2 id="advies-kop" ref={kopRef} tabIndex={-1}>{kleur.uitkomst}</h2>
           {compact && (
             <>
@@ -395,6 +401,9 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
             {begeleiding && (
               <a className={eerstBegeleiding ? "knop" : "knop knop--secundair"} href={begeleiding}>{ta.begeleiding_knop}</a>
             )}
+            {actieKanNog && onActie && !contactOpnieuw && kleur.vervolgactie === "toetsing" && weergave === "medewerker" && (
+              <p className="hulptekst adviescard__afronden-hint">{t.afronden.met_actie}</p>
+            )}
             {klaar && onAfronden && (
               <button type="button" className="knop" onClick={onAfronden}>{t.afronden.knop}</button>
             )}
@@ -424,5 +433,6 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
         {advies.regelversie}).
       </footer>
     </article>
+    </>
   );
 });

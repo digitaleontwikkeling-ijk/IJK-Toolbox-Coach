@@ -67,10 +67,7 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   const ref = (await page.locator(".adviescard__voet strong").innerText()).trim();
   expect((await new AxeBuilder({ page }).withTags(["wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
   await page.getByRole("button", { name: "Aanvraag indienen voor toetsing" }).click();
-  await expect(page.locator(".adviescard")).toContainText("Status: In toetsing");
-
-  // Afronden → Mijn aanvragen; herladen: gegevens blijven (localStorage).
-  await page.getByRole("button", { name: "Afronden" }).click();
+  // Indienen rondt meteen af → Mijn aanvragen; herladen: gegevens blijven (localStorage).
   await page.waitForURL(`**${B}/mijn-aanvragen/?afgerond=${ref}`);
   await expect(page.locator(".aanvraag", { hasText: ref })).toBeVisible();
   await page.reload();

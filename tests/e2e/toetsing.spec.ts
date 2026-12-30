@@ -29,8 +29,11 @@ test("medewerker dient een aanvraag in voor toetsing", async ({ page }) => {
   await expect(page.locator(".adviescard")).toContainText("Let op: je aanvraag is nog niet ingediend. De toetser ontvangt deze pas nadat je op ‘Aanvraag indienen voor toetsing’ hebt geklikt.");
   await expect(page.locator(".adviescard").getByRole("heading", { name: "Wanneer moet je opnieuw laten toetsen?" })).toBeVisible();
   referentie = (await page.locator(".adviescard__voet strong").innerText()).trim();
+  await expect(page.locator(".adviescard")).toContainText("Hiermee rond je je advies ook meteen af.");
   await page.getByRole("button", { name: "Aanvraag indienen voor toetsing" }).click();
-  await expect(page.locator(".adviescard")).toContainText("Status: In toetsing");
+  // Indienen rondt meteen af: door naar Mijn aanvragen.
+  await page.waitForURL(/\/mijn-aanvragen\?afgerond=/);
+  await expect(page.locator(".aanvraag", { hasText: referentie }).first()).toContainText("In toetsing");
 });
 
 test("medewerker ziet geen Toetsing- of Beheer-menu en krijgt geen toegang", async ({ page }) => {
