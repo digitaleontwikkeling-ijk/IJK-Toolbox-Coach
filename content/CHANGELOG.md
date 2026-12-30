@@ -36,6 +36,10 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## inlogpagina zonder welkom
+
+- De inlogpagina toont alleen het inloggen; de welkomsttekst staat op het startscherm van een nieuw idee.
 ## gesprek: automatisch naar de nieuwe vraag
 
 - Bij elke nieuwe vraag in het gesprek (fase 1 en 2) scrolt het scherm die vraag naar boven, net onder de stappenbalk.
