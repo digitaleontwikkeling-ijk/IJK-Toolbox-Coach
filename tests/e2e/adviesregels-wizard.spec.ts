@@ -133,7 +133,7 @@ test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool
     "Wanneer moet je extra opletten?",
     "Wat zijn de belangrijkste spelregels?",
   ]);
-  await expect(kaart).toContainText("Voor processen die volledig automatisch moeten verlopen");
+  await expect(kaart).toContainText("Voor taken die volledig automatisch en herhaaldelijk moeten worden uitgevoerd, of waarvoor een directe koppeling met AFAS nodig is.");
   await expect(kaart.locator(".tool-toetsing")).toContainText("ontdek je in de volgende stap");
   await expect(kaart.locator(".tool-beheer")).toContainText("Beheer en licenties: ICT Driessen Groep (ict@driessengroep.nl).");
   // Weggehaald: "Dit adviseer ik", "Wat je wilt bereiken", de reden over gebruik en "Dit is nog geen toestemming".

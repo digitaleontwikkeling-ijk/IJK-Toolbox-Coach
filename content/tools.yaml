@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.19"
+versie: "0.20"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -25,7 +25,7 @@ tools:
     uitleg:
       kort: "Jouw AI-assistent voor het schrijven, samenvatten en verwerken van informatie binnen Microsoft 365."
       waarom: "Microsoft 365 Copilot helpt je bij je eigen dagelijkse werk, zoals mails samenvatten, teksten schrijven en vergaderingen samenvatten in Outlook, Word en Teams."
-      niet_geschikt_voor: "Voor processen die volledig automatisch moeten verlopen of waarbij rechtstreeks gegevens uit AFAS moeten worden verwerkt."
+      niet_geschikt_voor: "Voor taken die volledig automatisch en herhaaldelijk moeten worden uitgevoerd, of waarvoor een directe koppeling met AFAS nodig is."
     spelregels: spelregels/m365_copilot.yaml
     ai: true
     icoon: iconen/m365_copilot.png
