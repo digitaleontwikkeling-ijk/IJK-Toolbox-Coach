@@ -79,6 +79,22 @@ export function Wizard() {
   const foutRef = useRef<HTMLDivElement>(null);
   const eersteRender = useRef(true);
 
+  // Gesprek: krijgt een nieuwe vraag de focus (de kop van het actieve bericht), dan scrolt die vraag naar boven,
+  // net onder de stappenbalk. Zo hoef je niet zelf naar beneden te scrollen langs wat al is besproken.
+  useEffect(() => {
+    function naarVraag(e: FocusEvent) {
+      const doel = e.target as HTMLElement | null;
+      if (!doel || doel.getAttribute?.("tabindex") !== "-1") return;
+      const bericht = doel.closest<HTMLElement>(".gesprek__bericht--actief");
+      if (!bericht) return;
+      const rustig = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      // Na de render (het bericht kan net zijn vervangen), zodat de positie klopt.
+      requestAnimationFrame(() => bericht.scrollIntoView({ block: "start", behavior: rustig ? "auto" : "smooth" }));
+    }
+    document.addEventListener("focusin", naarVraag);
+    return () => document.removeEventListener("focusin", naarVraag);
+  }, []);
+
   useEffect(() => {
     try {
       const w = window.localStorage.getItem(WEERGAVE_SLEUTEL);
