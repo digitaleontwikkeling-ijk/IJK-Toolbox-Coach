@@ -19,6 +19,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: zonder "Niet de tool bepaalt wat mag …"
+
+- De zin "Niet de tool bepaalt wat mag, maar wat je ermee doet." staat nergens meer: niet in de voet van elke pagina,
+  niet in de uitleg vóór fase 2 (formulier) en niet in de instructie aan de coach (`app.uitgangspunt` vervalt).
 ## Hergebruik: "Met welke gegevens ga je werken?" maar één keer
 
 - Stelt de coach in fase 1 precies de vraag van een check (zoals "Met welke gegevens ga je werken?", met dezelfde

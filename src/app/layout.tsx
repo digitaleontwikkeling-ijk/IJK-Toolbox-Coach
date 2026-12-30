@@ -27,8 +27,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="inhoud" tabIndex={-1}>{children}</main>
         <footer className="voet">
           <a href={hoeWerktHetHref()}>{teksten.hoe_werkt_het.link}</a>
-          <span aria-hidden="true"> · </span>
-          <span>{teksten.app.uitgangspunt}</span>
         </footer>
       </body>
     </html>
