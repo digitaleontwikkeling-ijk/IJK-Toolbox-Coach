@@ -146,13 +146,10 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
 
   await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
-  // Eerst de vragen (één tegelijk, met "Dit wil ik weten voordat ik een tool adviseer"); pas daarna het tooladvies.
+  // Eerst de vragen (één tegelijk); pas daarna het tooladvies. Geen lijstje met wat al bekend is (leidt af).
   await expect(actief(page).getByRole("heading", { name: /Vraag 1 van|Ik heb nog/ })).toBeFocused();
-  const weten = actief(page).locator(".wat-ik-weet");
-  await expect(weten.getByRole("heading", { name: "Dit wil ik weten voordat ik een tool adviseer" })).toBeVisible();
-  // Gewone zinnen, met waar het vandaan komt.
-  await expect(weten).toContainText("Hoeveel ervaring je hebt met bouwen of automatiseren (vraag ik nog)");
-  await expect(weten).toContainText("(weet ik uit je use case)");
+  await expect(actief(page)).toContainText("stel ik je eerst graag wat verkennende vragen");
+  await expect(page.getByText("Dit wil ik weten voordat ik een tool adviseer")).toHaveCount(0);
   await beantwoordFase1(page);
 
   // Het tooladvies als vraag van de coach, met de beschrijving als antwoord erboven.

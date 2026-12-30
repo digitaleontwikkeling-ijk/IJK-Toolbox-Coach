@@ -416,10 +416,6 @@ export const tekstenSchema = z.object({
     verboden_afsluiters: z.array(tekst),
   }),
   fase1: z.object({
-    weten_titel: tekst,
-    bekend_beschrijving: tekst,
-    bekend_antwoord: tekst,
-    open: tekst,
     vraag_kop: tekst,
     nog_vragen: tekst,
     verplicht: tekst,
