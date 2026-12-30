@@ -32,6 +32,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: startscherm (tekst van IJK)
+
+- Nieuwe teksten bij Fase 1 en Fase 2 en onder de knop; de link naar de uitleg onder de knop is weg (die staat al in de
+  voet). Het blok staat verticaal in het midden van het scherm.
 ## opmaak: compacter
 
 - Minder witruimte in de hele tool (stappenbalk, panelen, vragen, chat, knoppen, startscherm) en een lager tekstveld, zodat

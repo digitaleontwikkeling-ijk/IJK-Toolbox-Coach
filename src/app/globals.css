@@ -631,3 +631,8 @@ textarea { min-height: 5.5rem; }
   /* Het chatvenster ernaast blijft onder de stappenbalk staan. */
   .chat { top: 6.5rem; }
 }
+
+/* Startscherm: verticaal in het midden van de ruimte onder de kop (niet hoog zwevend met veel wit eronder) */
+.startscherm-ruimte { min-height: calc(100vh - 11rem); display: flex; flex-direction: column; justify-content: center; padding: 1rem 0; }
+.startscherm-ruimte .startscherm { margin-bottom: 0; }
+.startscherm__actie { gap: 1rem; }

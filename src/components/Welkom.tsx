@@ -26,13 +26,14 @@ export function Welkom({ teksten: t, hoeWerktHet, kop = true }: {
  * Startscherm van een nieuw idee: de welkomsttekst met Buddy, de twee fases en de knop om het gesprek te beginnen.
  * Pas daarna verschijnen de stappenbalk en de eerste vraag. `extra` = bijvoorbeeld de melding over een onafgemaakt idee.
  */
-export function Startscherm({ teksten: t, hoeWerktHet, onStart, extra }: {
-  teksten: Pick<Teksten, "welkom" | "hoe_werkt_het" | "fases">;
-  hoeWerktHet: string;
+export function Startscherm({ teksten: t, onStart, extra }: {
+  teksten: Pick<Teksten, "welkom" | "fases">;
   onStart: () => void;
   extra?: React.ReactNode;
 }) {
   return (
+    // De buitenste laag zet het blok verticaal in het midden van de ruimte onder de kop.
+    <div className="startscherm-ruimte">
     <section className="startscherm" aria-labelledby="welkom-titel">
       <div className="startscherm__kop">
         <div className="startscherm__tekst">
@@ -53,9 +54,10 @@ export function Startscherm({ teksten: t, hoeWerktHet, onStart, extra }: {
       </ol>
       <div className="startscherm__actie">
         <button type="button" className="knop knop--groot" onClick={onStart}>{t.welkom.start_knop}</button>
-        <p className="hulptekst">{t.welkom.start_hint} <a href={hoeWerktHet}>{t.hoe_werkt_het.link}</a></p>
+        <p className="hulptekst">{t.welkom.start_hint}</p>
       </div>
       {extra}
     </section>
+    </div>
   );
 }
