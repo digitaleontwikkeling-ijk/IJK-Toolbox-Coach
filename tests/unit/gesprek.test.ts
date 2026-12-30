@@ -134,7 +134,8 @@ describe("adviescard in het gesprek", () => {
   it("verwijst bij elke uitkomst naar het chatveld eronder", () => {
     const vervolgacties = new Set(content.regelset.kleuren.map((k) => k.vervolgactie));
     for (const v of vervolgacties) {
-      expect(content.teksten.gesprek.vervolgactie_uitleg[v], v).toContain("Vragen stel je hieronder.");
+      expect(content.teksten.gesprek.vervolgactie_uitleg[v], v).toBeTruthy();
+      expect(content.teksten.aanpak.vragen_hint).toContain("hieronder");
     }
   });
 });

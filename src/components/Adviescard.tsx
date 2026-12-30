@@ -228,9 +228,15 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
       <div className="adviescard__kop" style={{ background: kleur.hex, color: kleur.tekstkleur }}>
         <span className="adviescard__hex" aria-hidden="true" />
         <div>
-          <div className="adviescard__kleur">Uitkomst: {kleur.id}</div>
+          <div className="adviescard__kleur">{compact ? ta.kop : `Uitkomst: ${kleur.id}`}</div>
+          {compact && <p className="adviescard__intro">{ta.intro}</p>}
           <h2 id="advies-kop" ref={kopRef} tabIndex={-1}>{kleur.uitkomst}</h2>
-          {compact && <p className="adviescard__tool">met {tool}</p>}
+          {compact && (
+            <>
+              <p className="adviescard__tool">{ta.tool_label.replace("{tool}", tool)}</p>
+              <p className="adviescard__betekenis">{ta.betekenis[kleur.vervolgactie]}</p>
+            </>
+          )}
         </div>
       </div>
 
@@ -240,16 +246,18 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
             <section>
               <h3>{ta.waarom_titel}</h3>
               {redenen.length > 0 && (
-                <p>
-                  <ToolIcoon content={content} tool={advies.tooladvies.tool} />
-                  <strong>{ta.waarom_tool.replace("{tool}", tool)}</strong> {redenen.join(" ")}
-                </p>
+                <>
+                  <h4><ToolIcoon content={content} tool={advies.tooladvies.tool} />{ta.waarom_tool.replace("{tool}", tool)}</h4>
+                  <p>{uitlegTool ? `${uitlegTool} ${ta.waarom_aansluiting}` : redenen.join(" ")}</p>
+                </>
               )}
+              <h4>{ta.waarom_uitkomst_titel[kleur.vervolgactie]}</h4>
               <p>
-                <strong>{ta.waarom_kleur}</strong>{" "}
                 {vlaggenJa.length
                   ? ta.waarom_vlag.replace("{kort}", vlaggenJa.map((v) => v.kort).join("; ")).replace("{uitkomst}", kleur.uitkomst)
-                  : advies.motivatie}
+                  : kleur.id === r.kleuren[0]?.id
+                    ? ta.daarom[kleur.vervolgactie]
+                    : `${ta.aangegeven.replace("{redenen}", advies.motivatie)} ${(ta.daarom[kleur.vervolgactie] ?? "").replace("{tool}", tool)}`}
               </p>
               {/* Impact: wat het gekozen niveau betekent, bijvoorbeeld Groot bij Beschikbaarheid. */}
               {!vlaggenJa.length && impactUitleg.map((u) => <p key={u}>{u}</p>)}
@@ -288,7 +296,7 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
                 <h3>{ta.let_op_titel}</h3>
                 <ul className="let-op">
                   {letOp.map((l) => (
-                    <li key={l.id}><strong>{l.risico}.</strong> {ta.maatregel} {l.maatregel}</li>
+                    <li key={l.id}><strong>{l.risico}</strong><br />{l.maatregel}</li>
                   ))}
                 </ul>
               </section>
@@ -365,8 +373,21 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
 
         {toetserNamen.length > 0 && (
           <section>
-            <h3>{kleur.vervolgactie === "toetsing" ? "Wie toetst?" : "Wie kijkt mee?"}</h3>
-            <ul>{toetserNamen.map((n) => <li key={n}>{n}</li>)}</ul>
+            {compact ? (
+              <>
+                <h3>{kleur.vervolgactie === "toetsing" ? ta.toetsers_titel : ta.meekijkers_titel}</h3>
+                <ul className="adviescard__toetsers">
+                  {toetserNamen.map((n) => (
+                    <li key={n}><strong>{n}</strong>{kleur.vervolgactie === "toetsing" && <><br />{ta.toetser_uitleg}</>}</li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <>
+                <h3>{kleur.vervolgactie === "toetsing" ? "Wie toetst?" : "Wie kijkt mee?"}</h3>
+                <ul>{toetserNamen.map((n) => <li key={n}>{n}</li>)}</ul>
+              </>
+            )}
           </section>
         )}
 
@@ -396,16 +417,19 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
         {compact && (
           <section>
             <h3>{ta.geldig_titel}</h3>
+            <p>{ta.geldig_intro}</p>
             <ul>{ta.geldig.map((g) => <li key={g}>{g}</li>)}</ul>
           </section>
         )}
         <section>
-          <h3>Wat nu?</h3>
+          <h3>{compact ? ta.wat_nu_titel : "Wat nu?"}</h3>
           {/* aria-live: na het indienen hoort een schermlezer meteen wat er is gebeurd. */}
           <div aria-live="polite">
             {advies.status === "advies_gegeven" ? (
               <>
                 <p>{eerstBegeleiding ? ta.alleen_begeleiding : (ikVorm && t.gesprek.vervolgactie_uitleg[kleur.vervolgactie]) || actie?.uitleg}</p>
+                {/* In het gesprek staat het chatveld onder de kaart. */}
+                {ikVorm && <p>{ta.vragen_hint}</p>}
                 {kleur.vervolgactie === "toetsing" && weergave === "medewerker" && actie?.knop && (
                   <p className="info" style={{ margin: "0 0 0.75rem" }}>
                     <strong>{ta.nog_niet_ingediend.replace("{knop}", actie.knop.replace("{tool}", tool))}</strong>

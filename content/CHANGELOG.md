@@ -21,6 +21,18 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## regelset 0.9.6, tools 0.21 en teksten: de adviescard voor de medewerker (tekst van IJK)
+
+- Kop: "Jouw advies", de intro, de uitkomst, "Geadviseerde tool: …" en per uitkomst wat die betekent.
+- "Waarom dit advies?" met "Waarom <tool>?" (de uitleg van de tool, en dat die aansluit op je idee) en per uitkomst
+  een eigen vraag, zoals "Waarom is toetsing nodig?", met de antwoorden die de doorslag gaven.
+- "Hoe ga je verder?" (was "Zo pak je het aan"), met nieuwe stappen bij Eerst laten toetsen (tools 0.21).
+- "Waar moet je rekening mee houden?" (was "Let op"): de keuze bij Gebruik en beheer, met een zin over wat je hebt
+  aangegeven en wat je doet (regelset 0.9.6, alleen tekst).
+- "Wie beoordeelt je aanvraag?" met wat de toetser beoordeelt; "Wanneer moet je opnieuw laten toetsen?" (was "Geldt
+  dit advies nog?"); "Wat kun je nu doen?" (was "Wat nu?") met de nieuwe tekst en de melding dat de aanvraag nog niet
+  is ingediend. Copilot workflows: nieuwe uitleg bij "Waarom". Geen wijziging in de regels.
 ## teksten: afronding zonder controle op afwijkingen; meer ruimte onder de vragen
 
 - Na de laatste vraag alleen een afrondende boodschap: "Dat waren alle vragen, bedankt. Op basis van je antwoorden geef

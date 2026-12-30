@@ -218,7 +218,10 @@ export function letOpPunten(regelset: Regelset, checks: Record<string, unknown>)
     .flatMap((c) =>
       c.antwoorden
         .filter((a) => a.extra_regelen && lijst(checks[c.id]).includes(a.id))
-        .map((a) => ({ id: `${c.id}.${a.id}`, risico: `${c.naam}: ${a.kort ?? a.label}`, maatregel: a.let_op ?? a.extra_regelen! })),
+        .map((a) => {
+          const naam = a.kort ?? a.label;
+          return { id: `${c.id}.${a.id}`, risico: `${c.naam}: ${naam.charAt(0).toLowerCase()}${naam.slice(1)}`, maatregel: a.let_op ?? a.extra_regelen! };
+        }),
     )
     .slice(0, 3);
 }

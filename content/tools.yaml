@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.20"
+versie: "0.21"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -41,7 +41,7 @@ tools:
     # Voor de medewerker (tools 0.12). TODO: valideren door Team DO
     uitleg:
       kort: "Automatiseert terugkerend werk binnen Microsoft 365, zoals meldingen, herinneringen en overzichten."
-      waarom: "Met Copilot workflows automatiseer je terugkerend werk binnen Microsoft 365, zoals meldingen en herinneringen in Outlook, Teams en SharePoint."
+      waarom: "Copilot workflows helpt je om terugkerende werkzaamheden binnen Microsoft 365 te automatiseren, zoals het versturen van meldingen en herinneringen via Outlook, Teams en SharePoint."
       niet_geschikt_voor: "Voor koppelingen met systemen buiten Microsoft 365, zoals AFAS."
     spelregels: spelregels/copilot_workflows.yaml
     icoon: iconen/copilot_workflows.png
@@ -287,11 +287,11 @@ aanpak:
     - { id: algemeen_eigenaar, tekst: Noteer wie de oplossing beheert als jij afwezig bent. }
   # Per vervolgactie (uitkomst) als er geen account kan worden aangevraagd.
   toetsing:
-    - { id: toetsing_indienen, tekst: Dien je aanvraag in met de knop hieronder. }
+    - { id: toetsing_indienen, tekst: Dien je aanvraag in via de knop hieronder. }
     # TODO: valideren door toetsers: binnen welke termijn nemen zij contact op?
-    - { id: toetsing_contact, tekst: De toetser krijgt een melding in Teams en neemt contact met je op. }
-    - { id: toetsing_voorbereiden, tekst: Schrijf in de tussentijd op welke gegevens je nodig hebt en waarom. }
-    - { id: toetsing_wachten, tekst: Bouw nog niets met echte gegevens tot het advies van de toetser er is. }
+    - { id: toetsing_contact, tekst: "Je aanvraag wordt beoordeeld. De verantwoordelijke toetser ontvangt een melding in Teams en neemt zo nodig contact met je op." }
+    - { id: toetsing_voorbereiden, tekst: "Bereid je alvast voor. Breng in kaart welke gegevens je nodig hebt, waarvoor je deze gebruikt en wie er toegang toe krijgt." }
+    - { id: toetsing_wachten, tekst: "Wacht met echte gegevens. Gebruik nog geen persoonsgegevens of andere echte gegevens in je oplossing totdat de toetsing is afgerond en je weet onder welke voorwaarden je verder mag." }
   # Bij Niet op deze manier komen eerst de stappen bij de aanvullende vraag (regelset, rode_vlaggen.aanpak) en
   # daarna deze stap.
   alleen_vastleggen:

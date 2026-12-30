@@ -38,25 +38,51 @@ fase1:
 
 # Adviescard: wat, waarom, hoe.
 aanpak:
+  # Adviescard voor de medewerker (tekst van IJK). Kop van het advies:
+  kop: Jouw advies
+  intro: Op basis van jouw antwoorden en de richtlijnen van IJK is dit het advies voor jouw idee.
+  tool_label: "Geadviseerde tool: {tool}"
+  # Per vervolgactie: wat de uitkomst betekent (onder de naam van de uitkomst).
+  betekenis:
+    accountaanvraag: Je kunt direct met je idee aan de slag.
+    accountaanvraag_met_voorwaarden: Je kunt met je idee aan de slag als je aan de voorwaarden voldoet.
+    toetsing: Je idee moet eerst worden beoordeeld voordat je ermee aan de slag kunt.
+    alleen_vastleggen: Je idee kan niet op de voorgestelde manier worden uitgevoerd.
   waarom_titel: Waarom dit advies?
-  waarom_tool: "Waarom {tool}:"
-  waarom_kleur: "Waarom deze uitkomst:"
-  waarom_vlag: "Bij de aanvullende vragen antwoordde je Ja op: {kort}. Dan is de uitkomst altijd {uitkomst}."
+  waarom_tool: "Waarom {tool}?"
+  waarom_aansluiting: Dit sluit aan bij wat je met jouw idee wilt bereiken.
+  # Per vervolgactie: de kop en de zin na de redenen ({tool} = de geadviseerde tool).
+  waarom_uitkomst_titel:
+    accountaanvraag: Waarom kun je direct aan de slag?
+    accountaanvraag_met_voorwaarden: Waarom gelden er voorwaarden?
+    toetsing: Waarom is toetsing nodig?
+    alleen_vastleggen: Waarom kan het niet op deze manier?
+  aangegeven: "Je hebt aangegeven: {redenen}"
+  daarom:
+    accountaanvraag: Je antwoorden passen binnen de richtlijnen van IJK, dus je kunt direct aan de slag.
+    accountaanvraag_met_voorwaarden: Daarom gelden er voorwaarden voordat je {tool} hiervoor gebruikt.
+    toetsing: Daarom moet eerst worden beoordeeld of en onder welke voorwaarden je {tool} hiervoor mag gebruiken.
+    alleen_vastleggen: Daarom kan het niet op deze manier.
+  waarom_vlag: "Bij de laatste controle antwoordde je Ja op: {kort}. Dan is de uitkomst altijd {uitkomst}."
   zo_kan_het: "Zo kan het wel:"
-  stappen_titel: Zo pak je het aan
-  let_op_titel: Let op
-  maatregel: "Wat je doet:"
+  stappen_titel: Hoe ga je verder?
+  let_op_titel: Waar moet je rekening mee houden?
   achtergrond: Achtergrond (checks, privacy en AI, je antwoorden)
   ondersteuning: "Ondersteuning van Team DO: {naam}. {tekst}"
   begeleiding_knop: Begeleiding aanvragen
   alleen_begeleiding: Vraag eerst begeleiding aan bij Team DO. Een licentie volgt pas als duidelijk is dat de tool past.
-  nog_niet_ingediend: "Nog niet ingediend: de toetsers zien je aanvraag pas na ‘{knop}’."
+  nog_niet_ingediend: "Let op: je aanvraag is nog niet ingediend. De toetser ontvangt deze pas nadat je op ‘{knop}’ hebt geklikt."
   impact_uitleg: "{niveau} bij {deelvraag} betekent: {voorbeeld}"
-  geldig_titel: Geldt dit advies nog?
+  geldig_titel: Wanneer moet je opnieuw laten toetsen?
+  geldig_intro: Dit advies geldt voor je idee zoals je het nu hebt beschreven.
   geldig:
-    - Dit advies geldt voor je idee zoals je het nu beschrijft.
-    - Verandert het doel, de gegevens of wie het gebruikt? Kies dan ‘Er is iets veranderd’ bij Mijn aanvragen.
-    - Uitproberen is geen vrijgave voor vast gebruik. Laat het opnieuw beoordelen voordat je het echt in gebruik neemt.
+    - Verandert het doel, de gebruikte gegevens of wie de oplossing gebruikt? Geef dit dan door via ‘Er is iets veranderd’ bij Mijn aanvragen.
+    - Wil je een experiment structureel gaan gebruiken? Laat de toepassing dan opnieuw beoordelen. Toestemming om iets uit te proberen betekent niet automatisch dat je het blijvend mag gebruiken.
+  toetsers_titel: Wie beoordeelt je aanvraag?
+  meekijkers_titel: Wie kijkt mee?
+  toetser_uitleg: Deze beoordeelt of en onder welke voorwaarden je de oplossing voor jouw idee mag gebruiken.
+  wat_nu_titel: Wat kun je nu doen?
+  vragen_hint: Heb je nog vragen? Stel ze hieronder aan mij.
   begeleiding_onderwerp: "Begeleiding bij {tool} ({referentie})"
   begeleiding_tekst: |-
     Hallo Team Digitale Ontwikkeling,
@@ -99,10 +125,10 @@ vervolgacties:
     uitleg: Vraag een account aan; de voorwaarden gaan mee.
   toetsing:
     knop: Aanvraag indienen voor toetsing
-    uitleg: Dien je aanvraag in; de toetsers krijgen een melding in Teams.
+    uitleg: Dien je aanvraag in voor toetsing. De verantwoordelijke toetser ontvangt dan automatisch een melding.
   alleen_vastleggen:
     knop: ""
-    uitleg: Op deze manier kan het niet. Bij ‘Zo pak je het aan’ staat wat je nu doet.
+    uitleg: Op deze manier kan het niet. Bij ‘Hoe ga je verder?’ staat wat je nu doet.
 
 # Beheer van de tool (uit tools.yaml): bij het tooladvies en op de adviescard.
 # Beheerscherm: mailsjablonen voor de licentieaanvraag (per tool aan te passen; standaard = aanvraag_mail).
@@ -411,7 +437,7 @@ gesprek:
   chat_label_advies: Vragen over het advies? Stel ze aan mij
   chat_plaatshouder_advies: Typ hier je vraag
   terugkijken: Lees het gesprek terug
-  advies_intro: Dit is je advies, volgens de vaste spelregels van IJK.
+  advies_intro: Hier is mijn advies voor jouw idee.
   chat_plaatshouder: Typ hier je vraag
   chat_stuur: Stuur
   denkt: Even denken…
@@ -461,10 +487,10 @@ gesprek:
   # "Wat nu?" op de adviescard in het gesprek, per vervolgactie (anders de tekst onder vervolgacties).
   # In het gesprek staat het chatveld onder de kaart, daarom geen knop "Vraag stellen".
   vervolgactie_uitleg:
-    accountaanvraag: Vraag een account aan voor de geadviseerde tool. Vragen stel je hieronder.
-    accountaanvraag_met_voorwaarden: Vraag een account aan; de voorwaarden gaan mee met je aanvraag. Vragen stel je hieronder.
-    toetsing: Dien je aanvraag in; de toetser(s) krijgen een melding. Vragen stel je hieronder.
-    alleen_vastleggen: Op deze manier kan het niet; bij "Zo pak je het aan" staat wat je nu doet. Vragen stel je hieronder.
+    accountaanvraag: Vraag een account aan voor de geadviseerde tool.
+    accountaanvraag_met_voorwaarden: Vraag een account aan; de voorwaarden gaan mee met je aanvraag.
+    toetsing: Dien je aanvraag in voor toetsing. De verantwoordelijke toetser ontvangt dan automatisch een melding.
+    alleen_vastleggen: Op deze manier kan het niet. Bij ‘Hoe ga je verder?’ staat wat je nu doet.
   # Uitleg vóór fase 2 in het gesprek (de coach vertelt zelf). Het formulier gebruikt fase2_uitleg.
   fase2:
     intro: In deze fase kijken we of je jouw idee veilig en verantwoord kunt uitvoeren, volgens de richtlijnen van IJK.

@@ -56,10 +56,10 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   // In het gesprek: de tekst bij Eerst toetsen verwijst naar het chatveld eronder, zonder knop "Vraag stellen".
-  await expect(page.locator(".adviescard")).toContainText("Vragen stel je hieronder.");
+  await expect(page.locator(".adviescard")).toContainText("Heb je nog vragen? Stel ze hieronder aan mij.");
   // Wat, waarom, hoe: de redenen en 3 tot 5 concrete stappen.
   await expect(page.locator(".adviescard").getByRole("heading", { name: "Waarom dit advies?" })).toBeVisible();
-  await expect(page.locator(".adviescard").getByRole("heading", { name: "Zo pak je het aan" })).toBeVisible();
+  await expect(page.locator(".adviescard").getByRole("heading", { name: "Hoe ga je verder?" })).toBeVisible();
   const stappen = await page.locator(".adviescard ol.aanpak > li").count();
   expect(stappen).toBeGreaterThanOrEqual(3);
   expect(stappen).toBeLessThanOrEqual(5);

@@ -42,7 +42,10 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   // Stap 4: de adviescard.
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeFocused();
-  await expect(card).toContainText("Uitkomst: oranje");
+  await expect(card).toContainText("Jouw advies");
+  await expect(card).toContainText("Geadviseerde tool: Claude Code");
+  await expect(card.getByRole("heading", { name: "Waarom is toetsing nodig?" })).toBeVisible();
+  await expect(card).toContainText("Je idee moet eerst worden beoordeeld voordat je ermee aan de slag kunt.");
   await expect(card).toContainText("Claude Code");
   await expect(card).toContainText("Persoonsgegevens (Gegevens), Mijn afdeling of team (Gebruikers) en Serieuze gevolgen (Gevolgen – Vertrouwelijkheid).");
   await expect(card).toContainText("AI governance & compliance officer");
@@ -140,8 +143,8 @@ test("rode vlag: Niet op deze manier, met alternatief en zonder aanvraagknop", a
   await expect(card).toContainText("Eerst toetsen, dan pas delen.");
   await expect(card).not.toContainText("Rode vlag");
   // Waarom: de aanvullende vraag met Ja. Hoe: het alternatief en concrete stappen bij die vraag.
-  await expect(card).toContainText("Bij de aanvullende vragen antwoordde je Ja op: een oplossing met echte gegevens die zonder toetsing openstaat.");
-  await expect(card.getByRole("heading", { name: "Zo pak je het aan" })).toBeVisible();
+  await expect(card).toContainText("Bij de laatste controle antwoordde je Ja op: een oplossing met echte gegevens die zonder toetsing openstaat.");
+  await expect(card.getByRole("heading", { name: "Hoe ga je verder?" })).toBeVisible();
   await expect(card.locator("ol.aanpak li[data-stap=vlag_niet_openzetten]")).toBeVisible();
   await expect(card.locator("ol.aanpak li").last()).toHaveAttribute("data-stap", "rood_opnieuw");
   // In de antwoorden: ook bij de aanvullende vraag de kleur (rood), net als bij de checks.

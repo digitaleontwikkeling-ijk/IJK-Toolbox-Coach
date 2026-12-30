@@ -26,8 +26,8 @@ test("medewerker dient een aanvraag in voor toetsing", async ({ page }) => {
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   // Duidelijk dat de toetsers de aanvraag pas na indienen zien.
-  await expect(page.locator(".adviescard")).toContainText("Nog niet ingediend: de toetsers zien je aanvraag pas na ‘Aanvraag indienen voor toetsing’.");
-  await expect(page.locator(".adviescard").getByRole("heading", { name: "Geldt dit advies nog?" })).toBeVisible();
+  await expect(page.locator(".adviescard")).toContainText("Let op: je aanvraag is nog niet ingediend. De toetser ontvangt deze pas nadat je op ‘Aanvraag indienen voor toetsing’ hebt geklikt.");
+  await expect(page.locator(".adviescard").getByRole("heading", { name: "Wanneer moet je opnieuw laten toetsen?" })).toBeVisible();
   referentie = (await page.locator(".adviescard__voet strong").innerText()).trim();
   await page.getByRole("button", { name: "Aanvraag indienen voor toetsing" }).click();
   await expect(page.locator(".adviescard")).toContainText("Status: In toetsing");

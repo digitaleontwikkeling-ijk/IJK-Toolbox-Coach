@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.9.5"
+versie: "0.9.6"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -246,19 +246,19 @@ checks:
         kleur: groen
         extra_regelen: "+ documentatie, security"
         # Voluit voor "Let op" op de adviescard (regelset 0.9.3). TODO: valideren door toetsers
-        let_op: Schrijf op hoe je oplossing werkt en laat de beveiliging controleren, zoals wie toegang heeft en waar wachtwoorden staan.
+        let_op: Je hebt aangegeven dat je de oplossing voor je eigen werk wilt gebruiken. Leg vast hoe je oplossing werkt en welke gegevens en systemen je gebruikt. Besteed daarbij aandacht aan de beveiliging, zoals toegangsrechten en het veilig beheren van inloggegevens.
       - id: team
         uitleg: "De oplossing wordt een vast onderdeel van het werk van mijn team."
         label: Teamgebruik
         kleur: oranje
         extra_regelen: "+ eigenaarschap, beheer, logging"
-        let_op: Spreek af wie eigenaar is en wie het beheer doet, en zorg dat je kunt terugzien wat de oplossing heeft gedaan (logging).
+        let_op: Je hebt aangegeven dat de oplossing een vast onderdeel wordt van het werk van je team. Spreek af wie eigenaar is en wie het beheer doet, en zorg dat je kunt terugzien wat de oplossing heeft gedaan (logging).
       - id: bedrijf
         uitleg: "De oplossing wordt een vast onderdeel van een IJK-proces."
         label: Organisatiebreed gebruik
         kleur: oranje
         extra_regelen: "+ monitoring, architectuur, continuïteit, lifecycle management"
-        let_op: Laat de oplossing bewaken (monitoring) en de architectuur toetsen, regel wat er gebeurt bij uitval, en plan onderhoud en vervanging (lifecycle management).
+        let_op: Je hebt aangegeven dat de oplossing een vast onderdeel wordt van een IJK-proces. Laat de oplossing bewaken (monitoring) en de architectuur toetsen, regel wat er gebeurt bij uitval, en plan onderhoud en vervanging (lifecycle management).
 
 # Extra vragen die alleen bij een bepaald antwoord worden gesteld.
 # (De vraag "Gaat het advies over mensen?" is in regelset 0.8 opgegaan in de AI-vraag over invloed op mensen.)

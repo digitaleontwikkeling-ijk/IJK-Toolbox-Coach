@@ -510,3 +510,9 @@ fieldset.veld legend { font-weight: 600; padding: 0 0 0.4rem; }
 .uitleg__kop > div { flex: 1; min-width: 0; }
 .uitleg__buddy { height: 150px; width: auto; flex: none; }
 @media (max-width: 599px) { .uitleg__buddy { height: 90px; } }
+
+/* Adviescard (medewerker): kop met intro, tool en betekenis */
+.adviescard__intro { margin: 0.15rem 0 0.5rem; font-size: 0.95rem; }
+.adviescard__betekenis { margin: 0.25rem 0 0; }
+.adviescard__inhoud h4 { margin: 0.9rem 0 0.3rem; font-size: 1rem; }
+.adviescard__toetsers li { margin-bottom: 0.5rem; }
