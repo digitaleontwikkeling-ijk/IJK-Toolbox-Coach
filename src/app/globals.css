@@ -636,3 +636,7 @@ textarea { min-height: 5.5rem; }
 .startscherm-ruimte { min-height: calc(100vh - 11rem); display: flex; flex-direction: column; justify-content: center; padding: 1rem 0; }
 .startscherm-ruimte .startscherm { margin-bottom: 0; }
 .startscherm__actie { gap: 1rem; }
+
+/* Startscherm: de link "Hoe werkt de IJK Toolbox Coach?" direct onder het blok, in plaats van in de voet */
+.startscherm__uitleg { margin: 0.75rem 0 0; font-size: 0.9rem; }
+body:has(.startscherm) .voet { display: none; }

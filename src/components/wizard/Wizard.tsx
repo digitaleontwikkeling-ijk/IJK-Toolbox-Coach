@@ -524,6 +524,7 @@ export function Wizard() {
     return (
       <Startscherm
         teksten={t}
+        hoeWerktHet={hoeWerktHetHref()}
         extra={onafgemaaktMelding || (vorigeVerwijderd && <p className="info" role="status">{t.onafgemaakt.verwijderd}</p>)}
         onStart={() => {
           setGestart(true);

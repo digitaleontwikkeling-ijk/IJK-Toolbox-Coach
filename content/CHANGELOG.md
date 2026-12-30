@@ -34,6 +34,10 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## opmaak: startscherm
+
+- De link "Hoe werkt de IJK Toolbox Coach?" staat op het startscherm direct onder het blok (in plaats van in de voet).
 ## teksten: welkomsttekst
 
 - "In een kort gesprek ontdek je welke tool het beste bij jouw idee past."
