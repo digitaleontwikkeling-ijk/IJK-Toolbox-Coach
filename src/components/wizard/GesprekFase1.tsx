@@ -14,7 +14,6 @@ import { Berichten, Chat } from "./Gesprek";
 import type { ChatBericht } from "@/domain/wizard";
 import { Stap2 } from "./Stap2";
 import { Verduidelijking } from "./Stap1";
-import { WatIkWeet } from "./WatIkWeet";
 import type { StapProps } from "./types";
 import { CoachWie } from "../Buddy";
 
@@ -214,7 +213,6 @@ export function GesprekFase1(props: Props) {
           }}
         />
         {vraagFout && <p className="foutmelding" role="alert">{vraagFout}</p>}
-        <WatIkWeet content={content} data={data} />
         {laatste && chat("verduidelijking")}
         <div className="knoppen">
           <button

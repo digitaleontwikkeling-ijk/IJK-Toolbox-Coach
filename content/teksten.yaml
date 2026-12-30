@@ -27,12 +27,8 @@ schrijfregels:
 
 # Fase 1: eerst genoeg weten, dan pas tooladvies (tools 0.10).
 fase1:
-  weten_titel: Dit wil ik weten voordat ik een tool adviseer
-  bekend_beschrijving: weet ik uit je use case
-  bekend_antwoord: weet ik uit je antwoord
-  open: vraag ik nog
   vraag_kop: "Vraag {nummer} van {totaal}"
-  nog_vragen: Eerst nog een paar vragen.
+  nog_vragen: Voordat ik je adviseer welke tool of tools je het beste kunt gebruiken voor jouw use case, stel ik je eerst graag wat verkennende vragen.
   verplicht: Kies een antwoord; dat heb ik nodig voor het tooladvies.
   waarom_titel: Waarom deze tool?
   niet_geschikt: "Niet geschikt voor:"

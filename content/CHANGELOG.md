@@ -7,6 +7,14 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: geen "Wat ik al weet" meer
+
+- Het lijstje "Dit wil ik weten voordat ik een tool adviseer" (wat al bekend is en wat nog komt) is overal weg: het
+  leidde te veel af. De vragen zelf en welke vragen komen, zijn niet veranderd. De teksten `fase1.weten_titel`,
+  `bekend_beschrijving`, `bekend_antwoord` en `open` vervallen.
+- Boven de eerste vraag: "Voordat ik je adviseer welke tool of tools je het beste kunt gebruiken voor jouw use case,
+  stel ik je eerst graag wat verkennende vragen." (was "Eerst nog een paar vragen.").
 ## teksten: Buddy, de mascotte van de coach
 
 - Buddy staat bij de welkomsttekst (startpagina en bovenaan een nieuw idee), bovenaan "Hoe werkt de coach?" en als
