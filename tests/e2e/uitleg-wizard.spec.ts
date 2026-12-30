@@ -17,7 +17,7 @@ test("uitlegpagina is zonder inloggen te lezen en toegankelijk", async ({ page }
 test("startpagina: welkomsttekst over wat de coach is, daarna inloggen; toegankelijk", async ({ page }) => {
   await page.goto("/login");
   await expect(page.getByRole("heading", { name: "Welkom bij de IJK Toolbox Coach", level: 1 })).toBeVisible();
-  await expect(page.locator(".welkom")).toContainText("welke tools het beste bij jouw idee passen");
+  await expect(page.locator(".welkom")).toContainText("welke tool het beste bij jouw idee past");
   await expect(page.getByRole("heading", { name: "Inloggen", level: 2 })).toBeVisible();
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
