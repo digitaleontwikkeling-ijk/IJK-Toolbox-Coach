@@ -433,7 +433,7 @@ gesprek:
   # Koppen van de vraag van de coach (anders dan de kop van de stap erboven).
   kop_beschrijving: Waar kan ik je mee helpen?
   kop_tool: Mijn advies
-  kop_fase2: Hoe gaat fase 2 in zijn werk?
+  kop_fase2: Hoe werkt fase 2?
   beschrijving_hulp: >-
     Noem wat je nu doet, hoe vaak, en wat eruit moet komen. Bijvoorbeeld: "Elke week een overzicht van openstaande
     facturen voor mijn team." Gebruik geen echte namen of persoonsgegevens.
@@ -463,24 +463,34 @@ gesprek:
     alleen_vastleggen: Op deze manier kan het niet; bij "Zo pak je het aan" staat wat je nu doet. Vragen stel je hieronder.
   # Uitleg vóór fase 2 in het gesprek (de coach vertelt zelf). Het formulier gebruikt fase2_uitleg.
   fase2:
-    intro: Nu toetsen we je use case aan de compliance- en architectuurnormen van IJK.
+    intro: In deze fase kijken we of je jouw idee veilig en verantwoord kunt uitvoeren, volgens de richtlijnen van IJK.
     hoe_titel: Hoe werkt het?
     hoe: >-
-      Ik stel je een aantal vragen. Waar dat kan, vul ik het antwoord alvast in op basis van wat je al vertelde; jij
-      controleert en past aan. Bij de andere vragen kies je zelf.
+      Ik stel je een aantal vragen over je idee. Sommige antwoorden vul ik alvast in op basis van wat je eerder hebt
+      verteld. Je hoeft deze alleen nog te controleren en eventueel aan te passen. De overige vragen beantwoord je zelf.
     daarna_titel: Wat gebeurt er daarna?
-    daarna_intro: "Je krijgt een advies in één van vier kleuren:"
-    # Per vervolgactie (de naam van de uitkomst staat ervoor, uit de regelset).
+    daarna_intro: "Op basis van je antwoorden krijg je één van de volgende vier adviezen:"
+    # Per vervolgactie (de naam van de uitkomst staat ervoor, met de kleur, uit de regelset).
     per_vervolgactie:
-      accountaanvraag: Heb je een licentie nodig, dan vraag je die met één klik aan.
-      accountaanvraag_met_voorwaarden: Je vraagt een account aan; de voorwaarden gaan mee.
-      toetsing: Je aanvraag gaat naar de juiste toetser(s). Zij beoordelen je use case en geven je een advies.
-      alleen_vastleggen: Zo kan het niet. Je krijgt een alternatief, of Team Digitale Ontwikkeling neemt contact met je op.
-    verder_titel: Wat is verder goed om te weten?
+      accountaanvraag: Je kunt meteen beginnen. Heb je een licentie nodig? Dan kun je die met één klik aanvragen.
+      accountaanvraag_met_voorwaarden: >-
+        Je kunt beginnen als je aan bepaalde voorwaarden voldoet. Je vraagt een account aan en de voorwaarden worden
+        automatisch meegestuurd.
+      toetsing: >-
+        Je idee moet eerst worden beoordeeld. Je aanvraag wordt doorgestuurd naar de juiste beoordelaars. Zij bekijken
+        je idee en geven aan of en onder welke voorwaarden je verder kunt.
+      alleen_vastleggen: >-
+        Je idee kan niet op de voorgestelde manier worden uitgevoerd. Je krijgt een passend alternatief of Team
+        Digitale Ontwikkeling neemt contact met je op.
+    verder_titel: Wat moet je verder weten?
     verder:
-      - Je advies krijgt een referentienummer en komt met je naam en e-mailadres in het adviesregister, zodat toetsers je kunnen bereiken.
-      - Bij Mijn aanvragen volg je de status en zie je het advies van de toetsers.
-      - Verandert je idee, of gaan meer collega's het gebruiken? Leg het mij dan opnieuw voor.
+      - >-
+        Je aanvraag wordt vastgelegd. Je krijgt een referentienummer. Je naam en e-mailadres worden samen met je
+        aanvraag opgenomen in het adviesregister, zodat beoordelaars contact met je kunnen opnemen.
+      - Je kunt de voortgang volgen. Via Mijn aanvragen bekijk je de status van je aanvraag en eventuele adviezen van beoordelaars.
+      - >-
+        Verandert je idee? Bijvoorbeeld omdat je de oplossing anders wilt gebruiken of meer collega's ermee gaan werken?
+        Leg je idee dan opnieuw aan mij voor.
     knop: Vervolg de vragen
   niet_beantwoord: (niet beantwoord)
   tooladvies_intro: "Op basis van wat je vertelt, past deze tool mogelijk bij je doel:"
