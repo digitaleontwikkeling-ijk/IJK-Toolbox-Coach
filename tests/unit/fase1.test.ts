@@ -304,7 +304,7 @@ describe("feedback compliance officer (T01–T05)", () => {
     expect(l[0]!.maatregel).toMatch(/^Schrijf op hoe je oplossing werkt/);
   });
 
-  it("extern gebruik is een antwoord bij 'Hoe vaak gebruik je het, en voor wie?'", () => {
-    expect(tools.minimum_info.find((p) => p.id === "gebruik")!.opties).toContain("Regelmatig, ook voor klanten of mensen buiten IJK");
+  it("extern gebruik is een antwoord bij 'Hoe vaak en door wie wordt jouw oplossing gebruikt?'", () => {
+    expect(tools.minimum_info.find((p) => p.id === "gebruik")!.opties).toContain("Regelmatig, ook voor klanten of relaties buiten IJK");
   });
 });

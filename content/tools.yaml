@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.16"
+versie: "0.17"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -164,13 +164,13 @@ minimum_info:
       - [zodat, overzicht, dashboard, rapport, document, samenvatting, melding, herinnering, mail, app, lijst, concept]
   - id: gebruik
     naam: Hoe vaak je het gebruikt, en voor wie
-    vraag: Hoe vaak gebruik je het, en voor wie?
+    vraag: Hoe vaak en door wie wordt jouw oplossing gebruikt?
     opties:
       - Eén keer, voor mezelf
       - Regelmatig, voor mezelf
       - Regelmatig, voor mijn team
       - Regelmatig, voor de afdeling of heel IJK
-      - Regelmatig, ook voor klanten of mensen buiten IJK
+      - Regelmatig, ook voor klanten of relaties buiten IJK
     herkennen:
       - [elke dag, dagelijks, elke week, wekelijks, maandelijks, elke maand, eenmalig, één keer, een keer, regelmatig, steeds, telkens, elk kwartaal]
       - [mezelf, voor mij, mijn team, team, collega, afdeling, organisatie, iedereen, klanten, extern, buiten ijk]

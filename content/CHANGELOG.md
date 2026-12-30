@@ -9,6 +9,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.17: vraag over gebruik anders verwoord
+
+- "Hoe vaak gebruik je het, en voor wie?" is nu "Hoe vaak en door wie wordt jouw oplossing gebruikt?". In de
+  antwoordoptie staat "relaties" in plaats van "mensen": "Regelmatig, ook voor klanten of relaties buiten IJK". De
+  regels zijn niet veranderd.
 ## tools 0.16: vraag over het resultaat anders verwoord
 
 - De vraag bij het punt "Wat het oplevert" luidt nu "Wat wordt met jouw use case gegenereerd of opgeleverd?" (was
