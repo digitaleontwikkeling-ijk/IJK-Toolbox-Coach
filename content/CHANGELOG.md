@@ -33,6 +33,10 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: welkomsttekst
+
+- "In een kort gesprek ontdek je welke tool het beste bij jouw idee past."
 ## teksten: startscherm (tekst van IJK)
 
 - Nieuwe teksten bij Fase 1 en Fase 2 en onder de knop; de link naar de uitleg onder de knop is weg (die staat al in de
