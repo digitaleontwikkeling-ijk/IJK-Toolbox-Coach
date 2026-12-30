@@ -29,7 +29,7 @@ test("welkomsttekst ook bovenaan een nieuw idee (wie al is ingelogd, ziet de inl
   await expect(welkom).toContainText("Welkom bij de IJK Toolbox Coach");
   // Buddy, de mascotte, staat bij de welkomsttekst en naast de berichten van de coach.
   await expect(welkom.getByRole("img", { name: "Buddy, de mascotte van de IJK Toolbox Coach" })).toBeVisible();
-  await page.getByLabel("Jouw use case").fill("Een prototype voor mezelf met testdata.");
+  await page.getByLabel("Jouw idee").fill("Een prototype voor mezelf met testdata.");
   await expect(welkom).toBeVisible();
   await page.getByRole("button", { name: "Volgende →" }).click();
   await expect(welkom).toHaveCount(0);

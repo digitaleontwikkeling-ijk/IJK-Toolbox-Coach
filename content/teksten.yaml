@@ -558,10 +558,12 @@ gesprek:
   chat_label: Iets niet duidelijk? Vraag het mij
   chat_label_klaar: Nog een vraag voordat je het advies bekijkt?
   chat_label_advies: Vragen over het advies? Stel ze aan mij
-  chat_plaatshouder_advies: Typ hier je vraag
+  chat_plaatshouder_advies: Typ hier je vraag…
   terugkijken: Lees het gesprek terug
   advies_intro: Hier is mijn advies voor jouw idee.
-  chat_plaatshouder: Typ hier je vraag
+  chat_plaatshouder: Typ hier je vraag…
+  # Chatveld bij de allereerste vraag (je idee beschrijven).
+  chat_label_start: Heb je een vraag? Stel hem gerust!
   chat_stuur: Stuur
   denkt: Even denken…
   eerdere_berichten: "Eerdere berichten in ons gesprek ({aantal})"
@@ -573,18 +575,21 @@ gesprek:
   # Fase 1 als gesprek (wat wil je bereiken, vragen van de coach, tooladvies).
   # Eén alinea per regel.
   fase1_intro:
-    - Beschrijf een concrete taak; aan een tool hoef je nog niet te denken.
+    - Wat zou je in je werk slimmer, makkelijker of beter willen doen?
+    - Beschrijf je idee in je eigen woorden. Je hoeft nog niet te weten welke digitale tool je daarvoor wilt gebruiken.
   # Label van het tekstveld (gesprek en formulier) en de kop boven de beschrijving bij een advies in Mijn aanvragen.
-  beschrijving_label: Jouw use case
-  fase1_vraag: Welke uitdaging wil je oplossen, of welk idee heb je?
+  beschrijving_label: Jouw idee
+  fase1_vraag: Vertel me over jouw idee!
   # Koppen van de vraag van de coach (anders dan de kop van de stap erboven).
-  kop_beschrijving: Waar kan ik je mee helpen?
+  kop_beschrijving: Vertel me over jouw idee!
   kop_tool: Mijn advies
   kop_fase2: Hoe werkt fase 2?
-  beschrijving_hulp: >-
-    Noem wat je nu doet, hoe vaak, en wat eruit moet komen. Bijvoorbeeld: "Elke week een overzicht van openstaande
-    facturen voor mijn team." Gebruik geen echte namen of persoonsgegevens.
-  leest: Ik lees je use case…
+  # Onder het tekstveld, per regel (gesprek en formulier).
+  beschrijving_hulp:
+    - Beschrijf wat je wilt bereiken, hoe je nu werkt en wat je graag zou willen veranderen.
+    - "Bijvoorbeeld: “Ik wil iedere week automatisch een overzicht ontvangen van de openstaande facturen van mijn team.”"
+    - Gebruik geen echte namen of persoonsgegevens.
+  leest: Ik lees je idee…
   # In het gesprek praat de coach zelf (ik-vorm); het formulier gebruikt de teksten elders in dit bestand.
   verduidelijking_kop_een: Ik heb nog een vraag
   verduidelijking_kop_twee: Ik heb nog een paar vragen

@@ -118,7 +118,7 @@ export async function geenRodeVlaggen(page: Page) {
 }
 
 export async function naarStap3(page: Page, beschrijving: string) {
-  await page.getByLabel("Jouw use case").fill(beschrijving);
+  await page.getByLabel("Jouw idee").fill(beschrijving);
   await page.getByRole("button", { name: "Volgende →" }).click();
   await beantwoordFase1(page);
   await expect(page.getByRole("heading", { name: /Welke tool past/ })).toBeVisible();

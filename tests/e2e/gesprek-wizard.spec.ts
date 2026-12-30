@@ -143,11 +143,11 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
   await login(page, "Testmedewerker Chris", { weergave: "gesprek" });
   // Het gesprek gebruikt de volle breedte; de chat zit in het gesprek.
   await expect(page.locator("aside.chat")).toHaveCount(0);
-  await expect(actief(page).getByRole("heading", { name: "Waar kan ik je mee helpen?" })).toBeVisible();
+  await expect(actief(page).getByRole("heading", { name: "Vertel me over jouw idee!" })).toBeVisible();
   const r1 = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   expect(r1.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
 
-  await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team (testscenario).");
+  await actief(page).getByLabel("Jouw idee").fill("Een overzicht van verlof voor mijn team (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
   // Eerst de vragen (één tegelijk); pas daarna het tooladvies. Geen lijstje met wat al bekend is (leidt af).
   await expect(actief(page).getByRole("heading", { name: /Vraag 1 van|Ik heb nog/ })).toBeFocused();
@@ -177,8 +177,8 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
 
   // De beschrijving wijzigen: terug naar die vraag, daarna verder naar het tooladvies.
   await page.getByRole("button", { name: "Wijzig: Wat wil je bereiken?" }).click();
-  await expect(actief(page).getByRole("heading", { name: "Waar kan ik je mee helpen?" })).toBeFocused();
-  await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team, aangepast (testscenario).");
+  await expect(actief(page).getByRole("heading", { name: "Vertel me over jouw idee!" })).toBeFocused();
+  await actief(page).getByLabel("Jouw idee").fill("Een overzicht van verlof voor mijn team, aangepast (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
   await expect(actief(page).getByRole("heading", { name: "Mijn advies" })).toBeVisible();
 
@@ -216,7 +216,7 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
 
 test("REUSE: de vraag over gegevens uit fase 1 komt in de checks niet nog een keer", async ({ page }) => {
   await login(page, "Testmedewerker Bram", { weergave: "gesprek" });
-  await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team (testscenario).");
+  await actief(page).getByLabel("Jouw idee").fill("Een overzicht van verlof voor mijn team (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
   await beantwoordFase1(page, { "Met welke gegevens ga je werken?": "Persoonsgegevens" });
   await expect(actief(page).getByRole("heading", { name: "Mijn advies" })).toBeVisible();
