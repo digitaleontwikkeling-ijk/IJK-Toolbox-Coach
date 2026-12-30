@@ -83,7 +83,7 @@ test("verduidelijkende vragen: meerdere antwoorden kiezen, en 'Iets anders' met 
   await expect(page.getByRole("group", { name: /Wie gaat de oplossing gebruiken/ })).toHaveCount(0);
   const gebruik = page.locator('[id^="veld-verduidelijking-"]', { has: page.getByRole("group", { name: /Hoe vaak en door wie wordt jouw oplossing gebruikt/ }) });
   const veld = (await gebruik.getAttribute("id"))!.replace(/^veld-/, "");
-  await vinkAan(page, veld, "Regelmatig, voor mijn team");
+  await vinkAan(page, veld, "Regelmatig, door mijn team");
   await vinkAan(page, veld, "Iets anders");
   const eigen = page.getByLabel("Jouw eigen antwoord op: Hoe vaak en door wie wordt jouw oplossing gebruikt?");
   await expect(eigen).toBeFocused();
@@ -101,7 +101,7 @@ test("verduidelijkende vragen: meerdere antwoorden kiezen, en 'Iets anders' met 
   await page.getByRole("button", { name: "← Terug" }).click();
   await expect(page.getByLabel("Interne werkinformatie, zoals werkinstructies")).toBeChecked();
   await expect(page.getByLabel("Weet ik niet zeker")).toBeChecked();
-  await expect(page.getByLabel("Regelmatig, voor mijn team")).toBeChecked();
+  await expect(page.getByLabel("Regelmatig, door mijn team")).toBeChecked();
   await expect(page.getByLabel("Jouw eigen antwoord op: Hoe vaak en door wie wordt jouw oplossing gebruikt?")).toHaveValue("Twee externe adviseurs");
 
   // De antwoorden helpen de coach bij het voorinvullen van de checks.
