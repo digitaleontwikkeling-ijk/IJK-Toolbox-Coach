@@ -42,7 +42,7 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   // Stap 4: de adviescard.
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeFocused();
-  await expect(card).toContainText("Jouw advies");
+  await expect(page.locator(".adviescard__boven")).toContainText("Jouw advies");
   await expect(card).toContainText("Geadviseerde tool: Claude Code");
   await expect(card.getByRole("heading", { name: "Waarom is toetsing nodig?" })).toBeVisible();
   await expect(card).toContainText("Je idee moet eerst worden beoordeeld voordat je ermee aan de slag kunt.");
@@ -62,16 +62,10 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   // De coach legt uit in het chatvenster.
   await expect(page.locator(".chat")).toContainText('Je advies is "Eerst laten toetsen"');
 
-  await page.getByRole("button", { name: "Aanvraag indienen voor toetsing" }).click();
-  await expect(card).toContainText("Status: In toetsing");
-  // Na het indienen: uitleg wat er gebeurd is, en de weg naar Mijn aanvragen.
-  await expect(card).toContainText("Je aanvraag is ingediend bij AI governance & compliance officer en architect Digitale Ontwikkeling.");
-  await expect(card.getByRole("button", { name: "Aanvraag indienen voor toetsing" })).toHaveCount(0);
-  await expect(card.getByRole("button", { name: "Nieuw idee" })).toBeVisible();
-
-  // Afronden: naar Mijn aanvragen, het advies staat bovenaan.
+  // Indienen rondt meteen af: naar Mijn aanvragen, het advies staat bovenaan.
   const ref = (await page.locator(".adviescard__voet strong").innerText()).trim();
-  await card.getByRole("button", { name: "Afronden" }).click();
+  await expect(card).toContainText("Hiermee rond je je advies ook meteen af. Je vindt je aanvraag daarna bij Mijn aanvragen.");
+  await page.getByRole("button", { name: "Aanvraag indienen voor toetsing" }).click();
   await page.waitForURL(/\/mijn-aanvragen\?afgerond=/);
   const rij = page.locator(".aanvraag").first();
   await expect(rij).toContainText(ref);

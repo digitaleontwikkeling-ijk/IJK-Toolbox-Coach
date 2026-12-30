@@ -329,6 +329,8 @@ onafgemaakt:
 # Knop en bevestiging om de wizard af te ronden als er niets meer te doen is.
 afronden:
   knop: Afronden
+  # Onder de knop "Aanvraag indienen voor toetsing".
+  met_actie: Hiermee rond je je advies ook meteen af. Je vindt je aanvraag daarna bij Mijn aanvragen.
 
 status_nog_niet_ingediend: Nog niet ingediend bij de toetsers
 

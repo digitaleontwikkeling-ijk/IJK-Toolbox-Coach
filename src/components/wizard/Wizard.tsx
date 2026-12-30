@@ -389,6 +389,9 @@ export function Wizard() {
       const r = await api<{ status: AdviesDto["status"] }>(`/api/advies/${advies.id}/actie`, { method: "POST" });
       setAdvies({ ...advies, status: r.status });
       setAfgerond(true); // het concept (met chat) is nu verwijderd
+      // Indienen voor toetsing rondt ook af: door naar Mijn aanvragen, waar de aanvraag met zijn status staat.
+      // (Bij een accountaanvraag blijft de kaart staan: daar staat dat je de geopende e-mail moet versturen.)
+      if (r.status === "in_toetsing") window.location.href = volledigPad(afgerondPad(advies.referentie));
     } catch (e) {
       setActieFout(e instanceof ApiFoutClient ? e.message : "De aanvraag is niet gelukt. Probeer het opnieuw.");
     } finally {
@@ -597,7 +600,6 @@ export function Wizard() {
             <ol className="gesprek gesprek--advies">
               <li className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
                 <CoachWie />
-                <p>{t.gesprek.advies_intro}</p>
                 <Adviescard
                   ref={adviesKopRef}
                   advies={advies!}

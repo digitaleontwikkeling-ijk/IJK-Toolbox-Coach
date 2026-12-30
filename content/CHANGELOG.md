@@ -24,6 +24,13 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: indienen rondt af, "Jouw advies" boven de adviescard
+
+- De knop "Aanvraag indienen voor toetsing" rondt het advies meteen af: je gaat door naar
+  Mijn aanvragen. Onder de knop staat dat (`afronden.met_actie`). Geen aparte stap "Afronden" meer na indienen.
+- "Jouw advies" en de intro staan boven de gekleurde kop, en vervangen in het gesprek "Hier is mijn advies voor jouw
+  idee."
 ## tools 0.22
 
 - Stap bij Eerst laten toetsen: "De verantwoordelijke toetser ontvangt een melding" (zonder "in Teams").

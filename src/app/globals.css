@@ -527,3 +527,9 @@ fieldset.veld legend { font-weight: 600; padding: 0 0 0.4rem; }
 .achtergrond__checks > li { margin-bottom: 0.5rem; }
 .achtergrond__check { font-weight: 600; }
 .achtergrond__checks ul { list-style: none; padding-left: 0; margin: 0.2rem 0 0; }
+
+/* Boven de adviescard (medewerker): "Jouw advies" en de intro */
+.adviescard__boven { margin: 0 0 0.75rem; }
+.adviescard__boven-kop { font-size: 1.35rem; font-weight: 700; margin: 0 0 0.25rem; }
+.adviescard__boven p:last-child { margin: 0; }
+.knoppen .adviescard__afronden-hint { flex-basis: 100%; order: 1; margin: 0; }
