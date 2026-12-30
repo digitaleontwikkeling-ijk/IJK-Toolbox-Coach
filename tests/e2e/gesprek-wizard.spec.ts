@@ -161,7 +161,7 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
   await expect(actief(page)).not.toContainText(/de coach/i);
   await expect(actief(page)).not.toContainText("Dit adviseer ik");
   await expect(actief(page).getByRole("heading", { name: /^Spelregels voor / })).toBeVisible();
-  await expect(actief(page)).toContainText("past deze tool mogelijk bij je doel:");
+  await expect(actief(page)).toContainText("past deze tool mogelijk bij je doel. Of je deze tool voor jouw idee mag gebruiken");
   await expect(actief(page).getByRole("button", { name: /andere tool/ })).toHaveCount(0);
   await expect(actief(page).getByRole("button", { name: "Zelf een tool kiezen" })).toBeVisible();
   const toolKnop = actief(page).getByRole("button", { name: /past, verder →$/ });

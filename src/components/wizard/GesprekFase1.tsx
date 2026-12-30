@@ -248,7 +248,13 @@ export function GesprekFase1(props: Props) {
       <li key="tool" className="gesprek__bericht gesprek__bericht--coach gesprek__bericht--actief">
         <CoachWie />
         <h2 className="gesprek__kop" ref={kopRef} tabIndex={-1}>{t.kop_tool}</h2>
-        {coachBezig !== "tooladvies" && advies?.bron === "coach" && advies.tool !== ANDERE_TOOL && <p>{t.tooladvies_intro}</p>}
+        {/* Onder "Mijn advies": waarom deze tool, en dat de volgende stap bepaalt of en hoe je hem mag gebruiken. */}
+        {coachBezig !== "tooladvies" && advies && advies.tool !== ANDERE_TOOL && (
+          <p className="tool-toetsing">
+            {advies.bron === "coach" && `${t.tooladvies_intro} `}
+            {props.content.teksten.tooladvies.geen_goedkeuring}
+          </p>
+        )}
         <Stap2 {...props} coachNietBeschikbaar={props.tooladviesNietBeschikbaar} onAnderAdvies={props.onAnderAdvies} ikVorm />
         {coachBezig !== "tooladvies" && chat("tooladvies")}
         {coachBezig !== "tooladvies" && (

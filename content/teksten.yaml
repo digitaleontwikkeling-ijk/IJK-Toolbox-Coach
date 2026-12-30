@@ -159,6 +159,127 @@ tooladvies:
   spelregels_onbekend: Voor deze tool zijn hier nog geen spelregels vastgesteld.
   beheer_onbekend: "Beheer en licenties: voor deze tool nog niet vastgesteld."
   keuzehulp_titel: Zo kies ik een tool
+  # "Welke tool past bij welke behoefte?" (inklapbaar bij het tooladvies). Opmaak: alinea's met een lege regel ertussen,
+  # "## " en "### " voor koppen, "- " voor opsommingen, **vet** en een tabel met | kolommen |.
+  behoeften_titel: Welke tool past bij welke behoefte?
+  behoeften_uitleg: |-
+    De IJK Toolbox bevat verschillende tools waarmee je slimmer kunt werken, processen kunt automatiseren of zelf digitale oplossingen kunt ontwikkelen. Welke tool het beste past, hangt af van wat je wilt bereiken en hoe je de oplossing wilt gebruiken.
+
+    | Wat wil je doen? | Welke tool past daarbij? |
+    |---|---|
+    | Je dagelijkse werk ondersteunen met AI, bijvoorbeeld bij e-mails, vergaderingen, teksten en documenten. | **Microsoft 365 Copilot** |
+    | Terugkerende taken binnen Microsoft 365 automatiseren, bijvoorbeeld meldingen, herinneringen of eenvoudige workflows. | **Copilot workflows** |
+    | Bedrijfsprocessen automatiseren, bijvoorbeeld met AFAS of meerdere gekoppelde systemen. | **HubBI** |
+    | AI toevoegen aan een geautomatiseerd proces, bijvoorbeeld voor het analyseren of verwerken van informatie. | **HubBI met AI Flows** of **Copilot workflows** |
+    | Zelf een applicatie, digitale tool of dashboard ontwikkelen wanneer bestaande oplossingen niet volstaan. | **Claude Code** |
+    | Een AI-model gebruiken binnen een eigen applicatie of geautomatiseerd proces. | **Azure OpenAI** |
+
+    ## Welke rol heeft iedere tool?
+
+    De tools hebben verschillende functies en kunnen elkaar aanvullen.
+
+    - **Microsoft 365 Copilot:** AI-assistent voor het dagelijkse werk van medewerkers binnen Microsoft 365.
+    - **Copilot workflows:** hulpmiddel voor het automatiseren van terugkerende werkzaamheden binnen Microsoft 365.
+    - **HubBI:** platform voor het automatiseren van bedrijfsprocessen en het verbinden van systemen.
+    - **AI Flows:** onderdeel van HubBI waarmee je automatiseringen kunt bouwen en AI kunt inzetten.
+    - **Claude Code:** ontwikkelhulpmiddel voor het bouwen van eigen applicaties en digitale oplossingen.
+    - **Azure OpenAI:** AI-modeldienst waarmee je AI-functionaliteit kunt toevoegen aan eigen applicaties en processen.
+
+    ## Hoe kiest de coach een passende tool?
+
+    De coach kijkt eerst naar wat je wilt bereiken en welke werkzaamheden of systemen daarbij betrokken zijn. Vervolgens bepaalt hij welke tool het beste aansluit op jouw idee.
+
+    Daarbij gebruikt de coach de volgende uitgangspunten.
+
+    ### 1. Ondersteuning bij dagelijks werk
+
+    Wil je AI gebruiken om je eigen werk slimmer of makkelijker te maken, bijvoorbeeld door teksten te schrijven, informatie samen te vatten of vergaderingen voor te bereiden?
+
+    Dan kijkt de coach eerst naar **Microsoft 365 Copilot**.
+
+    ### 2. Automatiseren van terugkerende werkzaamheden
+
+    Wil je dat bepaalde werkzaamheden automatisch worden uitgevoerd?
+
+    Dan kijkt de coach vooral naar de systemen waarin het proces plaatsvindt:
+
+    - **Vooral binnen Microsoft 365:** Copilot workflows.
+    - **Binnen AFAS, andere bedrijfssystemen of meerdere systemen:** HubBI, eventueel met AI Flows.
+
+    ### 3. AI toevoegen aan een automatisering
+
+    Wil je AI gebruiken als onderdeel van een geautomatiseerd proces, bijvoorbeeld om documenten te analyseren, informatie te herkennen of teksten te verwerken?
+
+    Dan kijkt de coach naar **HubBI met AI Flows** of **Copilot workflows**, afhankelijk van het proces en de betrokken systemen.
+
+    AI is hierbij een onderdeel van de oplossing en niet automatisch de oplossing voor het volledige proces.
+
+    Wanneer een AI-model nodig is, hebben de beschikbare **Azure OpenAI-modellen** binnen de IJK-omgeving de voorkeur.
+
+    ### 4. Zelf een digitale oplossing ontwikkelen
+
+    Wil je een eigen applicatie, dashboard of digitale tool bouwen omdat bestaande oplossingen onvoldoende aansluiten?
+
+    Dan kan **Claude Code** een passend ontwikkelhulpmiddel zijn.
+
+    De coach houdt daarbij rekening met de manier waarop de oplossing wordt ontwikkeld, gebruikt en beheerd.
+
+    ### 5. AI gebruiken in een zelfgebouwde oplossing
+
+    Heeft een zelfontwikkelde applicatie AI-functionaliteit nodig?
+
+    Dan beoordeelt de coach afzonderlijk welke AI-modeldienst daarvoor geschikt is.
+
+    Binnen IJK heeft **Azure OpenAI** de voorkeur, mits dit aansluit op de technische en organisatorische richtlijnen.
+
+    Claude Code is hierbij het ontwikkelhulpmiddel. Azure OpenAI kan de AI-functionaliteit leveren binnen de uiteindelijke applicatie.
+
+    ## Welke uitgangspunten gelden altijd?
+
+    ### Een passend tooladvies is nog geen toestemming
+
+    De coach adviseert eerst welke tool technisch en functioneel bij jouw idee past.
+
+    Of je deze tool daadwerkelijk voor jouw toepassing mag gebruiken, wordt daarna beoordeeld aan de hand van de zes checks in fase 2.
+
+    Daarbij kijken we onder andere naar:
+    - Het doel van de toepassing.
+    - De gegevens die je gebruikt.
+    - De betrokken systemen en koppelingen.
+    - Wie de oplossing gaat gebruiken.
+    - Wat de oplossing zelfstandig mag doen.
+    - De mogelijke gevolgen en risico's.
+    - Privacy, informatiebeveiliging en AI.
+    - Beheer, onderhoud en continuïteit.
+
+    Een tool kan dus geschikt zijn voor jouw idee, terwijl er voor het gebruik aanvullende voorwaarden of een beoordeling nodig zijn.
+
+    ### Eén hoofdtool, eventueel aangevuld met andere tools
+
+    Een oplossing kan uit meerdere onderdelen bestaan.
+
+    De coach adviseert daarom:
+    - **Eén hoofdtool:** de tool die het beste aansluit op het belangrijkste doel van jouw idee.
+    - **Eventuele aanvullende tools:** andere tools die nodig of nuttig zijn om de oplossing te realiseren.
+
+    Bij ieder advies legt de coach uit:
+    - Waarom de hoofdtool bij jouw idee past.
+    - Welke rol eventuele aanvullende tools hebben.
+    - Waarom deze combinatie beter aansluit dan relevante alternatieven.
+
+    De coach geeft dus niet alleen een toolnaam, maar ook een begrijpelijke onderbouwing.
+
+    ### De adviesvolgorde is richtinggevend
+
+    De coach gebruikt deze uitgangspunten om tot een passend advies te komen. Het is geen vaste beslisboom.
+
+    De specifieke behoefte, betrokken systemen en gewenste oplossing bepalen uiteindelijk welke tool of combinatie van tools het beste past.
+
+    ### Licenties en beschikbaarheid
+
+    Voor de uitgebreide functionaliteiten van Microsoft 365 Copilot is een aanvullende licentie nodig. Deze kan worden aangevraagd via ICT Driessen Groep.
+
+    Copilot workflows is beschikbaar binnen de daarvoor geldende Microsoft 365 Copilot-licentievoorwaarden.
 
 adviesregels_beheer:
   titel: Adviesregels voor het tooladvies
@@ -525,7 +646,7 @@ gesprek:
         Leg je idee dan opnieuw aan mij voor.
     knop: Vervolg de vragen
   niet_beantwoord: (niet beantwoord)
-  tooladvies_intro: "Op basis van wat je vertelt, past deze tool mogelijk bij je doel:"
+  tooladvies_intro: Op basis van wat je vertelt, past deze tool mogelijk bij je doel.
   tool_vraag: Welke tool wil je gebruiken?
 
 privacy:
