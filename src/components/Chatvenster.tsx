@@ -9,7 +9,7 @@ interface Props {
   berichten: ChatBericht[];
   bezig: boolean;
   onVerstuur: (tekst: string) => void;
-  /** Tekst voor de link naar "Hoe werkt de coach?" */
+  /** Tekst voor de link naar "Hoe werkt de IJK Toolbox Coach?" */
   uitlegLink?: string;
 }
 

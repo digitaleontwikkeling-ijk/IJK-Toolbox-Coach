@@ -736,10 +736,10 @@ andere_tool:
 
 coach_niet_beschikbaar: De coach is nu niet beschikbaar. Kies zelf om verder te gaan.
 
-# Uitlegpagina "Hoe werkt de coach?" (/hoe-werkt-het) en korte verwijzingen ernaar.
+# Uitlegpagina "Hoe werkt de IJK Toolbox Coach?" (/hoe-werkt-het) en korte verwijzingen ernaar.
 hoe_werkt_het:
   titel: Hoe werkt de IJK Toolbox Coach?
-  link: Hoe werkt de coach?
+  link: Hoe werkt de IJK Toolbox Coach?
   # Alinea's onder de titel.
   intro:
     - >-
