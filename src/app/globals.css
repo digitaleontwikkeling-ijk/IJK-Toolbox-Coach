@@ -184,7 +184,7 @@ textarea { min-height: 9rem; resize: vertical; }
 textarea:focus, select:focus, input[type="text"]:focus, input[type="url"]:focus { border-color: var(--water); outline: none; box-shadow: 0 0 0 2px var(--water); }
 .hulptekst { font-size: 0.875rem; line-height: 1.55; color: var(--tekst-zacht); margin-top: 0.4rem; }
 .veld { margin-bottom: 1.5rem; }
-.veld > label { display: block; margin-bottom: 0.4rem; }
+.veld > label { display: block; margin-bottom: 0.5rem; }
 .veldfout { font-size: 0.875rem; color: var(--avondrood); font-weight: 600; margin-top: 0.25rem; }
 input[aria-invalid="true"] { border-color: var(--avondrood); }
 .andere-tool { margin-top: 0.75rem; }
@@ -203,11 +203,13 @@ input[aria-invalid="true"] { border-color: var(--avondrood); }
 /* ---------- Keuzeknoppen (checks) ---------- */
 fieldset.keuze { border: 1px solid var(--rand); border-radius: var(--radius); padding: 1.1rem 1.25rem 1.25rem; margin: 0 0 1.5rem; min-width: 0; }
 /* float zorgt dat de legend binnen het kader valt, ook als hij meerdere regels heeft */
-fieldset.keuze legend { float: left; width: 100%; padding: 0; margin-bottom: 0.5rem; }
+/* Ruimte onder de vraag via padding: een marge vóór een element met "clear" valt weg (dan staan de keuzes te dicht
+   onder de vraag). */
+fieldset.keuze legend { float: left; width: 100%; padding: 0 0 0.9rem; margin: 0; }
 fieldset.keuze legend + * { clear: both; }
 .keuze__vraag { font-weight: 400; color: var(--tekst-zacht); display: block; font-size: 0.95rem; margin-top: 0.3rem; }
 .keuze__hint { display: block; font-size: 0.85rem; font-weight: 400; font-style: italic; color: var(--tekst-zacht); margin-top: 0.3rem; }
-.keuze__opties { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+.keuze__opties { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0; }
 .keuze__optie { position: relative; }
 .keuze__optie input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .keuze__optie label {
@@ -306,7 +308,7 @@ fieldset.keuze legend + * { clear: both; }
 .uitleg__wie { display: inline-block; background: var(--wolk); border-radius: 999px; padding: 0.1rem 0.7rem; font-size: 0.85rem; font-weight: 600; }
 
 /* ---------- Keuzes met hulptekst (Impact) en toelichting bij checks ---------- */
-.keuze__toelichting { font-size: 0.9rem; color: var(--tekst-zacht); margin: 0.4rem 0 0.75rem; }
+.keuze__toelichting { font-size: 0.9rem; color: var(--tekst-zacht); margin: 0 0 0.9rem; }
 .keuze__toelichting p { margin: 0 0 0.5rem; }
 .keuze__opties--lijst { flex-direction: column; align-items: stretch; }
 .keuze__opties--lijst .keuze__optie label { border-radius: var(--radius); width: 100%; align-items: flex-start; }
@@ -468,7 +470,7 @@ fieldset.keuze legend + * { clear: both; }
 .status--inactief { border-style: dashed; }
 .vinkje { display: flex; align-items: center; gap: 0.4rem; margin: 0.25rem 0; }
 fieldset.veld { border: 0; padding: 0; margin-inline: 0; }
-fieldset.veld legend { font-weight: 600; padding: 0; }
+fieldset.veld legend { font-weight: 600; padding: 0 0 0.4rem; }
 .adviesregels-lijst { list-style: none; padding: 0; }
 .adviesregels-lijst li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.4rem 0; border-top: 1px solid var(--rand); }
 .adviesregels-lijst li:first-child { border-top: 0; }

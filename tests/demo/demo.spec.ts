@@ -52,7 +52,7 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
     }
     await verder.click();
   }
-  await expect(page.getByText("Dat waren alle vragen.")).toBeVisible();
+  await expect(page.getByText("Dat waren alle vragen, bedankt.")).toBeVisible();
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   // In het gesprek: de tekst bij Eerst toetsen verwijst naar het chatveld eronder, zonder knop "Vraag stellen".

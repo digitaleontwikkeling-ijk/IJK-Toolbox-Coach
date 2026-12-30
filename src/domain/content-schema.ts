@@ -602,7 +602,6 @@ export const tekstenSchema = z.object({
     wijzig: tekst,
     jouw_antwoord: tekst,
     klaar: tekst,
-    afwijking: tekst,
     naar_gesprek: tekst,
     fase1_intro: z.array(tekst).min(1),
     beschrijving_label: tekst,

@@ -74,7 +74,9 @@ test("het gesprek: één vraag tegelijk, voorstellen bevestigen, een antwoord wi
   expect(knoppen.every((k) => k === "Volgende →")).toBe(true);
 
   // Klaar: de samenvatting en de knop naar het advies.
-  await expect(page.getByText("Dat waren alle vragen.")).toBeFocused();
+  await expect(page.getByText("Dat waren alle vragen, bedankt.")).toBeFocused();
+  // Alleen een afrondende boodschap: geen controle op afwijkingen van de voorstellen.
+  await expect(page.locator(".afwijking")).toHaveCount(0);
   await expect(page.locator(".voortgang")).toContainText(/Alle \d+ vragen zijn beantwoord/);
   const r2 = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   expect(r2.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
@@ -93,7 +95,7 @@ test("het gesprek: één vraag tegelijk, voorstellen bevestigen, een antwoord wi
   await expect(advies.locator(".adviescard")).not.toContainText("ik bepaal hem niet zelf");
   await expect(advies.locator(".adviescard__meer")).not.toHaveAttribute("open", "");
   await expect(advies.locator(".adviescard").getByRole("table")).toHaveCount(0);
-  await expect(page.getByText("Dat waren alle vragen.")).toHaveCount(0);
+  await expect(page.getByText("Dat waren alle vragen, bedankt.")).toHaveCount(0);
   await expect(page.locator("aside.chat")).toHaveCount(0);
   await expect(paren(page).first()).toBeHidden();
   await page.getByText("Lees het gesprek terug").click();
@@ -115,7 +117,7 @@ test("het gesprek: één vraag tegelijk, voorstellen bevestigen, een antwoord wi
 
   // Terug naar de checks: het gesprek staat er nog, met alle antwoorden.
   await page.getByRole("button", { name: "← Terug" }).click();
-  await expect(page.getByText("Dat waren alle vragen.")).toBeVisible();
+  await expect(page.getByText("Dat waren alle vragen, bedankt.")).toBeVisible();
 });
 
 test("het gesprek onthoudt waar je was na herladen", async ({ page }) => {
