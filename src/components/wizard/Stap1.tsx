@@ -82,10 +82,9 @@ export function Stap1({ content, data, wijzig, fout }: StapProps & { fout: strin
             wijzig((d) => ({ ...d, beschrijving }));
           }}
         />
-        <p id="beschrijving-hulp" className="hulptekst">
-          Bijvoorbeeld: &quot;Ik wil elke week een overzicht van openstaande facturen, zodat mijn team weet wat er
-          openstaat.&quot; Gebruik geen echte namen of gegevens van personen.
-        </p>
+        <div id="beschrijving-hulp" className="hulptekst beschrijving-hulp">
+          {content.teksten.gesprek.beschrijving_hulp.map((r) => <p key={r}>{r}</p>)}
+        </div>
       </div>
 
       {data.verduidelijking.length > 0 && (

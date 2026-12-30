@@ -540,3 +540,21 @@ fieldset.veld legend { font-weight: 600; padding: 0 0 0.4rem; }
 .opmaak__tabel th { font-weight: 700; }
 .opmaak h4 { margin: 1.25rem 0 0.4rem; }
 .opmaak h5 { margin: 1rem 0 0.3rem; font-size: 1rem; }
+
+/* Hulptekst onder "Jouw idee": de beschrijving en de privacyregel cursief, het voorbeeld gewoon */
+.beschrijving-hulp p { margin: 0.3rem 0 0; }
+.beschrijving-hulp p:first-child, .beschrijving-hulp p:last-child { font-style: italic; }
+
+/* "Welke tool past bij welke behoefte?": ruimte boven het onderdeel en een rustig, gelijkmatig ritme in de tekst */
+.behoeften-uitleg { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #d9d4e0; }
+.behoeften-uitleg > summary { font-weight: 600; cursor: pointer; }
+.behoeften-uitleg[open] > summary { margin-bottom: 1rem; }
+.opmaak { line-height: 1.55; }
+.opmaak > * { margin-top: 0; }
+.opmaak p { margin: 0 0 0.75rem; }
+.opmaak ul { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+.opmaak li { margin: 0 0 0.35rem; }
+.opmaak h4 { margin: 2rem 0 0.6rem; font-size: 1.1rem; }
+.opmaak h5 { margin: 1.4rem 0 0.4rem; font-size: 1rem; }
+.opmaak > h4:first-child, .opmaak > h5:first-child { margin-top: 0; }
+.opmaak .opmaak__tabel { margin: 0.25rem 0 1rem; }

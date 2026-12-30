@@ -106,7 +106,7 @@ test("medewerker ziet bij een AFAS-proces met AI: HubBI, met AI Flows en Azure O
 
 test("medewerker in het gesprek: een webapp zonder AI krijgt Claude Code, zonder AI-model", async ({ page }) => {
   await login(page, "Testmedewerker Bram", { weergave: "gesprek" });
-  await page.getByLabel("Jouw use case").fill("Ik wil een interne webapp bouwen om projecten te registreren, met testdata.");
+  await page.getByLabel("Jouw idee").fill("Ik wil een interne webapp bouwen om projecten te registreren, met testdata.");
   await page.getByRole("button", { name: "Volgende →" }).click();
   await beantwoordFase1(page);
   const kaart = page.locator(".tool-kaart");

@@ -29,6 +29,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: de eerste vraag van de coach (tekst van IJK)
+
+- "Vertel me over jouw idee!", met een nieuwe intro, het veld "Jouw idee" (was "Jouw use case") met drie regels
+  hulptekst, en bij de chat "Heb je een vraag? Stel hem gerust!". De plaatshouder van de chat is "Typ hier je vraag…".
 ## teksten: "Welke tool past bij welke behoefte?" (tekst van IJK) en de zin over toestemming onder "Mijn advies"
 
 - De inklapbare uitleg bij het tooladvies heeft de nieuwe tekst: tabel, de rol van iedere tool, hoe de coach kiest en

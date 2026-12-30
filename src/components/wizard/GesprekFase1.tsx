@@ -130,10 +130,12 @@ export function GesprekFase1(props: Props) {
               wijzig((d) => ({ ...d, beschrijving }));
             }}
           />
-          <p id="beschrijving-hulp" className="hulptekst">{t.beschrijving_hulp}</p>
+          <div id="beschrijving-hulp" className="hulptekst beschrijving-hulp">
+            {t.beschrijving_hulp.map((r) => <p key={r}>{r}</p>)}
+          </div>
         </div>
         {coachBezig === "verduidelijk" && <p role="status">{t.leest}</p>}
-        {chat("beschrijving")}
+        {chat("beschrijving", t.chat_label_start)}
         <div className="knoppen">
           <button
             type="button"
