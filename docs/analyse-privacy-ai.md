@@ -21,7 +21,7 @@ wat er is gebouwd en waar dat afwijkt van de mapping.
 | --- | --- | --- | --- |
 | 1 | 1. Wat wil je bereiken? | Open tekst, daarna maximaal 2 verduidelijkende vragen van de coach | `wizard/Stap1.tsx` |
 | 1 | 2. Welke tool past? | Tooladvies van de coach (behoefte → tool). Of zelf kiezen, of "Een andere tool (nog niet in de toolbox)". Met de spelregels van de tool. | `wizard/Stap2.tsx` |
-| 2 | (uitleg) | Eenmalig uitlegscherm "Fase 2 · Mag ik dit doen?" | `wizard/Fase2Uitleg.tsx` |
+| 2 | (uitleg) | Eenmalig uitlegscherm "Fase 2 · Kan en mag ik hiermee aan de slag?" | `wizard/Fase2Uitleg.tsx` |
 | 2 | 3. Zes checks | Eén pagina: 6 checks (de coach vult ze vooraf in, met een label voor de zekerheid). Daaronder extra vragen die alleen bij bepaalde antwoorden verschijnen, en 4 aanvullende vragen (rode vlaggen). | `wizard/Stap3.tsx` |
 | 2 | 4. Advies | Adviescard met kleur, "Waarom deze kleur?", voorwaarden of alternatieven, DPIA- en AI Act-blok, wie er meekijkt en de vervolgactie | `Adviescard.tsx` |
 

@@ -58,7 +58,7 @@ test("na het tooladvies volgt eerst uitleg over fase 2: werking, vragen en waaro
   await naarStap3(page, "Een prototype voor mezelf met testdata.");
   await page.getByRole("button", { name: /past, verder/ }).click();
 
-  await expect(page.getByRole("heading", { name: "Fase 2 · Mag ik dit doen?", level: 1 })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Fase 2 · Kan en mag ik hiermee aan de slag?", level: 1 })).toBeFocused();
   for (const kop of ["Hoe werkt het?", "Welke vragen krijg je, en waarom?", "Wat gebeurt er daarna?"]) {
     await expect(page.getByRole("heading", { name: kop })).toBeVisible();
   }
@@ -75,7 +75,7 @@ test("na het tooladvies volgt eerst uitleg over fase 2: werking, vragen en waaro
   await expect(page.getByRole("heading", { name: /Zes checks/, level: 1 })).toBeFocused();
   await expect(page.locator("#veld-data")).toBeVisible();
   await page.getByRole("button", { name: "Lees de uitleg over deze fase opnieuw" }).click();
-  await expect(page.getByRole("heading", { name: "Fase 2 · Mag ik dit doen?", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Fase 2 · Kan en mag ik hiermee aan de slag?", level: 1 })).toBeVisible();
 
   // Terug naar stap 2 en weer verder: de uitleg is gelezen en komt niet nog eens.
   await page.getByRole("button", { name: "Begin met de checks →" }).click();

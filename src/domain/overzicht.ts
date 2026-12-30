@@ -63,7 +63,7 @@ export function antwoordenOverzicht(regelset: Regelset, tools: ToolsConfig, a: O
     ? `${a.tooladvies.andereTool?.naam || "Andere tool"} (nog niet in de IJK Toolbox)`
     : `${naamVan(a.tooladvies.tool)}${aanvullend.length ? ` (met ${aanvullend.join(" en ")})` : ""}`;
   groepen.push({
-    titel: "Fase 1 · Welke tool past?",
+    titel: "Fase 1 · Welke tool past bij mijn idee?",
     regels: [
       ...a.verduidelijking.map((q) => ({ vraag: q.vraag, antwoord: q.antwoord || "—", herkomst: "zelf" as const })),
       { vraag: "Welke tool past?", antwoord: tool, herkomst: a.tooladvies.bron === "coach" ? "voorstel" : "zelf" },
