@@ -294,7 +294,7 @@ describe("AI-risico", () => {
   it("AI2. beperkt → minstens geel, met de voorwaarde bij het antwoord", () => {
     const u = ai({ ai_uitlegbaarheid: "beperkt" });
     expect(u.kleur).toBe("geel");
-    expect(u.voorwaarden).toEqual([expect.stringMatching(/Controleer de uitkomsten van de AI zelf/)]);
+    expect(u.voorwaarden).toEqual([expect.stringMatching(/Controleer de uitkomsten van AI zelf/)]);
     expect(u.motivatie).toBe("Beperkt risico bij het gebruik van AI.");
   });
 

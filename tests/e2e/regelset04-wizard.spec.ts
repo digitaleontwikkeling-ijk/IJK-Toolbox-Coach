@@ -38,9 +38,9 @@ test("AI-risico: AI keurt zelfstandig facturen goed (scenario 11, regelset 0.8)"
   // AI Flows gebruikt AI: de vraag staat al op Ja (de medewerker bevestigt).
   await expect(page.locator("#veld-ai_gebruik")).toContainText("Voorgesteld op basis van de gekozen tool");
   await expect(page.locator("#veld-ai_gebruik").getByLabel("Ja", { exact: true })).toBeChecked();
-  await expect(page.getByRole("group", { name: "Over de AI in je oplossing" })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Over AI in je oplossing" })).toBeVisible();
   // Facturen, geen mensen: de vragen over betrokkenen verschijnen niet.
-  await kies(page, "ai_invloed", "Nee: de AI heeft geen invloed op persoonlijke besluiten.");
+  await kies(page, "ai_invloed", "Nee: AI heeft geen invloed op persoonlijke besluiten.");
   await expect(page.locator("#veld-ai_domein")).toHaveCount(0);
   await kies(page, "ai_uitlegbaarheid", "Gedeeltelijk: ik kan dit voor een deel uitleggen.");
   await geenRodeVlaggen(page);
@@ -53,7 +53,7 @@ test("AI-risico: AI keurt zelfstandig facturen goed (scenario 11, regelset 0.8)"
   await expect(achtergrond).toBeHidden();
   await card.getByText(/^Achtergrond bij jouw advies/).click();
   await expect(achtergrond).toContainText("AI: beperkt risico vastgesteld");
-  await expect(achtergrond).toContainText("De uitkomsten van de AI zijn volgens jouw inschatting gedeeltelijk uitlegbaar.");
+  await expect(achtergrond).toContainText("De uitkomsten van AI zijn volgens jouw inschatting gedeeltelijk uitlegbaar.");
   await expect(achtergrond).toContainText("Uitlegbaarheid van AI-uitkomsten: Gedeeltelijk");
   await expect(achtergrond).toContainText("Privacy: niet van toepassing");
   await expect(achtergrond).toContainText("Integriteit: serieuze gevolgen");

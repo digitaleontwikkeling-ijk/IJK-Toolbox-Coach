@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.9.6"
+versie: "0.9.7"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -434,29 +434,29 @@ gegevens:
     spoor: ai
     plek: autonomie
     naam: Invloed op mensen
-    vraag: Kan de AI invloed hebben op de rechten, mogelijkheden of kansen van mensen?
+    vraag: Kan AI invloed hebben op de rechten, mogelijkheden of kansen van mensen?
     uitleg: Bijvoorbeeld wie wordt uitgenodigd, wie extra begeleiding krijgt of welke klant een aanbod krijgt.
     signaal: Je gaf aan dat de oplossing adviseert. Ik wil weten of dat advies over mensen gaat.
     antwoorden:
-      - { id: nee, label: "Nee: de AI heeft geen invloed op persoonlijke besluiten." }
-      - { id: indirect, label: "Ja, indirect: de AI geeft bijvoorbeeld adviezen of signalen die bij besluiten worden gebruikt." }
-      - { id: direct, label: "Ja, direct: de AI neemt zelf besluiten of bepaalt in belangrijke mate de uitkomst." }
+      - { id: nee, label: "Nee: AI heeft geen invloed op persoonlijke besluiten." }
+      - { id: indirect, label: "Ja, indirect: AI geeft bijvoorbeeld adviezen of signalen die bij besluiten worden gebruikt." }
+      - { id: direct, label: "Ja, direct: AI neemt zelf besluiten of bepaalt in belangrijke mate de uitkomst." }
   - id: ai_doorslaggevend
     spoor: ai
     plek: autonomie
     naam: Gewicht van de AI-uitkomst
-    vraag: Hoeveel invloed heeft de AI op de uiteindelijke beslissing?
-    uitleg: Beslist de AI, of beslis jij op basis van wat de AI aangeeft?
+    vraag: Hoeveel invloed heeft AI op de uiteindelijke beslissing?
+    uitleg: Beslist AI, of beslis jij op basis van wat AI aangeeft?
     signaal: Je gaf aan dat de oplossing adviseert. Ik wil weten hoe zwaar dat advies weegt.
     antwoorden:
-      - { id: nee, label: "Ondersteunend: de AI geeft informatie of advies, maar een mens beslist." }
-      - { id: mede, label: "Medebepalend: het advies van de AI weegt mee in de beslissing." }
-      - { id: doorslaggevend, label: "Doorslaggevend: de AI bepaalt de beslissing of heeft hierop een doorslaggevende invloed." }
+      - { id: nee, label: "Ondersteunend: AI geeft informatie of advies, maar een mens beslist." }
+      - { id: mede, label: "Medebepalend: het advies van AI weegt mee in de beslissing." }
+      - { id: doorslaggevend, label: "Doorslaggevend: AI bepaalt de beslissing of heeft hierop een doorslaggevende invloed." }
   - id: ai_domein
     spoor: ai
     plek: autonomie
     naam: Toepassingsgebied
-    vraag: Waarvoor wordt de AI gebruikt?
+    vraag: Waarvoor wordt AI gebruikt?
     uitleg: Dit leggen we vast voor de toetsing. Het verandert de uitkomst niet.
     antwoorden:
       - { id: werk_hr, label: "Werk en HR, bijvoorbeeld werving, beoordeling of inzetbaarheid" }
@@ -470,7 +470,7 @@ gegevens:
     spoor: ai
     plek: autonomie
     naam: Risico op ongelijke behandeling
-    vraag: Kan de AI ervoor zorgen dat mensen ongelijk worden behandeld of worden uitgesloten?
+    vraag: Kan AI ervoor zorgen dat mensen ongelijk worden behandeld of worden uitgesloten?
     uitleg: AI kan onbedoeld groepen benadelen, bijvoorbeeld door scheve voorbeelddata.
     antwoorden:
       - { id: nee, label: "Nee" }
@@ -502,7 +502,7 @@ gegevens:
     spoor: ai
     plek: autonomie
     naam: Menselijk toezicht
-    vraag: Controleert iemand regelmatig de uitkomsten van de AI?
+    vraag: Controleert iemand regelmatig de uitkomsten van AI?
     uitleg: Bijvoorbeeld een vaste controle van een steekproef, of iemand die elke uitkomst bekijkt.
     antwoorden:
       - { id: structureel, label: "Ja, structureel" }
@@ -513,12 +513,12 @@ gegevens:
     spoor: ai
     plek: autonomie
     naam: Uitlegbaarheid
-    vraag: Kun je uitleggen hoe de AI tot een bepaalde uitkomst komt?
+    vraag: Kun je uitleggen hoe AI tot een bepaalde uitkomst komt?
     uitleg: Bij generatieve AI, zoals Copilot, is dat vaak maar beperkt.
     antwoorden:
       - { id: goed, label: "Goed: ik kan duidelijk uitleggen hoe de uitkomst tot stand komt." }
       - { id: beperkt, label: "Gedeeltelijk: ik kan dit voor een deel uitleggen." }
-      - { id: niet, label: "Nee: ik kan niet uitleggen hoe de AI tot de uitkomst komt." }
+      - { id: niet, label: "Nee: ik kan niet uitleggen hoe AI tot de uitkomst komt." }
       - { id: onbekend, label: Weet ik niet zeker }
 
 # Privacy (pre-DPIA): telling van de acht indicatoren. "Ja" en "weet ik niet zeker" tellen allebei mee.
@@ -563,11 +563,11 @@ ai_risico:
         voorwaarde: Vertel de mensen om wie het gaat (of de gebruikers) duidelijk dat er AI wordt gebruikt. }
     - { gegeven: ai_toezicht, antwoord: nee, klasse: hoog }
     - { gegeven: ai_toezicht, antwoord: incidenteel, klasse: beperkt,
-        voorwaarde: Regel dat er structureel een mens meekijkt naar de uitkomsten van de AI. }
+        voorwaarde: Regel dat er structureel een mens meekijkt naar de uitkomsten van AI. }
     - { gegeven: ai_uitlegbaarheid, antwoord: niet, klasse: hoog }
     - { gegeven: ai_uitlegbaarheid, antwoord: beperkt, klasse: beperkt,
-        voorwaarde: Controleer de uitkomsten van de AI zelf, want de AI kan niet goed uitleggen hoe hij tot een uitkomst komt. }
+        voorwaarde: Controleer de uitkomsten van AI zelf, want AI kan niet goed uitleggen hoe het tot een uitkomst komt. }
     - { gegeven: ai_uitlegbaarheid, antwoord: onbekend, klasse: beperkt,
-        voorwaarde: Zoek uit hoe de AI tot een uitkomst komt en controleer de uitkomsten zelf. }
+        voorwaarde: Zoek uit hoe AI tot een uitkomst komt en controleer de uitkomsten zelf. }
   # Tekst in "Waarom deze kleur?" als het AI-risico de kleur verhoogde.
   motivatie: "{klasse} bij het gebruik van AI"
