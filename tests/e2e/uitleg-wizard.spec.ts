@@ -23,16 +23,23 @@ test("startpagina: welkomsttekst over wat de coach is, daarna inloggen; toeganke
   expect(r.violations.map((v) => v.id)).toEqual([]);
 });
 
-test("welkomsttekst ook bovenaan een nieuw idee (wie al is ingelogd, ziet de inlogpagina niet)", async ({ page }) => {
-  await login(page, "Testmedewerker Bram");
-  const welkom = page.locator(".welkom");
-  await expect(welkom).toContainText("Welkom bij de IJK Toolbox Coach");
+test("een nieuw idee begint met het startscherm; na de knop volgen de stappenbalk en de eerste vraag", async ({ page }) => {
+  await login(page, "Testmedewerker Bram", { nieuwIdee: false });
+  await page.goto("/wizard");
+  const start = page.locator(".startscherm");
+  await expect(start.getByRole("heading", { name: "Welkom bij de IJK Toolbox Coach", level: 1 })).toBeVisible();
   // Buddy, de mascotte, staat bij de welkomsttekst en naast de berichten van de coach.
-  await expect(welkom.getByRole("img", { name: "Buddy, de mascotte van de IJK Toolbox Coach" })).toBeVisible();
-  await page.getByLabel("Jouw idee").fill("Een prototype voor mezelf met testdata.");
-  await expect(welkom).toBeVisible();
-  await page.getByRole("button", { name: "Volgende →" }).click();
-  await expect(welkom).toHaveCount(0);
+  await expect(start.getByRole("img", { name: "Buddy, de mascotte van de IJK Toolbox Coach" })).toBeVisible();
+  await expect(start).toContainText("Welke tool past bij mijn idee?");
+  await expect(start).toContainText("Kan en mag ik hiermee aan de slag?");
+  await expect(page.locator(".stappenbalk")).toHaveCount(0);
+  await expect(page.getByLabel("Jouw idee")).toHaveCount(0);
+  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(r.violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole("button", { name: "Start een gesprek met de IJK Toolbox Coach" }).click();
+  await expect(start).toHaveCount(0);
+  await expect(page.locator(".stappenbalk")).toBeVisible();
+  await expect(page.getByLabel("Jouw idee")).toBeVisible();
 });
 
 test("links naar de uitleg: inlogpagina, voet, chatvenster en bij 'Waarom deze kleur?'", async ({ page }) => {

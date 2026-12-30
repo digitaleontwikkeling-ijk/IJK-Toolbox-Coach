@@ -558,3 +558,44 @@ fieldset.veld legend { font-weight: 600; padding: 0 0 0.4rem; }
 .opmaak h5 { margin: 1.4rem 0 0.4rem; font-size: 1rem; }
 .opmaak > h4:first-child, .opmaak > h5:first-child { margin-top: 0; }
 .opmaak .opmaak__tabel { margin: 0.25rem 0 1rem; }
+
+/* Startscherm van een nieuw idee: welkom met Buddy, de twee fases en de knop om te beginnen */
+.startscherm {
+  background: var(--zand); border-radius: calc(var(--radius) * 3); padding: 2rem 2.25rem 2.25rem;
+  border-top: 6px solid var(--blad); margin-bottom: 2rem;
+}
+.startscherm__kop { display: flex; gap: 2rem; align-items: center; }
+.startscherm__tekst { flex: 1; min-width: 0; }
+.startscherm__tekst h1 { margin: 0 0 1rem; font-size: 1.9rem; text-transform: none; }
+.startscherm__tekst p { font-size: 1.05rem; line-height: 1.6; max-width: 46rem; margin: 0 0 0.75rem; }
+.startscherm__buddy { height: 220px; width: auto; flex: none; }
+.startscherm__fases-titel { margin: 1.75rem 0 0.75rem; font-size: 1.15rem; }
+.startscherm__fases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.startscherm__fases li {
+  background: var(--wit); border-radius: calc(var(--radius) * 2); padding: 1rem 1.25rem;
+  border-left: 4px solid var(--blad); display: flex; flex-direction: column; gap: 0.35rem;
+}
+.startscherm__fase-nr { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--blad-donker); font-weight: 700; }
+.startscherm__fases strong { font-size: 1.05rem; }
+.startscherm__actie { margin-top: 1.75rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.startscherm__actie .hulptekst { margin: 0; }
+.startscherm > .info { margin: 1.5rem 0 0; }
+.knop--groot { font-size: 1.1rem; padding: 0.85rem 1.5rem; }
+@media (max-width: 699px) {
+  .startscherm { padding: 1.25rem; }
+  .startscherm__kop { flex-direction: column-reverse; align-items: flex-start; gap: 0.75rem; }
+  .startscherm__buddy { height: 110px; }
+  .startscherm__fases { grid-template-columns: 1fr; }
+}
+
+/* De stappenbalk blijft bovenin staan tijdens de vragen (vanaf tabletbreedte) */
+@media (min-width: 700px) {
+  .stappenbalk {
+    position: sticky; top: 0; z-index: 20; background: var(--wit);
+    padding: 0.6rem 0 0.75rem; box-shadow: 0 6px 8px -8px rgba(30, 14, 59, 0.25);
+  }
+}
+@media (min-width: 700px) {
+  /* Wat de focus krijgt, valt niet onder de stappenbalk */
+  main h1, main h2, main h3, main [tabindex="-1"] { scroll-margin-top: 8rem; }
+}
