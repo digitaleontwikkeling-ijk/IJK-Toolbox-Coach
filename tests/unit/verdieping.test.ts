@@ -94,7 +94,7 @@ describe("scenario's", () => {
     expect(u.toetsers).toEqual(BEIDE);
     const reden = u.aiRisico.redenen.find((r) => r.gegeven === "ai_invloed")!;
     expect(reden.feit).toMatchObject({ waarde: "direct", herkomst: "afgeleid", bron: "check.autonomie" });
-    expect(reden.feit.toelichting).toContain("Beslissen (over mensen)");
+    expect(reden.feit.toelichting).toContain("Besluiten nemen over mensen");
     // Significante gevolgen volgen uit de aanvullende vraag ("met grote gevolgen").
     expect(u.dpia.indicatoren.find((x) => x.id === "significante_gevolgen")!.feit.bron).toBe("rode_vlag.ai_beslist_over_mensen");
   });
@@ -209,7 +209,7 @@ describe("scenario's", () => {
     expect(u.dpia.indicatoren.find((x) => x.id === "koppeling_datasets")!.feit).toMatchObject({ waarde: "nee", bron: "check.systemen" });
     expect(u.dpia.score).toBe(4); // profilering, besluit, bijzonder, AI
     // De klasse staat ook in "Waarom deze kleur?" niet als enige informatie: de uitkomst is rood door Beslissen.
-    expect(u.motivatie).toContain("Beslissen (over mensen)");
+    expect(u.motivatie).toContain("Besluiten nemen over mensen");
   });
 });
 

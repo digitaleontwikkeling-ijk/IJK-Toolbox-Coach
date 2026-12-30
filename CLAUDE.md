@@ -63,6 +63,6 @@ naar `main` en voeg die samen (merge), zodat de demo wordt bijgewerkt. Controlee
 | `tests/` | `unit`, `integratie`, `e2e` (Playwright), `demo` |
 
 ## Open punten (te valideren door IJK)
-Zoek in `content/` op `TODO:`. Onder meer: de placeholders bij Autonomie = Lezen en Impact = Beperkt, de
+Zoek in `content/` op `TODO:`. Onder meer: de placeholders bij Zelfstandigheid = Informatie ophalen en Gevolgen = Beperkte gevolgen, de
 BIV-definities, de privacy-drempels en AI-regels (regelset 0.8), "weet ik niet zeker" bij de aanvullende vragen (0.9),
 de route voor tools buiten de toolbox (0.7), en een eerste test met echte Hermes, Entra ID en Teams.

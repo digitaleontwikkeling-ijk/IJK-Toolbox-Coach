@@ -7,7 +7,7 @@ describe("meerdere antwoorden per check", () => {
   it("M1. intern + klanten bij Gebruikers: de hoogste kleur (oranje) telt", () => {
     const u = evalueer(invoer({ checks: { gebruikers: ["collegas", "extern"] } }), regelset);
     expect(u.kleur).toBe("oranje");
-    expect(u.motivatie).toBe("Extern/klanten (Gebruikers).");
+    expect(u.motivatie).toBe("Klanten of andere mensen buiten IJK (Gebruikers).");
     expect(u.toetsers).toEqual(["toetser_architect"]);
   });
 
@@ -20,14 +20,14 @@ describe("meerdere antwoorden per check", () => {
     const u = evalueer(invoer({ checks: { gebruikers: ["collegas", "afdeling"] } }, r), r);
     expect(u.kleur).toBe("geel");
     expect(u.voorwaarden).toEqual(["Gaat je team erop vertrouwen? Wijs een eigenaar aan en documenteer.", "Testvoorwaarde afdeling."]);
-    expect(u.motivatie).toBe("Collega's (Gebruikers) en Afdeling (Gebruikers).");
+    expect(u.motivatie).toBe("Een paar collega's (Gebruikers) en Mijn afdeling of team (Gebruikers).");
   });
 
   it("M3. alleen de antwoorden met de hoogste kleur geven de doorslag (geen voorwaarde van een lager antwoord)", () => {
     const u = evalueer(invoer({ checks: { systemen: ["lezen", "schrijven"] } }), regelset);
     expect(u.kleur).toBe("oranje");
     expect(u.voorwaarden).toEqual([]);
-    expect(u.motivatie).toBe("Schrijven in bedrijfssystemen (Systemen).");
+    expect(u.motivatie).toBe("Gegevens aanpassen (Systemen).");
   });
 
   it("M4. privacy-telling als persoonsgegevens één van de gekozen datasoorten is", () => {

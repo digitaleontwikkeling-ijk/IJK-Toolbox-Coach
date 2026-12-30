@@ -18,13 +18,13 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   // Stap 3: de coach heeft voorgesteld; voorgestelde waarde is geselecteerd.
   await expect(page.getByRole("heading", { name: /Zes checks/ })).toBeVisible();
   await expect(page.getByLabel("Persoonsgegevens", { exact: true })).toBeChecked();
-  await expect(page.getByLabel("Afdeling", { exact: true })).toBeChecked();
+  await expect(page.getByLabel("Mijn afdeling of team", { exact: true })).toBeChecked();
   await expect(page.getByText("Voorgesteld door de coach").first()).toBeVisible();
 
   // Zonder de aanvullende vragen (rode vlaggen) kun je niet verder: duidelijke foutmelding.
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.locator(".foutmelding")).toContainText("Nog niet alle vragen zijn beantwoord");
-  await expect(page.locator(".foutmelding")).toContainText("Vraag 1");
+  await expect(page.locator(".foutmelding")).toContainText("1. Accounts en wachtwoorden");
 
   await kies(page, "bijzondere_persoonsgegevens", "Ja");
   // Verzuim: zieke medewerkers zijn een kwetsbare groep → 2 privacy-indicatoren.
@@ -44,7 +44,7 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeFocused();
   await expect(card).toContainText("Uitkomst: oranje");
   await expect(card).toContainText("Claude Code");
-  await expect(card).toContainText("Persoonsgegevens (Data), Afdeling (Gebruikers) en Serieus (Impact – Vertrouwelijkheid).");
+  await expect(card).toContainText("Persoonsgegevens (Gegevens), Mijn afdeling of team (Gebruikers) en Serieuze gevolgen (Gevolgen – Vertrouwelijkheid).");
   await expect(card).toContainText("AI governance & compliance officer");
   await expect(card).toContainText("architect Digitale Ontwikkeling");
   await expect(card).toContainText("Privacy: Waarschijnlijk volledige DPIA nodig");
@@ -84,13 +84,13 @@ test("Er is iets veranderd: wizard start opnieuw met vorige antwoorden en geeft 
   await page.getByRole("button", { name: "Volgende →" }).click();
   await naarChecks(page, "Claude Code past, verder →");
   // Vorige antwoorden staan er nog; de wijziging: alleen voor mezelf, met testdata.
-  await expect(page.getByLabel("Afdeling", { exact: true })).toBeChecked();
-  await kies(page, "data", "Openbaar");
+  await expect(page.getByLabel("Mijn afdeling of team", { exact: true })).toBeChecked();
+  await kies(page, "data", "Openbare informatie");
   await kies(page, "systemen", "Geen");
-  await kies(page, "gebruikers", "Alleen ik");
-  await kies(page, "autonomie", "Assisteren");
+  await kies(page, "gebruikers", "Alleen ikzelf");
+  await kies(page, "autonomie", "Ondersteunen");
   await kiesImpact(page);
-  await kies(page, "afhankelijkheid", "Eenmalig of om uit te proberen (experiment)");
+  await kies(page, "afhankelijkheid", "Experiment");
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
 
   await expect(page.getByRole("heading", { name: "Direct aan de slag", level: 2 })).toBeVisible();
@@ -146,7 +146,7 @@ test("rode vlag: Niet op deze manier, met alternatief en zonder aanvraagknop", a
   await expect(card.locator("ol.aanpak li").last()).toHaveAttribute("data-stap", "rood_opnieuw");
   // In de antwoorden: ook bij de aanvullende vraag de kleur (rood), net als bij de checks.
   await card.getByText(/^Achtergrond/).click();
-  await expect(card.getByRole("row", { name: /Aanvullende vragen/ })).toContainText("rood");
+  await expect(card.getByRole("row", { name: /Laatste controle/ })).toContainText("rood");
   await expect(card.getByRole("button", { name: /Account aanvragen|Aanvraag indienen/ })).toHaveCount(0);
 
   // Ook hier kun je afronden: het gesprek wordt opgeruimd, het advies blijft in het register.
@@ -164,23 +164,23 @@ test("meerdere antwoorden: collega's én klanten bij Gebruikers → de hoogste k
   await naarChecks(page);
   await expect(page.locator("#veld-gebruikers")).toContainText("Je kunt meerdere antwoorden kiezen.");
   await expect(page.locator("#veld-impact")).not.toContainText("Je kunt meerdere antwoorden kiezen.");
-  await kies(page, "data", "Intern");
+  await kies(page, "data", "Interne informatie");
   await kies(page, "systemen", "Geen");
-  await kies(page, "gebruikers", "Collega's");
-  await vinkAan(page, "gebruikers", "Extern/klanten");
-  await expect(page.locator("#veld-gebruikers").getByLabel("Collega's", { exact: true })).toBeChecked();
-  await expect(page.locator("#veld-gebruikers").getByLabel("Extern/klanten", { exact: true })).toBeChecked();
-  await kies(page, "autonomie", "Assisteren");
-  await kiesImpact(page, { beschikbaarheid: "Beperkt" });
-  await kies(page, "afhankelijkheid", "Regelmatig, voor mijn eigen werk (persoonlijke oplossing)");
+  await kies(page, "gebruikers", "Een paar collega's");
+  await vinkAan(page, "gebruikers", "Klanten of andere mensen buiten IJK");
+  await expect(page.locator("#veld-gebruikers").getByLabel("Een paar collega's", { exact: true })).toBeChecked();
+  await expect(page.locator("#veld-gebruikers").getByLabel("Klanten of andere mensen buiten IJK", { exact: true })).toBeChecked();
+  await kies(page, "autonomie", "Ondersteunen");
+  await kiesImpact(page, { beschikbaarheid: "Beperkte gevolgen" });
+  await kies(page, "afhankelijkheid", "Persoonlijk gebruik");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
-  await expect(card).toContainText("Extern/klanten (Gebruikers).");
+  await expect(card).toContainText("Klanten of andere mensen buiten IJK (Gebruikers).");
   // Beide gekozen antwoorden staan op de adviescard (onder "Achtergrond").
   await card.getByText(/^Achtergrond/).click();
   const rij = card.getByRole("row", { name: /3\. Gebruikers/ });
-  await expect(rij).toContainText("Collega's");
-  await expect(rij).toContainText("Extern/klanten");
+  await expect(rij).toContainText("Een paar collega's");
+  await expect(rij).toContainText("Klanten of andere mensen buiten IJK");
 });

@@ -27,7 +27,7 @@ test("Nieuw idee is leeg; onafgemaakt idee hervatten; afgerond idee komt niet te
   await page.getByRole("button", { name: "Volgende →" }).click();
   await beantwoordFase1(page);
   await naarChecks(page);
-  await kies(page, "data", "Openbaar");
+  await kies(page, "data", "Openbare informatie");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.locator(".adviescard")).toBeVisible();

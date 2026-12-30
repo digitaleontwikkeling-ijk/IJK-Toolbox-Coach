@@ -23,7 +23,7 @@ test("geen WCAG 2.1 AA-overtredingen in de wizard", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /Zes checks/ })).toBeVisible();
   await page.getByRole("button", { name: "Bekijk het advies →" }).click(); // toont foutmelding
   await controleer(page, "stap 3 met foutmelding");
-  await kies(page, "data", "Openbaar");
+  await kies(page, "data", "Openbare informatie");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.locator(".adviescard")).toBeVisible();

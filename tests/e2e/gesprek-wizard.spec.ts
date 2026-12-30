@@ -60,7 +60,8 @@ test("het gesprek: één vraag tegelijk, voorstellen bevestigen, een antwoord wi
 
   // Een eerder antwoord wijzigen: de vraag gaat weer open, daarna verder waar je was.
   const tweedeKop = await actief(page).locator("h2").innerText();
-  await page.getByRole("button", { name: `Wijzig: ${eersteVraag.split("\n")[0]}` }).click();
+  // Dezelfde vraag kan ook in fase 1 staan (oefencoach); de laatste is die van check 1.
+  await page.getByRole("button", { name: `Wijzig: ${eersteVraag.split("\n")[0]}` }).last().click();
   await expect(actief(page).locator("h2")).toContainText("Check 1 van 6");
   await expect(actief(page).locator("h2")).toBeFocused();
   const opties = actief(page).locator(".keuze__opties input[type=radio]:not(:checked)");

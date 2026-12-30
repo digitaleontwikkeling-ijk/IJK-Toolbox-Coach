@@ -49,13 +49,13 @@ describe("Impact in drie deelvragen", () => {
   it("V6. de hoogste deelscore telt; deelvragen met dezelfde hoogste score staan allemaal in de motivatie", () => {
     const u = evalueer(invoer({ checks: { impact: { beschikbaarheid: "serieus", integriteit: "beperkt", vertrouwelijkheid: "serieus" } } }), regelset);
     expect(u.kleur).toBe("oranje");
-    expect(u.motivatie).toBe("Serieus (Impact – Beschikbaarheid) en Serieus (Impact – Vertrouwelijkheid).");
+    expect(u.motivatie).toBe("Serieuze gevolgen (Gevolgen – Beschikbaarheid) en Serieuze gevolgen (Gevolgen – Vertrouwelijkheid).");
   });
 
   it("V7. Beperkt op een deelvraag geeft de voorwaarde van Impact = Beperkt", () => {
     const u = evalueer(invoer({ checks: { impact: { beschikbaarheid: "beperkt" } } }), regelset);
     expect(u.kleur).toBe("geel");
-    expect(u.voorwaarden.join(" ")).toMatch(/Impact = Beperkt/);
+    expect(u.voorwaarden.join(" ")).toMatch(/Gevolgen = Beperkte gevolgen/);
   });
 });
 
@@ -131,7 +131,7 @@ describe("aanvullende vragen: 'weet ik niet zeker' (regelset 0.9)", () => {
     const u = evalueer(invoer({ checks: { systemen: "koppelen" }, rodeVlaggen: { persoonlijke_inlog_of_secrets: "onzeker" } }), regelset);
     expect(u.kleur).toBe("oranje");
     expect(u.toetsers).toEqual(BEIDE);
-    expect(u.motivatie).toBe("Koppelen (Systemen).");
+    expect(u.motivatie).toBe("Systemen koppelen (Systemen).");
   });
 });
 

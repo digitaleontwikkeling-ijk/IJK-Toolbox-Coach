@@ -86,6 +86,8 @@ const rodeVlagSchema = z.object({
   nummer: z.number().int().positive(),
   /** Alleen stellen bij deze antwoorden op een check; anders is het antwoord "nee". */
   toon_bij: z.object({ check: id, antwoorden: z.array(id).min(1) }).optional(),
+  /** Korte titel boven de vraag (regelset 0.9.5), bijvoorbeeld "Accounts en wachtwoorden". */
+  titel: tekst.optional(),
   vraag: tekst,
   uitleg: tekst.optional(),
   kort: tekst,

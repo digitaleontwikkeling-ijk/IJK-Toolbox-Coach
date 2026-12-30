@@ -251,9 +251,9 @@ na_actie:
 # De rode vlaggen uit het kader, zoals de medewerker ze ziet. Neutraal geformuleerd:
 # een "ja" is geen fout, de coach helpt dan verder.
 aanvullende_vragen:
-  titel: Aanvullende vragen
-  intro: Nog een paar vragen over hoe je de oplossing maakt en gebruikt.
-  vraag_label: "Vraag {nummer}"
+  titel: Laatste controle · Belangrijke aandachtspunten
+  intro: Tot slot stel ik je nog een paar vragen om te controleren of er situaties zijn die extra aandacht vragen.
+  vraag_label: "{nummer}. {titel}"
   geen: Nee op alle vragen
 
 # Uitleg vóór fase 2 (na het tooladvies, vóór de checks). TODO: valideren (concepttekst)
@@ -405,7 +405,7 @@ gesprek:
   intro: Zes checks, één vraag tegelijk. Meestal stel ik al een antwoord voor; klopt het niet, kies dan zelf.
   intro_zonder_coach: Zes checks, één vraag tegelijk. Je kiest zelf.
   kop_check: "Check {nummer} van {totaal} · {naam}"
-  kop_aanvullend: "Aanvullende vraag {nummer}"
+  kop_aanvullend: "Laatste controle {nummer} · {titel}"
   al_bekend: "Dit volgt al uit je antwoorden:"
   chat_label: Iets niet duidelijk? Vraag het mij
   chat_label_klaar: Nog een vraag voordat je het advies bekijkt?
@@ -448,6 +448,12 @@ gesprek:
   # Zinnen over waarom een vraag komt ("Je gaf aan dat …") staan niet in het gesprek; de coach kent ze wel.
   uitleg_bij:
     - bijzondere_persoonsgegevens
+    - kwetsbare_groepen
+    - koppeling_datasets
+    - grote_schaal
+    - ai_gebruik
+    - profilering
+    - significante_gevolgen
     - ai_invloed
     - ai_doorslaggevend
     - ai_toezicht

@@ -78,7 +78,7 @@ test("compliance officer keurt goed met voorwaarden", async ({ page }) => {
   const overzicht = page.locator(".overzicht");
   await expect(overzicht.getByRole("table")).toHaveCount(0);
   await overzicht.getByText(/^Alle vragen en antwoorden \(\d+\)$/).click();
-  const data = overzicht.getByRole("row", { name: /Welke data gebruik je\?/ });
+  const data = overzicht.getByRole("row", { name: /Met welke gegevens ga je werken\?/ });
   await expect(data).toContainText("Persoonsgegevens");
   // Kleurlabel bij het antwoord; de tabel "Antwoorden" staat niet meer op de kaart.
   await expect(data.locator(".badge-kleur")).toHaveText("oranje");
@@ -86,7 +86,7 @@ test("compliance officer keurt goed met voorwaarden", async ({ page }) => {
   await expect(data).toContainText(/Zelf gekozen|Voorstel van de coach, bevestigd|Zelf aangepast/);
   await expect(overzicht.getByRole("row", { name: /kwetsbare positie/ })).toContainText("Ja");
   await expect(overzicht.getByRole("row", { name: /Welke tool past\?/ })).toBeVisible();
-  await expect(overzicht).toContainText("Aanvullende vragen");
+  await expect(overzicht).toContainText("Laatste controle");
   await geenOvertredingen(page);
 
   await expect(page.getByRole("heading", { name: "Advies", level: 2, exact: true })).toBeVisible();

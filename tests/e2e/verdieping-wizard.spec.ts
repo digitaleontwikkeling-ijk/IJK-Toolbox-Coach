@@ -12,13 +12,13 @@ test("vragen verschijnen alleen als ze nodig zijn; terugzetten naar openbare geg
   await page.locator(`label[for="tool-claude_code"]`).click();
   await naarChecks(page, "Claude Code past, verder →");
 
-  await kies(page, "data", "Openbaar");
-  await kies(page, "systemen", "Koppelen");
+  await kies(page, "data", "Openbare informatie");
+  await kies(page, "systemen", "Systemen koppelen");
   await expect(page.locator("#veld-kwetsbare_groepen")).toHaveCount(0);
 
   // Persoonsgegevens: de privacyvragen verschijnen onder de checks, met een korte uitleg waarom.
   await kies(page, "data", "Persoonsgegevens");
-  await expect(page.getByText("Je gaf aan dat je persoonsgegevens gebruikt.").first()).toBeVisible();
+  await expect(page.getByText("Denk bijvoorbeeld aan kinderen").first()).toBeVisible();
   await expect(page.locator("#veld-kwetsbare_groepen")).toBeVisible();
   // Koppelen is een signaal, geen bewijs: een verduidelijking met inleiding (geen nieuwe vraag over systemen).
   await expect(page.locator("#veld-koppeling_datasets")).toContainText("Je koppelt systemen");
@@ -31,7 +31,7 @@ test("vragen verschijnen alleen als ze nodig zijn; terugzetten naar openbare geg
   expect(r.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
 
   // Terug naar openbaar: de privacyvragen verdwijnen en tellen niet meer mee.
-  await kies(page, "data", "Openbaar");
+  await kies(page, "data", "Openbare informatie");
   await expect(page.locator("#veld-kwetsbare_groepen")).toHaveCount(0);
   await kiesImpact(page);
   await rustigeVerdieping(page);
@@ -114,12 +114,12 @@ test("aanvullende vraag 'Weet ik niet zeker' → Eerst toetsen, met beide toetse
   await login(page, "Testmedewerker Chris");
   await naarStap3(page, "Een prototype voor mezelf met testdata.");
   await naarChecks(page);
-  await kies(page, "data", "Openbaar");
+  await kies(page, "data", "Openbare informatie");
   await kies(page, "systemen", "Geen");
-  await kies(page, "gebruikers", "Alleen ik");
-  await kies(page, "autonomie", "Assisteren");
+  await kies(page, "gebruikers", "Alleen ikzelf");
+  await kies(page, "autonomie", "Ondersteunen");
   await kiesImpact(page);
-  await kies(page, "afhankelijkheid", "Eenmalig of om uit te proberen (experiment)");
+  await kies(page, "afhankelijkheid", "Experiment");
   await kies(page, "open_zonder_toetsing", "Weet ik niet zeker");
   await geenRodeVlaggen(page);
   // geenRodeVlaggen zet alle zichtbare vragen op Nee: zet de twijfel terug.

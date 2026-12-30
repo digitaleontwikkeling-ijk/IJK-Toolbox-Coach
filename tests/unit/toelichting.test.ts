@@ -17,7 +17,7 @@ describe("waarom deze kleur, in zinnen", () => {
   it("noemt de uitkomst en per reden een volledige zin", () => {
     const t = kleurToelichting(regelset, advies({ checks: { systemen: "lezen", gebruikers: "collegas" } }))!;
     expect(t.intro).toMatch(/^De uitkomst is ‘Aan de slag met voorwaarden’ \(geel\)\. Dat komt door het volgende:$/);
-    expect(t.zinnen).toEqual(["Bij Systemen is gekozen voor ‘Lezen’.", "Bij Gebruikers is gekozen voor ‘Collega's’."]);
+    expect(t.zinnen).toEqual(["Bij Systemen is gekozen voor ‘Gegevens ophalen’.", "Bij Gebruikers is gekozen voor ‘Een paar collega's’."]);
     expect(t.zinnen.every((z) => /[.]$/.test(z))).toBe(true);
   });
 

@@ -90,7 +90,7 @@ describe("hoogste kleur en motivatie", () => {
       "impact",
     ]);
     expect(u.motivatie).toBe(
-      "Een persoonlijke inlog of wachtwoorden/API-keys in de code, een IJK-proces op een persoonlijke oplossing zonder eigenaar of beheer en Groot (Impact – Integriteit).",
+      "Een persoonlijke inlog of wachtwoorden/API-keys in de code, een IJK-proces op een persoonlijke oplossing zonder eigenaar of beheer en Grote gevolgen (Gevolgen – Integriteit).",
     );
   });
 
@@ -109,7 +109,7 @@ describe("hoogste kleur en motivatie", () => {
   it("R13. alleen de checks met de hoogste kleur geven de doorslag", () => {
     const u = evalueer(invoer({ checks: { systemen: "koppelen", gebruikers: "collegas", impact: "beperkt" } }), regelset);
     expect(u.kleur).toBe("oranje");
-    expect(u.motivatie).toBe("Koppelen (Systemen).");
+    expect(u.motivatie).toBe("Systemen koppelen (Systemen).");
   });
 
   it("R14. voorwaarden worden alleen bij geel getoond, niet als de uitkomst oranje is", () => {
