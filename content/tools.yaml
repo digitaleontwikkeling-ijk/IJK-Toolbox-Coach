@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.15"
+versie: "0.16"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -153,7 +153,7 @@ minimum_info:
       - [outlook, teams, excel, sharepoint, word, onedrive, planner, microsoft, m365, afas, systeem, database, testdata, lokaal, mailbox]
   - id: resultaat
     naam: Wat het oplevert
-    vraag: Wat heb je als het klaar is?
+    vraag: Wat wordt met jouw use case gegenereerd of opgeleverd?
     opties:
       - Een tekst of document
       - Een overzicht of dashboard
