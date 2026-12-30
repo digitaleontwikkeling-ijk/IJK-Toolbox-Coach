@@ -222,3 +222,22 @@ export function letOpPunten(regelset: Regelset, checks: Record<string, unknown>)
     )
     .slice(0, 3);
 }
+
+/**
+ * REUSE: stelde de coach in fase 1 precies de vraag van een check (zelfde vraag, gekozen uit de antwoorden van die
+ * check, zonder eigen antwoord), dan geldt dat antwoord in fase 2 en wordt de vraag niet opnieuw gesteld. Geeft per
+ * check de gekozen antwoord-id's.
+ */
+export function checksUitFase1(regelset: Regelset, verduidelijking: VerduidelijkingItem[]): Record<string, string[]> {
+  const uit: Record<string, string[]> = {};
+  for (const c of regelset.checks) {
+    if (c.deelvragen.length > 0) continue;
+    const v = verduidelijking.find((x) => x.vraag.trim() === c.vraag.trim());
+    const gekozen = v?.gekozen ?? [];
+    if (!v || gekozen.length === 0 || (v as { eigen?: string }).eigen?.trim()) continue;
+    const ids = gekozen.map((label) => c.antwoorden.find((a) => a.label === label)?.id);
+    if (ids.some((x) => !x)) continue;
+    uit[c.id] = c.meerdere ? (ids as string[]) : [ids[0]!];
+  }
+  return uit;
+}

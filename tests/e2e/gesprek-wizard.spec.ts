@@ -211,3 +211,23 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
   const concept = new URL(page.url()).searchParams.get("concept");
   expect((await page.request.delete(`/api/concept/${concept}`)).ok()).toBe(true);
 });
+
+test("REUSE: de vraag over gegevens uit fase 1 komt in de checks niet nog een keer", async ({ page }) => {
+  await login(page, "Testmedewerker Bram", { weergave: "gesprek" });
+  await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team (testscenario).");
+  await actief(page).getByRole("button", { name: "Volgende →" }).click();
+  await beantwoordFase1(page, { "Met welke gegevens ga je werken?": "Persoonsgegevens" });
+  await expect(actief(page).getByRole("heading", { name: "Mijn advies" })).toBeVisible();
+  await actief(page).getByRole("button", { name: /past, verder →$/ }).click();
+  await actief(page).getByRole("button", { name: "Vervolg de vragen →" }).click();
+  // De eerste vraag in de checks is niet die over gegevens: die is al beantwoord (met Wijzig).
+  await expect(actief(page).locator("h2")).toBeFocused();
+  await expect(actief(page)).not.toContainText("Met welke gegevens ga je werken?");
+  const eerste = paren(page).first();
+  await expect(eerste).toContainText("Met welke gegevens ga je werken?");
+  await expect(eerste).toContainText("Persoonsgegevens");
+  await expect(eerste.getByRole("button", { name: /^Wijzig/ })).toBeVisible();
+
+  const concept = new URL(page.url()).searchParams.get("concept");
+  if (concept) await page.request.delete(`/api/concept/${concept}`);
+});
