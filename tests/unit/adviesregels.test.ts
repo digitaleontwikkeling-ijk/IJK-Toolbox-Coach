@@ -93,6 +93,17 @@ describe("adviesregels: scenario's voor het tooladvies (oefencoach, met dezelfde
     expect(r.aanvullend[1]!.rol).toMatch(/Azure OpenAI-voorkeursmodellen/);
   });
 
+  it("A2. transcriberen van Teams-vergaderingen automatiseren → Copilot workflows (adviesregels 1.1)", async () => {
+    for (const b of [
+      "Ik wil het transcriberen van Teams-vergaderingen automatiseren.",
+      "Elke week wil ik dat mijn Teams-overleg vanzelf wordt uitgeschreven.",
+    ]) {
+      expect((await advies(b)).tool, b).toBe("copilot_workflows");
+    }
+    // Zonder automatisering blijft het eigen kenniswerk Microsoft 365 Copilot.
+    expect((await advies("Ik wil een verslag van mijn Teams-vergadering laten samenvatten.")).tool).toBe("m365_copilot");
+  });
+
   it("D. alleen hulp bij schrijven en samenvatten → Microsoft 365 Copilot", async () => {
     const r = await advies("Ik wil hulp bij het schrijven van teksten en het samenvatten van lange e-mails.");
     expect(r.tool).toBe("m365_copilot");

@@ -12,6 +12,14 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## adviesregels 1.1: automatiseren binnen Microsoft 365 → Copilot workflows
+
+- Aanleiding: "Ik wil het transcriberen van Teams-vergaderingen automatiseren" gaf Microsoft 365 Copilot. De
+  oefencoach herkende "automatiseren" niet, en bij een gelijke stand won Microsoft 365 Copilot.
+- Trefwoord "automatiser" bij de toepassingen van Copilot workflows (automatiseren, automatisering).
+- Nieuwe voorkeursregel: bij een terugkerende taak of automatisering binnen Microsoft 365 gaat Copilot workflows vóór
+  Microsoft 365 Copilot (stap 2 van de adviesvolgorde). Microsoft 365 Copilot blijft voor het eigen kenniswerk.
 ## tools 0.19 en teksten: één vaste opbouw voor de toolkaart
 
 - Elke toolkaart (alle tools) heeft dezelfde opbouw: 1. naam, logo en korte omschrijving; 2. Waarom deze tool?;

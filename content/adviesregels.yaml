@@ -21,7 +21,7 @@
 #   nooit_hoofdtool (uitsluiting) deze tool nooit als hoofdtool adviseren
 # TODO: valideren door toetsers
 
-versie: "1.0"
+versie: "1.1"
 
 regels:
   # ---------- Algemeen ----------
@@ -157,7 +157,7 @@ regels:
       Eenvoudige goedkeurings- en opvolgprocessen binnen Microsoft 365 automatiseren.
       Taken automatisch aanmaken of bijwerken.
       Persoonlijke of teamprocessen automatiseren zonder maatwerksoftware te ontwikkelen.
-    trefwoorden: [outlook, teams, sharepoint, planner, herinner, melding, notificatie, automatisch, automatiseer, terugkerend, elke week, elke dag, wekelijks, dagelijks, goedkeuring, workflow, opvolg]
+    trefwoorden: [outlook, teams, sharepoint, planner, herinner, melding, notificatie, automatisch, automatiseer, automatiser, terugkerend, elke week, elke dag, wekelijks, dagelijks, goedkeuring, workflow, opvolg]
   - id: copilot_workflows_voorkeur_m365
     titel: Binnen Microsoft 365 gaat Copilot workflows voor
     soort: voorkeur
@@ -169,6 +169,18 @@ regels:
       workflows in de regel de voorkeur boven HubBI/AI Flows. Kijk pas nadrukkelijk naar HubBI/AI Flows bij een
       breder bedrijfsproces, AFAS, andere bedrijfssystemen, complexere proceslogica of een combinatie van systemen.
     trefwoorden: [outlook, teams, sharepoint, planner]
+  - id: copilot_workflows_voorkeur_automatisering
+    titel: Bij een terugkerende taak gaat Copilot workflows voor Microsoft 365 Copilot
+    soort: voorkeur
+    tool: copilot_workflows
+    prioriteit: 30
+    boven: [m365_copilot]
+    # Stap 2 van de adviesvolgorde (adviesregels 1.1, op verzoek van IJK).
+    tekst: >-
+      Wil de medewerker een terugkerende taak of workflow binnen Microsoft 365 automatiseren, dan gaat Copilot
+      workflows vóór Microsoft 365 Copilot. Microsoft 365 Copilot is voor het eigen kenniswerk, zoals zelf een tekst
+      laten schrijven of samenvatten.
+    trefwoorden: [automatis, terugkerend, elke week, elke dag, wekelijks, dagelijks, steeds, telkens, elke keer, workflow]
   - id: copilot_workflows_niet_buiten_m365
     titel: Niet voor systemen buiten Microsoft 365
     soort: uitsluiting
