@@ -8,6 +8,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.16: vraag over het resultaat anders verwoord
+
+- De vraag bij het punt "Wat het oplevert" luidt nu "Wat wordt met jouw use case gegenereerd of opgeleverd?" (was
+  "Wat heb je als het klaar is?"). De antwoordopties en de regels zijn niet veranderd.
 ## teksten: geen "Wat ik al weet" meer
 
 - Het lijstje "Dit wil ik weten voordat ik een tool adviseer" (wat al bekend is en wat nog komt) is overal weg: het
