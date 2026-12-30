@@ -28,6 +28,14 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: "Welke tool past bij welke behoefte?" (tekst van IJK) en de zin over toestemming onder "Mijn advies"
+
+- De inklapbare uitleg bij het tooladvies heeft de nieuwe tekst: tabel, de rol van iedere tool, hoe de coach kiest en
+  de uitgangspunten (`tooladvies.behoeften_uitleg`, met eenvoudige opmaak). De algemene adviesregels staan hier niet
+  meer; de coach gebruikt ze nog wel.
+- "Of je deze tool voor jouw idee mag gebruiken … ontdek je in de volgende stap." staat onder "Mijn advies", na de
+  introzin, en niet meer midden in de toolkaart.
 ## teksten: link "Hoe werkt de IJK Toolbox Coach?"
 
 - De links naar de uitlegpagina (voet, chat, welkom) heten nu zoals de pagina.

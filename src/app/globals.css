@@ -533,3 +533,10 @@ fieldset.veld legend { font-weight: 600; padding: 0 0 0.4rem; }
 .adviescard__boven-kop { font-size: 1.35rem; font-weight: 700; margin: 0 0 0.25rem; }
 .adviescard__boven p:last-child { margin: 0; }
 .knoppen .adviescard__afronden-hint { flex-basis: 100%; order: 1; margin: 0; }
+
+/* Opmaak van langere teksten uit de content (bijvoorbeeld "Welke tool past bij welke behoefte?") */
+.opmaak__tabel { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; }
+.opmaak__tabel th, .opmaak__tabel td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid #d9d4e0; }
+.opmaak__tabel th { font-weight: 700; }
+.opmaak h4 { margin: 1.25rem 0 0.4rem; }
+.opmaak h5 { margin: 1rem 0 0.3rem; font-size: 1rem; }

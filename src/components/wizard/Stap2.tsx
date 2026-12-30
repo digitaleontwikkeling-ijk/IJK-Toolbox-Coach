@@ -10,6 +10,7 @@ import type { StapProps } from "./types";
 import { ervaringUit, ondersteuningVoor } from "@/domain/fase1";
 import type { ContentDto } from "../client";
 import type { WizardData } from "@/domain/wizard";
+import { Opmaak } from "../Opmaak";
 
 interface Props extends StapProps {
   coachNietBeschikbaar: boolean;
@@ -29,7 +30,6 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
   const linkFout = buiten && !geldigeLink(andere.link);
   const ta = content.teksten.tooladvies;
   // Keuzehulp: de algemene adviesregels die nu gelden (beheerbaar).
-  const keuzehulp = (content.adviesregelsActief ?? []).filter((r) => r.actief && r.tool === "algemeen" && (r.soort === "algemeen" || r.soort === "voorwaarde"));
 
   if (coachBezig === "tooladvies") {
     return <p role="status">{ikVorm ? g.zoekt_tool : "De coach zoekt een passende tool…"}</p>;
@@ -54,6 +54,7 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
         <p className="info" role="status">{ikVorm ? g.niet_beschikbaar : content.teksten.coach_niet_beschikbaar}</p>
       )}
 
+      {advies && !buiten && !ikVorm && <p className="tool-toetsing">{ta.geen_goedkeuring}</p>}
       {advies && !buiten && (
         <ToolKaart content={content} advies={advies} ervaring={ervaringUit(content.tools, data.verduidelijking)} />
       )}
@@ -136,28 +137,9 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
               )
             }
           />
-          <details>
-            <summary>Welke tool past bij welke behoefte?</summary>
-            <ul>
-              {content.tools.behoeften.map((b) => (
-                <li key={b.id}>
-                  {b.omschrijving}: {b.tools.map((x) => toolNaam(content, x)).join(" of ")}
-                </li>
-              ))}
-            </ul>
-            <ul>
-              {content.tools.tools.map((x) => (
-                <li key={x.id}>{`${x.naam}: ${x.rol}`}</li>
-              ))}
-            </ul>
-            {keuzehulp.length > 0 && (
-              <>
-                <h4>{ta.keuzehulp_titel}</h4>
-                <ul className="keuzehulp">
-                  {keuzehulp.map((r) => <li key={r.id}><strong>{r.titel}.</strong> <span className="witruimte">{r.tekst}</span></li>)}
-                </ul>
-              </>
-            )}
+          <details className="behoeften-uitleg">
+            <summary>{ta.behoeften_titel}</summary>
+            <Opmaak tekst={ta.behoeften_uitleg} kopNiveau={4} />
           </details>
         </div>
       )}
@@ -234,7 +216,6 @@ export function ToolKaart({ content, advies, ervaring }: {
       {begeleiding && (
         <p className="tool-begeleiding"><strong>{f1.begeleiding_titel}:</strong> {begeleiding}</p>
       )}
-      <p className="info tool-toetsing">{ta.geen_goedkeuring}</p>
 
       {/* 5. Beheer en licenties (ondergeschikt) */}
       <p className="hulptekst tool-beheer">

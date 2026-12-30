@@ -96,7 +96,7 @@ test("medewerker ziet bij een AFAS-proces met AI: HubBI, met AI Flows en Azure O
   await expect(kaart).toContainText("AI Flows");
   await expect(kaart).toContainText("Dat kan ook zonder AI.");
   await expect(kaart).toContainText("Azure OpenAI");
-  await expect(kaart).toContainText("Of je deze tool voor jouw idee mag gebruiken");
+  await expect(page.locator(".tool-toetsing")).toContainText("Of je deze tool voor jouw idee mag gebruiken");
   // Azure OpenAI is een AI-bouwsteen: de vraag "Gebruikt je oplossing AI?" staat daarna vooraf op Ja.
   await page.getByRole("button", { name: /HubBI past, verder/ }).click();
   const begin = page.getByRole("button", { name: /^(Begin met de checks|Vervolg de vragen) →$/ });
@@ -134,7 +134,9 @@ test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool
     "Wat zijn de belangrijkste spelregels?",
   ]);
   await expect(kaart).toContainText("Voor taken die volledig automatisch en herhaaldelijk moeten worden uitgevoerd, of waarvoor een directe koppeling met AFAS nodig is.");
-  await expect(kaart.locator(".tool-toetsing")).toContainText("ontdek je in de volgende stap");
+  // Of je de tool mag gebruiken: onder "Mijn advies", niet midden in de toolkaart.
+  await expect(page.locator(".tool-toetsing")).toContainText("ontdek je in de volgende stap");
+  await expect(kaart.locator(".tool-toetsing")).toHaveCount(0);
   await expect(kaart.locator(".tool-beheer")).toContainText("Beheer en licenties: ICT Driessen Groep (ict@driessengroep.nl).");
   // Weggehaald: "Dit adviseer ik", "Wat je wilt bereiken", de reden over gebruik en "Dit is nog geen toestemming".
   await expect(kaart).not.toContainText("Dit adviseer ik");

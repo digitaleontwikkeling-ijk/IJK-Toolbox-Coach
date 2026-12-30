@@ -554,7 +554,7 @@ export const tekstenSchema = z.object({
     bevestig_verwijderen: tekst, bevestig_terugzetten: tekst, verwijderde_titel: tekst, historie_titel: tekst, historie_leeg: tekst,
     historie_toegevoegd: tekst, historie_gewijzigd: tekst, historie_verwijderd: tekst, vorige_terugzetten: tekst,
   }),
-  tooladvies: z.object({ aanvullend_titel: tekst, alternatieven_titel: tekst, geen_goedkeuring: tekst, keuzehulp_titel: tekst, spelregels_titel: tekst, spelregels_intro: tekst, spelregels_onbekend: tekst, beheer_onbekend: tekst }),
+  tooladvies: z.object({ aanvullend_titel: tekst, alternatieven_titel: tekst, geen_goedkeuring: tekst, keuzehulp_titel: tekst, behoeften_titel: tekst, behoeften_uitleg: tekst, spelregels_titel: tekst, spelregels_intro: tekst, spelregels_onbekend: tekst, beheer_onbekend: tekst }),
   beheer_tool: tekst,
   aanvraag_naar: tekst,
   aanvraag_mail: z.object({ onderwerp: tekst, tekst: tekst, opnieuw: tekst }),
