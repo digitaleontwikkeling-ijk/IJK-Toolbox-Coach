@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.17"
+versie: "0.18"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -166,14 +166,14 @@ minimum_info:
     naam: Hoe vaak je het gebruikt, en voor wie
     vraag: Hoe vaak en door wie wordt jouw oplossing gebruikt?
     opties:
-      - Eén keer, voor mezelf
-      - Regelmatig, voor mezelf
-      - Regelmatig, voor mijn team
-      - Regelmatig, voor de afdeling of heel IJK
-      - Regelmatig, ook voor klanten of relaties buiten IJK
+      - Eén keer, door mezelf
+      - Regelmatig, door mezelf
+      - Regelmatig, door mijn team
+      - Regelmatig, door de afdeling of heel IJK
+      - Regelmatig, ook door klanten of relaties buiten IJK
     herkennen:
       - [elke dag, dagelijks, elke week, wekelijks, maandelijks, elke maand, eenmalig, één keer, een keer, regelmatig, steeds, telkens, elk kwartaal]
-      - [mezelf, voor mij, mijn team, team, collega, afdeling, organisatie, iedereen, klanten, extern, buiten ijk]
+      - [mezelf, voor mij, door mij, mijn team, team, collega, afdeling, organisatie, iedereen, klanten, extern, buiten ijk]
   - id: ervaring
     naam: Hoeveel ervaring je hebt met bouwen of automatiseren
     vraag: Hoeveel ervaring heb je met het bouwen of automatiseren van digitale oplossingen?
@@ -194,19 +194,19 @@ ervaring:
   niveaus:
     - id: starter
       naam: Starter
-      label: Nog geen, ik heb nog nooit iets gebouwd of geautomatiseerd
+      label: "Nog geen ervaring: Ik heb nog nooit iets gebouwd of geautomatiseerd."
       ondersteuning: meebouwen
     - id: basis
       naam: Basis
-      label: Een beetje, ik heb wel eens een flow, formule of prompt gemaakt
+      label: "Een beetje ervaring: Ik heb weleens een prompt, formule of eenvoudige automatisering gemaakt."
       ondersteuning: opstart
     - id: gevorderd
       naam: Gevorderd
-      label: Redelijk veel, ik bouw zelf workflows of rapporten
+      label: "Redelijk wat ervaring: Ik maak zelf workflows, automatiseringen of rapportages."
       ondersteuning: check_in
     - id: expert
       naam: Expert
-      label: Veel, ik programmeer of bouw apps
+      label: "Veel ervaring: Ik ontwikkel zelf applicaties of schrijf code."
       ondersteuning: geen
   # Volgorde: van veel naar geen ondersteuning.
   ondersteuning:

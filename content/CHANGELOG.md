@@ -10,6 +10,15 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.18: antwoorden bij gebruik en ervaring anders verwoord
+
+- Gebruik: "door" in plaats van "voor" (bijvoorbeeld "Regelmatig, door mijn team"), passend bij de vraag "Hoe vaak en
+  door wie wordt jouw oplossing gebruikt?".
+- Ervaring: "Nog geen ervaring: Ik heb nog nooit iets gebouwd of geautomatiseerd.", "Een beetje ervaring: Ik heb
+  weleens een prompt, formule of eenvoudige automatisering gemaakt.", "Redelijk wat ervaring: Ik maak zelf workflows,
+  automatiseringen of rapportages." en "Veel ervaring: Ik ontwikkel zelf applicaties of schrijf code." Daarnaast blijft
+  "Iets anders" met een eigen antwoord. De niveaus (Starter t/m Expert) en de ondersteuning zijn niet veranderd.
 ## tools 0.17: vraag over gebruik anders verwoord
 
 - "Hoe vaak gebruik je het, en voor wie?" is nu "Hoe vaak en door wie wordt jouw oplossing gebruikt?". In de
