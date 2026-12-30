@@ -41,7 +41,7 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
 
   // Stap 4: de adviescard.
   const card = page.locator(".adviescard");
-  await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeFocused();
   await expect(card).toContainText("Uitkomst: oranje");
   await expect(card).toContainText("Claude Code");
   await expect(card).toContainText("Persoonsgegevens (Data), Afdeling (Gebruikers) en Serieus (Impact – Vertrouwelijkheid).");
@@ -54,7 +54,7 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   await expect(card).toContainText(/TC-\d{4}-\d{4}/);
   await expect(card).toContainText("adviesregister");
   // De coach legt uit in het chatvenster.
-  await expect(page.locator(".chat")).toContainText('Je advies is "Eerst toetsen"');
+  await expect(page.locator(".chat")).toContainText('Je advies is "Eerst laten toetsen"');
 
   await page.getByRole("button", { name: "Aanvraag indienen voor toetsing" }).click();
   await expect(card).toContainText("Status: In toetsing");
@@ -69,7 +69,7 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   await page.waitForURL(/\/mijn-aanvragen\?afgerond=/);
   const rij = page.locator(".aanvraag").first();
   await expect(rij).toContainText(ref);
-  await expect(rij).toContainText("Eerst toetsen");
+  await expect(rij).toContainText("Eerst laten toetsen");
   await expect(rij).toContainText("In toetsing");
 });
 
@@ -176,7 +176,7 @@ test("meerdere antwoorden: collega's én klanten bij Gebruikers → de hoogste k
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
-  await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("Extern/klanten (Gebruikers).");
   // Beide gekozen antwoorden staan op de adviescard (onder "Achtergrond").
   await card.getByText(/^Achtergrond/).click();

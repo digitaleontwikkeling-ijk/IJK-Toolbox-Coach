@@ -65,7 +65,7 @@ test("na het tooladvies volgt eerst uitleg over fase 2: werking, vragen en waaro
   const uitleg = page.locator(".fase-uitleg");
   await expect(uitleg).toContainText("Data: welke data gebruik je?");
   await expect(uitleg).toContainText("Hoe zelfstandiger de oplossing werkt, hoe belangrijker menselijke controle is.");
-  for (const u of ["Direct aan de slag", "Aan de slag met voorwaarden", "Eerst toetsen", "Niet op deze manier"]) await expect(uitleg).toContainText(u);
+  for (const u of ["Direct aan de slag", "Aan de slag met voorwaarden", "Eerst laten toetsen", "Niet op deze manier"]) await expect(uitleg).toContainText(u);
   await expect(page.getByRole("button", { name: "Bekijk het advies →" })).toHaveCount(0);
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);

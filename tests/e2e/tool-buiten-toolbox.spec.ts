@@ -37,7 +37,7 @@ test("andere tool: naam en link invullen, checks doorlopen → Eerst toetsen bij
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
 
   const card = page.locator(".adviescard");
-  await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("Notion (nog niet in de IJK Toolbox)");
   await expect(card).toContainText("De tool zit nog niet in de IJK Toolbox.");
   await expect(card.getByRole("link", { name: "https://www.notion.so" })).toHaveAttribute("rel", /noopener/);

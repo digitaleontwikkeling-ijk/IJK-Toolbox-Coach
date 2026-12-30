@@ -47,7 +47,7 @@ test("AI-risico: AI keurt zelfstandig facturen goed (scenario 11, regelset 0.8)"
   await expect(page.locator(".voortgang")).toContainText("zijn beantwoord");
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
-  await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("AI: Beperkt risico");
   await expect(card).toContainText("Uitlegbaarheid: Beperkt uitlegbaar (jouw antwoord)");
   await expect(card).toContainText("Privacy: niet van toepassing");

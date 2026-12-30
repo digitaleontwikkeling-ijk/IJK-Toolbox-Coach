@@ -15,7 +15,7 @@ export default function LoginPagina() {
       <div className="info">
         <p>
           In deze demo kies je een fictieve testgebruiker. Probeer ook de rollen van toetser en beheerder: dien eerst als
-          medewerker een aanvraag in met de uitkomst &quot;Eerst toetsen&quot; en log daarna in als toetser.
+          medewerker een aanvraag in met de uitkomst &quot;Eerst laten toetsen&quot; en log daarna in als toetser.
         </p>
       </div>
       <NepLogin gebruikers={TESTGEBRUIKERS.map((g) => ({ oid: g.oid, naam: g.naam, rollen: g.rollen }))} />

@@ -6,7 +6,7 @@
 | --- | --- | --- | --- |
 | Direct aan de slag | Accountaanvraag | `ACTIE_ACCOUNT_URL` | account aangevraagd |
 | Aan de slag met voorwaarden | Accountaanvraag + voorwaarden | `ACTIE_ACCOUNT_URL` | account aangevraagd |
-| Eerst toetsen | Aanvraag naar toetser(s) + Teams-melding | `ACTIE_TOETSING_URL`, `ACTIE_MELDING_URL` | in toetsing |
+| Eerst laten toetsen | Aanvraag naar toetser(s) + Teams-melding | `ACTIE_TOETSING_URL`, `ACTIE_MELDING_URL` | in toetsing |
 | Niet op deze manier, met alternatief | Geen aanvraag, alleen vastgelegd; alternatief op de adviescard | – | advies gegeven |
 | Niet op deze manier, zonder alternatief | Melding aan Team Digitale Ontwikkeling, dat contact opneemt | `ACTIE_CONTACT_URL` | contact volgt |
 

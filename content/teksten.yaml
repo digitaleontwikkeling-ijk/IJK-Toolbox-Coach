@@ -324,7 +324,7 @@ besluiten:
 toetsing:
   titel: Toetsing
   intro: Aanvragen voor jouw rol. Bekijk de antwoorden en leg je advies vast. Je inzage komt in de audit-log.
-  welke: "Je ziet ingediende aanvragen met ‘Eerst toetsen’, en ter informatie adviezen met ‘Niet op deze manier’."
+  welke: "Je ziet ingediende aanvragen met ‘Eerst laten toetsen’, en ter informatie adviezen met ‘Niet op deze manier’."
   waarom_jij_titel: Waarom krijg jij deze aanvraag?
   waarom_jij_intro: "Je beoordeelt als {rol}. Dit hoort bij jouw rol:"
   waarom_jij_geen: Geen antwoorden horen specifiek bij jouw rol; je kijkt mee omdat alle toetsers zijn gevraagd.
