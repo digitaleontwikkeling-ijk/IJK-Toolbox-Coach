@@ -23,6 +23,10 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.22
+
+- Stap bij Eerst laten toetsen: "De verantwoordelijke toetser ontvangt een melding" (zonder "in Teams").
 ## teksten: "Achtergrond bij jouw advies" (tekst en opbouw van IJK)
 
 - De achtergrond op de adviescard van de medewerker heeft vier delen: 1. Privacy en AI (uitkomst, uitleg en "Wat is
