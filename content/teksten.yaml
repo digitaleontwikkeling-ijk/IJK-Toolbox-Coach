@@ -67,9 +67,9 @@ aanpak:
     {link}
 
 fases:
-  - naam: Welke tool past?
+  - naam: Welke tool past bij mijn idee?
     stappen: [1, 2]
-  - naam: Mag ik dit doen?
+  - naam: Kan en mag ik hiermee aan de slag?
     stappen: [3, 4]
 
 stappen:
@@ -258,7 +258,7 @@ aanvullende_vragen:
 
 # Uitleg vóór fase 2 (na het tooladvies, vóór de checks). TODO: valideren (concepttekst)
 fase2_uitleg:
-  titel: "Fase 2 · Mag ik dit doen?"
+  titel: "Fase 2 · Kan en mag ik hiermee aan de slag?"
   intro: >-
     Nu kijken we of en hoe je met de tool aan de slag kunt. Niet de tool bepaalt wat mag, maar wat je ermee doet.
   hoe_titel: Hoe werkt het?

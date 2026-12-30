@@ -14,6 +14,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: nieuwe namen van de fases
+
+- "Fase 1 · Welke tool past bij mijn idee?" (was "Welke tool past?") en "Fase 2 · Kan en mag ik hiermee aan de slag?"
+  (was "Mag ik dit doen?"): in de stappenbalk, de uitleg vóór fase 2 en het overzicht voor toetsers. De naam van stap 2
+  ("Welke tool past?") blijft. Geen wijziging in de regels.
 ## tools 0.20: Microsoft 365 Copilot, wanneer minder geschikt
 
 - "Voor taken die volledig automatisch en herhaaldelijk moeten worden uitgevoerd, of waarvoor een directe koppeling
