@@ -24,7 +24,7 @@ test("medewerker dient een aanvraag in voor toetsing", async ({ page }) => {
   await rustigeVerdieping(page, { kwetsbare_groepen: "Ja" });
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
-  await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   // Duidelijk dat de toetsers de aanvraag pas na indienen zien.
   await expect(page.locator(".adviescard")).toContainText("Nog niet ingediend: de toetsers zien je aanvraag pas na ‘Aanvraag indienen voor toetsing’.");
   await expect(page.locator(".adviescard").getByRole("heading", { name: "Geldt dit advies nog?" })).toBeVisible();
@@ -60,7 +60,7 @@ test("compliance officer keurt goed met voorwaarden", async ({ page }) => {
   const kaart = page.locator(".adviescard");
   await expect(kaart).toContainText("Privacy: Waarschijnlijk volledige DPIA nodig");
   // Waarom deze kleur in zinnen; aandachtspunten onder een eigen titel; geen uitleg over de coach en geen disclaimer.
-  await expect(kaart).toContainText("De uitkomst is ‘Eerst toetsen’ (oranje). Dat komt door het volgende:");
+  await expect(kaart).toContainText("De uitkomst is ‘Eerst laten toetsen’ (oranje). Dat komt door het volgende:");
   await expect(kaart.getByRole("heading", { name: "Aandachtspunten voor de toetsing", level: 3 })).toBeVisible();
   await expect(kaart.getByRole("heading", { name: /^Privacy:/, level: 4 })).toBeVisible();
   await expect(kaart).not.toContainText("niet door de AI agent");

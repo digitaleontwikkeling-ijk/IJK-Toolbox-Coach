@@ -126,7 +126,7 @@ test("aanvullende vraag 'Weet ik niet zeker' → Eerst toetsen, met beide toetse
   await kies(page, "open_zonder_toetsing", "Weet ik niet zeker");
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
-  await expect(page.getByRole("heading", { name: "Eerst toetsen", level: 2 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("Niet zeker bij: een oplossing met echte gegevens die zonder toetsing openstaat.");
   await expect(card).toContainText("Weet ik niet zeker: een oplossing met echte gegevens die zonder toetsing openstaat");
   await expect(card).toContainText("AI governance & compliance officer");

@@ -25,7 +25,7 @@ describe("waarom deze kleur, in zinnen", () => {
     const rood = kleurToelichting(regelset, advies({ rodeVlaggen: { open_zonder_toetsing: true } }))!;
     expect(rood.zinnen.some((z) => z.startsWith("Op de aanvullende vraag over"))).toBe(true);
     const buiten = kleurToelichting(regelset, advies({}, "andere_tool"))!;
-    expect(buiten.zinnen.some((z) => /minstens ‘Eerst toetsen’/.test(z))).toBe(true);
+    expect(buiten.zinnen.some((z) => /minstens ‘Eerst laten toetsen’/.test(z))).toBe(true);
   });
 
   it("alles groen; en geen toelichting als de regelset of de kleur niet meer klopt", () => {

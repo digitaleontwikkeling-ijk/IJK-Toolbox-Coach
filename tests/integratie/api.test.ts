@@ -56,7 +56,7 @@ describe("content en concept", () => {
   it("I5. content bevat de regelset met versie", async () => {
     const r = await roep(contentRoute.GET as Handler);
     expect(r.status).toBe(200);
-    expect(r.json.regelset.versie).toBe("0.9.3");
+    expect(r.json.regelset.versie).toBe("0.9.4");
     expect(r.json.gebruiker).toEqual({ naam: "Anna", rollen: ["medewerker"] });
   });
 
@@ -122,7 +122,7 @@ describe("adviesregister", () => {
     expect(r.status).toBe(200);
     const a = r.json.advies;
     expect(a.referentie).toBe(`TC-${new Date().getFullYear()}-0001`);
-    expect(a).toMatchObject({ uitkomst: "oranje", dpiaSignaal: true, regelversie: "0.9.3", status: "advies_gegeven" });
+    expect(a).toMatchObject({ uitkomst: "oranje", dpiaSignaal: true, regelversie: "0.9.4", status: "advies_gegeven" });
     expect(a.toetsers).toEqual(["toetser_compliance", "toetser_architect"]);
     expect(a.pseudoniemId).toBeUndefined();
     const rij = (await db().query("SELECT * FROM advies")).rows[0];
@@ -219,7 +219,7 @@ describe("coach-routes", () => {
     const a = (await roep(adviesRoute.POST as Handler, { body: { conceptId: id } })).json.advies;
     expect((await roep(coachRoute.POST as Handler, { gebruiker: BRAM, params: { taak: "uitleg" }, body: { adviesId: a.id } })).status).toBe(404);
     const eigen = await roep(coachRoute.POST as Handler, { params: { taak: "uitleg" }, body: { adviesId: a.id } });
-    expect(eigen.json.resultaat).toContain("Eerst toetsen");
+    expect(eigen.json.resultaat).toContain("Eerst laten toetsen");
   });
 });
 

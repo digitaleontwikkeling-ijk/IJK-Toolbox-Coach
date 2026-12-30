@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.9.3"
+versie: "0.9.4"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -35,7 +35,7 @@ kleuren:
     toetsers: geen
     motivatie: "{redenen}."
   - id: oranje
-    uitkomst: Eerst toetsen
+    uitkomst: Eerst laten toetsen
     hex: "#F69B37"
     tekstkleur: "#1E0E3B"
     vervolgactie: toetsing

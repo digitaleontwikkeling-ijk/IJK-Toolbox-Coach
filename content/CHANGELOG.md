@@ -16,6 +16,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## regelset 0.9.4: uitkomst "Eerst laten toetsen"
+
+- De oranje uitkomst heet nu "Eerst laten toetsen" (was "Eerst toetsen"), overal: adviescard, uitleg, toetsing,
+  Mijn aanvragen en de toelichting. Alleen de naam is veranderd; de beslisregels, toetsers en vervolgactie niet.
+  TODO: valideren door toetsers (naamswijziging).
 ## teksten: uitleg over fase 2 in het gesprek
 
 - Kop "Hoe werkt fase 2?" (was "Hoe gaat fase 2 in zijn werk?") en nieuwe teksten van IJK bij de intro, "Hoe werkt

@@ -2,7 +2,7 @@
  * Voert de vervolgactie bij een advies uit (zie opdracht §4.5):
  *   Direct aan de slag          → accountaanvraag
  *   Aan de slag met voorwaarden → accountaanvraag, inclusief voorwaarden
- *   Eerst toetsen               → aanvraag naar de toetser(s) + melding in Teams
+ *   Eerst laten toetsen         → aanvraag naar de toetser(s) + melding in Teams
  *   Niet op deze manier         → geen aanvraag (alleen vastgelegd); is er geen alternatief,
  *                                 dan een melding aan Team Digitale Ontwikkeling en status "contact volgt"
  *
