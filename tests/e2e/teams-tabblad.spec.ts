@@ -34,12 +34,14 @@ for (const breedte of [1000, 360]) {
   test(`wizard werkt in een Teams-iframe van ${breedte}px breed`, async ({ page }) => {
     const tab = await openTab(page, breedte);
     await tab.getByRole("button", { name: /Testmedewerker Bram/ }).click();
-    await expect(tab.getByRole("navigation", { name: "Voortgang" })).toBeVisible();
+    await expect(tab.getByRole("button", { name: "Start een gesprek met de IJK Toolbox Coach" })).toBeVisible();
     // Begin met een nieuw idee (de testdatabase wordt gedeeld). Dit gebeurt vanuit het
     // frame zelf, dus met de cross-site sessiecookie.
     const frame = page.frame({ url: /localhost:3103/ })!;
     await frame.evaluate(() => fetch("/api/concept", { method: "POST" }));
     await frame.goto(`${APP}/wizard`);
+    await tab.getByRole("button", { name: "Start een gesprek met de IJK Toolbox Coach" }).click();
+    await expect(tab.getByRole("navigation", { name: "Voortgang" })).toBeVisible();
     await expect(tab.getByRole("heading", { name: /Wat wil je bereiken/ })).toBeVisible();
     // Sessiecookie werkt cross-site (SameSite=None; Secure; Partitioned): de API's zijn bereikbaar.
     await tab.getByLabel("Jouw idee").fill("Ik wil voor mezelf een prototype bouwen met testdata.");

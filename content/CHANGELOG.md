@@ -30,6 +30,13 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: startscherm bij een nieuw idee
+
+- Een nieuw idee begint met een startscherm: de welkomsttekst met Buddy, "Zo werkt het" met de twee fases, en de knop
+  "Start een gesprek met de IJK Toolbox Coach" (`welkom.fases_uitleg`, `start_knop`, `start_hint`). De melding over
+  een onafgemaakt idee staat op het startscherm. Daarna volgen de stappenbalk en de eerste vraag.
+- De stappenbalk blijft bovenin staan tijdens de vragen (vanaf tabletbreedte).
 ## teksten: de eerste vraag van de coach (tekst van IJK)
 
 - "Vertel me over jouw idee!", met een nieuwe intro, het veld "Jouw idee" (was "Jouw use case") met drie regels

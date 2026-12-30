@@ -19,7 +19,15 @@ export async function login(page: Page, naam: string, opties: { nieuwIdee?: bool
   await page.getByRole("button", { name: new RegExp(naam) }).click();
   await page.waitForURL((url) => !url.pathname.startsWith("/login"));
   // /wizard begint altijd met een nieuw, leeg idee.
-  if (opties.nieuwIdee !== false) await page.goto("/wizard");
+  if (opties.nieuwIdee !== false) {
+    await page.goto("/wizard");
+    await start(page);
+  }
+}
+
+/** Het startscherm van een nieuw idee: klik op "Start een gesprek met de IJK Toolbox Coach". */
+export async function start(page: Page) {
+  await page.getByRole("button", { name: "Start een gesprek met de IJK Toolbox Coach" }).click();
 }
 
 /**

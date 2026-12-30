@@ -12,7 +12,7 @@ import { checksUitFase1, ervaringUit, teVaag, vragenVoorPunten } from "@/domain/
 import { Adviescard } from "../Adviescard";
 import { Chatvenster, CHAT_INVOER_ID } from "../Chatvenster";
 import { Stappenbalk } from "../Stappenbalk";
-import { Welkom } from "../Welkom";
+import { Startscherm } from "../Welkom";
 import { api, ApiFoutClient, gekozenToolNaam, useContent, type AdviesDto } from "../client";
 import { ANDERE_TOOL } from "@/domain/content-schema";
 import { afgerondPad, hoeWerktHetHref, volledigPad, wizardPad } from "@/lib/paden";
@@ -65,6 +65,8 @@ export function Wizard() {
   const [actieBezig, setActieBezig] = useState(false);
   const [actieFout, setActieFout] = useState<string | null>(null);
   const [afgerond, setAfgerond] = useState(false);
+  /** Startscherm gezien en op "Start een gesprek" geklikt (alleen bij een nieuw, leeg idee). */
+  const [gestart, setGestart] = useState(false);
   const [laadFout, setLaadFout] = useState<string | null>(null);
   // Gesprek of formulier: een voorkeur per browser (standaard het gesprek).
   const [weergave, setWeergave] = useState<Weergave>("gesprek");
@@ -414,8 +416,8 @@ export function Wizard() {
       await api(`/api/concept/${vorige.id}`, { method: "DELETE" });
       setVorige(null);
       setVorigeVerwijderd(true);
-      // De knop is weg: zet de focus op de beschrijving, waar je opnieuw begint.
-      setTimeout(() => document.getElementById("beschrijving")?.focus(), 30);
+      // De knop is weg: zet de focus op de knop om te beginnen (startscherm), of anders op de beschrijving.
+      setTimeout(() => (document.querySelector<HTMLElement>(".startscherm .knop--groot") ?? document.getElementById("beschrijving"))?.focus(), 30);
     } catch {
       setFout("Het onafgemaakte idee kon niet worden verwijderd. Probeer het opnieuw.");
     }
@@ -502,15 +504,7 @@ export function Wizard() {
     </>
   );
 
-  return (
-    <>
-      {/* Welkom bij een nieuw, leeg idee: wie al is ingelogd, komt direct hier en ziet de inlogpagina niet. */}
-      {/* Tot je je use case verstuurt (typen laat hem staan, zodat de pagina niet verspringt). */}
-      {data.stap === 1 && !data.verduidelijkingGevraagd && !data.tooladvies && !data.vorigAdviesId && (
-        <Welkom teksten={t} hoeWerktHet={hoeWerktHetHref()} kop={false} />
-      )}
-      <Stappenbalk teksten={t} huidig={data.stap} bereikt={afgerond ? 4 : bereikt} onKies={afgerond ? () => undefined : gaNaar} />
-      {vorige && data.stap === 1 && !data.beschrijving.trim() && (
+  const onafgemaaktMelding = vorige && data.stap === 1 && !data.beschrijving.trim() && (
         <div className="info" role="status">
           <p style={{ margin: "0 0 0.5rem" }}>
             {t.onafgemaakt.melding.replace(
@@ -523,7 +517,27 @@ export function Wizard() {
             <button type="button" className="knop knop--tekst" onClick={verwijderVorige}>{t.onafgemaakt.verwijderen}</button>
           </p>
         </div>
-      )}
+  );
+
+  // Startscherm bij een nieuw, leeg idee: eerst het welkom, dan pas de wizard (na de knop).
+  if (!gestart && data.stap === 1 && !data.beschrijving.trim() && !data.verduidelijkingGevraagd && !data.tooladvies && !data.vorigAdviesId) {
+    return (
+      <Startscherm
+        teksten={t}
+        hoeWerktHet={hoeWerktHetHref()}
+        extra={onafgemaaktMelding || (vorigeVerwijderd && <p className="info" role="status">{t.onafgemaakt.verwijderd}</p>)}
+        onStart={() => {
+          setGestart(true);
+          // De eerste vraag krijgt de focus (in het gesprek de kop, in het formulier het tekstveld).
+          setTimeout(() => (document.querySelector<HTMLElement>(".gesprek__kop") ?? document.getElementById("beschrijving"))?.focus(), 30);
+        }}
+      />
+    );
+  }
+
+  return (
+    <>
+      <Stappenbalk teksten={t} huidig={data.stap} bereikt={afgerond ? 4 : bereikt} onKies={afgerond ? () => undefined : gaNaar} />
       {vorigeVerwijderd && data.stap === 1 && !data.beschrijving.trim() && <p className="info" role="status">{t.onafgemaakt.verwijderd}</p>}
       {data.vorigAdviesId && data.stap < 4 && (
         <p className="info">Je past een eerder advies aan. Je vorige antwoorden zijn alvast ingevuld.</p>

@@ -15,6 +15,13 @@ welkom:
     - De IJK Toolbox Coach helpt je hierbij. In een kort gesprek ontdek je welke tools het beste bij jouw idee passen. Vervolgens kijk je samen met de coach of en onder welke voorwaarden je ermee aan de slag kunt en wat je daarvoor eventueel nog moet regelen.
     - Zo kun je met vertrouwen aan de slag met jouw idee, op een veilige en verantwoorde manier.
   inloggen: Inloggen
+  # Startscherm van een nieuw idee: de welkomsttekst, de twee fases en de knop om te beginnen.
+  fases_titel: Zo werkt het
+  fases_uitleg:
+    - Je beschrijft je idee en de coach adviseert welke tool uit de IJK Toolbox daar het beste bij past.
+    - Je doorloopt zes checks en een paar aanvullende vragen. Daarna krijg je advies over of en hoe je aan de slag kunt.
+  start_knop: Start een gesprek met de IJK Toolbox Coach
+  start_hint: Je kunt tussendoor stoppen en later verdergaan; je antwoorden blijven bewaard.
 
 # Schrijfregels voor berichten van de coach (v0.2, na de eerste test). De webapp haalt verboden openingen en
 # afsluiters weg; de tests controleren de lengte. TODO: valideren door Team DO
