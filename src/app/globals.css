@@ -599,3 +599,35 @@ fieldset.veld legend { font-weight: 600; padding: 0 0 0.4rem; }
   /* Wat de focus krijgt, valt niet onder de stappenbalk */
   main h1, main h2, main h3, main [tabindex="-1"] { scroll-margin-top: 8rem; }
 }
+
+/* Compacter (feedback IJK: op een gewoon laptopscherm op 100% moet een vraag met knop in beeld passen) */
+main { padding-top: 1rem; padding-bottom: 2.5rem; }
+.stappenbalk { margin-bottom: 1rem; }
+.paneel { padding: 1.25rem; }
+@media (min-width: 600px) { .paneel { padding: 1.25rem 1.75rem 1.5rem; } }
+.paneel > h1:first-child, .paneel > h1 { margin-bottom: 0.75rem; }
+.gesprek__bericht--actief { padding: 1.1rem 1.25rem; }
+@media (min-width: 600px) { .gesprek__bericht--actief { padding: 1.1rem 1.5rem 1.25rem; } }
+.gesprek__kop { margin-bottom: 0.5rem; }
+.gesprek__bericht p { margin-bottom: 0.6rem; }
+.gesprek__bericht--actief fieldset.keuze { margin-top: 1rem; }
+textarea { min-height: 5.5rem; }
+.veld { margin-bottom: 1rem; }
+.veld > label { margin-bottom: 0.35rem; }
+.beschrijving-hulp p { margin: 0.15rem 0 0; }
+.gesprek__chat { margin-top: 1rem; padding-top: 0.9rem; }
+.gesprek__chat label { margin-bottom: 0.35rem; }
+.knoppen { margin-top: 1.1rem; }
+.gesprek__chat + .knoppen { margin-top: 1rem; }
+.startscherm { padding: 1.5rem 2rem 1.75rem; margin-bottom: 1.25rem; }
+.startscherm__tekst h1 { margin-bottom: 0.75rem; }
+.startscherm__tekst p { margin-bottom: 0.6rem; }
+.startscherm__buddy { height: 190px; }
+.startscherm__fases-titel { margin-top: 1.25rem; }
+.startscherm__actie { margin-top: 1.25rem; }
+@media (min-width: 700px) {
+  .stappenbalk { padding: 0.4rem 0 0.5rem; }
+  .stappenbalk ol { margin-top: 0.35rem; }
+  /* Het chatvenster ernaast blijft onder de stappenbalk staan. */
+  .chat { top: 6.5rem; }
+}

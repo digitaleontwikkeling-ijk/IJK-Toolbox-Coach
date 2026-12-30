@@ -31,6 +31,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## opmaak: compacter
+
+- Minder witruimte in de hele tool (stappenbalk, panelen, vragen, chat, knoppen, startscherm) en een lager tekstveld, zodat
+  een vraag met de knop op een gewoon laptopscherm op 100% in beeld past. Geen wijziging in teksten of regels.
 ## teksten: startscherm bij een nieuw idee
 
 - Een nieuw idee begint met een startscherm: de welkomsttekst met Buddy, "Zo werkt het" met de twee fases, en de knop
