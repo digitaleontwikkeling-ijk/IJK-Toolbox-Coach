@@ -20,8 +20,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="inhoud" tabIndex={-1}>{children}</main>
         <footer className="voet">
           <a href={hoeWerktHetHref()}>{content.teksten.hoe_werkt_het.link}</a>
-          <span aria-hidden="true"> · </span>
-          <span>{content.teksten.app.uitgangspunt}</span>
         </footer>
       </body>
     </html>

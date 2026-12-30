@@ -3,7 +3,6 @@
 
 app:
   naam: IJK Toolbox Coach
-  uitgangspunt: Niet de tool bepaalt wat mag, maar wat je ermee doet.
   testdata_melding: "Proof of concept: gebruik alleen testgegevens en fictieve voorbeelden."
 
 # Welkomsttekst op de startpagina (inloggen). Eén alinea per regel.
@@ -260,7 +259,7 @@ aanvullende_vragen:
 fase2_uitleg:
   titel: "Fase 2 · Kan en mag ik hiermee aan de slag?"
   intro: >-
-    Nu kijken we of en hoe je met de tool aan de slag kunt. Niet de tool bepaalt wat mag, maar wat je ermee doet.
+    Nu kijken we of en hoe je met de tool aan de slag kunt.
   hoe_titel: Hoe werkt het?
   hoe:
     - De coach (een AI agent) vult de checks alvast in op basis van je use case.
