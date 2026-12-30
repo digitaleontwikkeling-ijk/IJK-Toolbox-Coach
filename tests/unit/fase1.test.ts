@@ -302,7 +302,8 @@ describe("feedback compliance officer (T01–T05)", () => {
 
   it("Let op: de maatregel staat voluit (niet '+ documentatie, security')", () => {
     const l = letOpPunten(content.regelset, { afhankelijkheid: "persoonlijk" });
-    expect(l[0]!.maatregel).toMatch(/^Schrijf op hoe je oplossing werkt/);
+    expect(l[0]!.maatregel).toMatch(/Leg vast hoe je oplossing werkt/);
+    expect(l[0]!.risico).toBe("Gebruik en beheer: persoonlijk gebruik");
   });
 
   it("extern gebruik is een antwoord bij 'Hoe vaak en door wie wordt jouw oplossing gebruikt?'", () => {
