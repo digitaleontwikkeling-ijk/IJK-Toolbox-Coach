@@ -104,9 +104,8 @@ export function Gesprek({ content, data, wijzig, coachBezig, coachNietBeschikbaa
     if (huidigId === undefined || alleenLezen) return;
     if (vorige.current !== undefined && vorige.current !== huidigId) {
       const doel = huidigId ? kopRef.current : klaarRef.current;
+      // De wizard scrolt de vraag naar boven zodra de kop de focus krijgt.
       doel?.focus();
-      const rustig = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-      doel?.scrollIntoView?.({ block: "center", behavior: rustig ? "auto" : "smooth" });
     }
     vorige.current = huidigId;
   }, [huidigId, alleenLezen]);

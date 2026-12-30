@@ -640,3 +640,7 @@ textarea { min-height: 5.5rem; }
 /* Startscherm: de link "Hoe werkt de IJK Toolbox Coach?" direct onder het blok, in plaats van in de voet */
 .startscherm__uitleg { margin: 0.75rem 0 0; font-size: 0.9rem; }
 body:has(.startscherm) .voet { display: none; }
+
+/* Gesprek: de actieve vraag scrolt naar boven, net onder de vaste stappenbalk */
+.gesprek__bericht--actief { scroll-margin-top: 1rem; }
+@media (min-width: 700px) { .gesprek__bericht--actief { scroll-margin-top: 7rem; } }
