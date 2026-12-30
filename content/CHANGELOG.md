@@ -25,6 +25,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: "Hoe werkt de IJK Toolbox Coach?" (tekst van IJK)
+
+- Nieuwe titel, intro, stappen bij "Wie doet wat?", redenen, privacy en "Wat als de AI-coach niet beschikbaar is?".
+  De demomelding staat onder de intro.
 ## teksten: indienen rondt af, "Jouw advies" boven de adviescard
 
 - De knop "Aanvraag indienen voor toetsing" rondt het advies meteen af: je gaat door naar

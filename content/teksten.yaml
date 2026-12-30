@@ -738,47 +738,55 @@ coach_niet_beschikbaar: De coach is nu niet beschikbaar. Kies zelf om verder te 
 
 # Uitlegpagina "Hoe werkt de coach?" (/hoe-werkt-het) en korte verwijzingen ernaar.
 hoe_werkt_het:
-  titel: Hoe werkt de coach?
+  titel: Hoe werkt de IJK Toolbox Coach?
   link: Hoe werkt de coach?
-  intro: >-
-    De coach gebruikt een AI agent om mee te denken, maar die beslist niet of je idee mag. Dat bepalen de vaste
-    spelregels van IJK en, waar nodig, de toetsers. Zo krijgt iedereen met dezelfde antwoorden hetzelfde, uitlegbare
-    advies.
+  # Alinea's onder de titel.
+  intro:
+    - >-
+      De IJK Toolbox Coach gebruikt AI om met je mee te denken en je te helpen bij het uitwerken en beoordelen van
+      jouw idee. De AI bepaalt niet wat wel of niet is toegestaan. Dat gebeurt op basis van de vaste spelregels van IJK
+      en, waar nodig, een beoordeling door de verantwoordelijke toetsers.
+    - "Zo zorgen we ervoor dat de beoordeling transparant en consistent is: dezelfde antwoorden leiden tot hetzelfde advies."
   wie_titel: Wie doet wat?
   rijen:
     - onderdeel: Je idee begrijpen
       wie: AI-coach
-      hoe: De coach leest je use case en vraagt door als er iets ontbreekt.
-    - onderdeel: Welke tool past?
+      hoe: De coach helpt je om je idee duidelijk te beschrijven en stelt aanvullende vragen als er nog informatie ontbreekt.
+    - onderdeel: Een passende tool vinden
       wie: AI-coach
-      hoe: De coach kiest een tool uit de IJK Toolbox en legt uit waarom. Je kunt ook zelf kiezen.
-    - onderdeel: De zes checks
-      wie: AI-coach stelt voor, jij bevestigt
-      hoe: De coach vult de checks alvast in; jij past aan waar nodig.
-    - onderdeel: Aanvullende vragen
+      hoe: De coach adviseert een tool uit de IJK Toolbox en legt uit waarom deze bij jouw idee past. Je kunt ook zelf een tool kiezen.
+    - onderdeel: De zes checks doorlopen
+      wie: AI-coach en jij
+      hoe: De coach stelt op basis van jouw idee alvast antwoorden voor. Jij controleert deze en past ze aan waar nodig.
+    - onderdeel: Aanvullende vragen beantwoorden
       wie: Jij
-      hoe: Deze vragen beantwoord je altijd zelf.
-    - onderdeel: Het advies (de kleur)
-      wie: Vaste spelregels
-      hoe: De kleur, de toetsers en of een DPIA nodig is, volgen uit de spelregels van IJK, niet uit de AI agent.
-    - onderdeel: Vragen en uitleg
+      hoe: Je beantwoordt zelf de aanvullende vragen die nodig zijn om jouw idee goed te kunnen beoordelen.
+    - onderdeel: Het advies bepalen
+      wie: Vaste spelregels van IJK
+      hoe: De spelregels bepalen welke uitkomst je krijgt, wie je aanvraag eventueel moet beoordelen en of een aanvullende privacybeoordeling nodig is. De AI-coach heeft hier geen invloed op.
+    - onderdeel: Vragen stellen en uitleg krijgen
       wie: AI-coach
-      hoe: In de chat stel je op elk moment een vraag over de tools, de spelregels of je advies. Het advies veranderen kan de coach niet.
-    - onderdeel: Vervolgactie
-      wie: Jij en de tool
-      hoe: Pas als jij op de knop klikt, wordt een account aangevraagd of gaat je aanvraag naar de toetsers.
-  waarom_titel: Waarom bepaalt de AI agent niet de kleur?
+      hoe: Je kunt op ieder moment vragen stellen over de tools, spelregels of jouw advies. De coach helpt je deze te begrijpen, maar kan de uitkomst niet zelf veranderen.
+    - onderdeel: De volgende stap zetten
+      wie: Jij
+      hoe: Jij bepaalt wanneer je verdergaat. Pas wanneer je zelf op de betreffende knop klikt, wordt bijvoorbeeld een account aangevraagd of je aanvraag doorgestuurd naar de toetsers.
+  waarom_titel: Waarom bepaalt de AI niet zelf het advies?
+  waarom_intro: "Daar zijn drie belangrijke redenen voor:"
+  # Tekst vóór de eerste dubbele punt wordt vet getoond.
   waarom:
-    - "Uitlegbaar: bij elk advies staat welke antwoorden de doorslag gaven, en met welke versie van de spelregels."
-    - "Eerlijk: dezelfde antwoorden geven altijd hetzelfde advies; een taalmodel doet dat niet altijd."
-    - "Controleerbaar: Team Digitale Ontwikkeling en de AI governance & compliance officer beheren de spelregels."
-  privacy_titel: Wat gaat er naar de AI agent?
+    - "Uitlegbaar: je kunt zien welke antwoorden bepalend waren voor het advies en welke versie van de spelregels is gebruikt."
+    - "Consistent: dezelfde antwoorden leiden altijd tot dezelfde uitkomst. Bij een AI-model is dat niet vanzelfsprekend."
+    - "Controleerbaar: Team Digitale Ontwikkeling en de AI governance & compliance officer beheren de spelregels en kunnen deze waar nodig aanpassen."
+  privacy_titel: Welke informatie krijgt de AI-coach?
+  privacy_intro: We beperken de informatie die de AI verwerkt tot wat nodig is om je te helpen.
   privacy:
-    - Alleen wat nodig is, zoals je use case en je antwoorden.
-    - Niet je naam of e-mailadres; de coach kent je alleen als een willekeurige code.
-    - E-mailadressen, telefoon- en rekeningnummers worden eerst uit je tekst gehaald. Gebruik toch liever geen persoonsgegevens.
-    - Het gesprek komt niet in het adviesregister en wordt na het afronden verwijderd.
-  zonder_ai_titel: En als de AI agent niet werkt?
-  zonder_ai: Dan vul je alles zelf in. Het advies is hetzelfde, want dat volgt altijd uit de vaste spelregels.
-  demo_melding: In deze demo is de coach een oefencoach zonder AI. Die geeft eenvoudige voorbeeldantwoorden.
+    - "Alleen relevante informatie: zoals de beschrijving van je idee en je antwoorden."
+    - "Geen directe identificatie: je naam en e-mailadres worden niet meegestuurd. De AI herkent je alleen via een willekeurige code."
+    - "Persoonsgegevens worden zoveel mogelijk verwijderd: e-mailadressen, telefoonnummers en rekeningnummers worden vooraf uit je tekst gefilterd. Vermijd daarom ook zelf het invoeren van persoonsgegevens."
+    - "Geen opslag van het gesprek in het adviesregister: het gesprek wordt niet opgenomen in het adviesregister en na afronding verwijderd."
+  zonder_ai_titel: Wat als de AI-coach niet beschikbaar is?
+  zonder_ai:
+    - Dan kun je de vragen gewoon zelf beantwoorden en de checks doorlopen.
+    - De beoordeling blijft hetzelfde, omdat het advies altijd wordt bepaald door de vaste spelregels van IJK, ongeacht of je daarbij hulp krijgt van AI.
+  demo_melding: In deze demo werkt de coach nog zonder AI. Je krijgt daarom eenvoudige voorbeeldantwoorden.
   kleur_hint: Deze kleur is berekend met de vaste spelregels van IJK, niet door de AI agent.
