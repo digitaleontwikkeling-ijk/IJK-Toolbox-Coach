@@ -13,6 +13,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.20: Microsoft 365 Copilot, wanneer minder geschikt
+
+- "Voor taken die volledig automatisch en herhaaldelijk moeten worden uitgevoerd, of waarvoor een directe koppeling
+  met AFAS nodig is." (tekst van IJK). Geen wijziging in de regels.
 ## adviesregels 1.1: automatiseren binnen Microsoft 365 → Copilot workflows
 
 - Aanleiding: "Ik wil het transcriberen van Teams-vergaderingen automatiseren" gaf Microsoft 365 Copilot. De
