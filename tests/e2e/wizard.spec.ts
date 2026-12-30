@@ -50,10 +50,13 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   await expect(card).toContainText("Persoonsgegevens (Gegevens), Mijn afdeling of team (Gebruikers) en Serieuze gevolgen (Gevolgen – Vertrouwelijkheid).");
   await expect(card).toContainText("AI governance & compliance officer");
   await expect(card).toContainText("architect Digitale Ontwikkeling");
-  await expect(card).toContainText("Privacy: Waarschijnlijk volledige DPIA nodig");
-  await expect(card).toContainText("Mensen in een kwetsbare positie: Ja (jouw antwoord)");
-  await expect(card).toContainText("AI: niet van toepassing");
-  await expect(card).toContainText("eerste risico-indicatie");
+  await card.getByText(/^Achtergrond bij jouw advies/).click();
+  const achtergrond = card.locator(".achtergrond");
+  await expect(achtergrond).toContainText("Privacy: waarschijnlijk een volledige DPIA nodig");
+  await expect(achtergrond).toContainText("Je werkt met gegevens van mensen in een kwetsbare positie.");
+  await expect(achtergrond).toContainText("Gegevens van mensen in een kwetsbare positie: Ja");
+  await expect(achtergrond).toContainText("AI: niet van toepassing");
+  await expect(achtergrond).toContainText("Dit is een eerste beoordeling op basis van jouw antwoorden en de richtlijnen van IJK.");
   await expect(card).toContainText(/TC-\d{4}-\d{4}/);
   await expect(card).toContainText("adviesregister");
   // De coach legt uit in het chatvenster.
@@ -148,8 +151,8 @@ test("rode vlag: Niet op deze manier, met alternatief en zonder aanvraagknop", a
   await expect(card.locator("ol.aanpak li[data-stap=vlag_niet_openzetten]")).toBeVisible();
   await expect(card.locator("ol.aanpak li").last()).toHaveAttribute("data-stap", "rood_opnieuw");
   // In de antwoorden: ook bij de aanvullende vraag de kleur (rood), net als bij de checks.
-  await card.getByText(/^Achtergrond/).click();
-  await expect(card.getByRole("row", { name: /Laatste controle/ })).toContainText("rood");
+  await card.getByText(/^Achtergrond bij jouw advies/).click();
+  await expect(card.locator(".achtergrond")).toContainText("Toegang voor anderen: Ja rood");
   await expect(card.getByRole("button", { name: /Account aanvragen|Aanvraag indienen/ })).toHaveCount(0);
 
   // Ook hier kun je afronden: het gesprek wordt opgeruimd, het advies blijft in het register.
@@ -182,8 +185,8 @@ test("meerdere antwoorden: collega's én klanten bij Gebruikers → de hoogste k
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("Klanten of andere mensen buiten IJK (Gebruikers).");
   // Beide gekozen antwoorden staan op de adviescard (onder "Achtergrond").
-  await card.getByText(/^Achtergrond/).click();
-  const rij = card.getByRole("row", { name: /3\. Gebruikers/ });
+  await card.getByText(/^Achtergrond bij jouw advies/).click();
+  const rij = card.locator(".achtergrond__checks > li", { hasText: "Gebruikers" });
   await expect(rij).toContainText("Een paar collega's");
   await expect(rij).toContainText("Klanten of andere mensen buiten IJK");
 });

@@ -22,6 +22,14 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: "Achtergrond bij jouw advies" (tekst en opbouw van IJK)
+
+- De achtergrond op de adviescard van de medewerker heeft vier delen: 1. Privacy en AI (uitkomst, uitleg en "Wat is
+  meegenomen in de beoordeling?" in zinnen), 2. Techniek en beheer ("Wat moet je nog regelen?", met titel en uitleg),
+  3. Jouw antwoorden (de zes checks met kleur, de aanvullende vragen per privacy en AI, de laatste controle) en
+  4. Belangrijk om te weten. Teksten in `teksten.yaml` (`achtergrond`); de zinnen per antwoord zijn concepttekst
+  (TODO: valideren). Toetsers zien hun beoordelingen zoals voorheen. Geen wijziging in de regels.
 ## regelset 0.9.6, tools 0.21 en teksten: de adviescard voor de medewerker (tekst van IJK)
 
 - Kop: "Jouw advies", de intro, de uitkomst, "Geadviseerde tool: …" en per uitkomst wat die betekent.

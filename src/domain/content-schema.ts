@@ -568,6 +568,23 @@ export const tekstenSchema = z.object({
     herkomst: z.object({ zelf: tekst, voorstel: tekst, aangepast: tekst, afgeleid: tekst, niet_gesteld: tekst }),
   }),
   /** Adviescard voor de medewerker (compact; details onder "Meer over dit advies"). */
+  achtergrond: z.object({
+    titel: tekst, intro: tekst, privacy_ai_titel: tekst,
+    privacy_kop: tekst, privacy_klasse: z.record(z.string(), tekst), privacy_niet_actief: tekst,
+    privacy_uitleg: z.record(z.string(), tekst), privacy_niet_nodig: tekst,
+    ai_kop: tekst, ai_klasse: z.record(z.string(), tekst), ai_niet_actief: tekst,
+    ai_uitleg: z.record(z.string(), tekst), ai_niet_nodig: tekst,
+    meegenomen: tekst, regelen_ai: tekst,
+    techniek_titel: tekst, techniek_sub: tekst, techniek_geen: tekst,
+    techniek: z.record(z.string(), z.object({ titel: tekst, tekst: tekst })),
+    antwoorden_titel: tekst, antwoorden_intro: tekst, checks_titel: tekst, aanvullend_titel: tekst,
+    privacy_groep: tekst, ai_groep: tekst, laatste_titel: tekst, laatste_geen: tekst, laatste_geen_uitleg: tekst,
+    weten_titel: tekst, weten: z.array(tekst).min(1),
+    privacy_feiten: z.array(z.string()), ai_feiten: z.array(z.string()),
+    privacy_vragen: z.array(z.string()), ai_vragen: z.array(z.string()),
+    namen: z.record(z.string(), tekst),
+    zinnen: z.record(z.string(), z.record(z.string(), tekst)),
+  }),
   adviescard: z.object({
     beoordelingen_titel: tekst,
     meer_over_advies: tekst,

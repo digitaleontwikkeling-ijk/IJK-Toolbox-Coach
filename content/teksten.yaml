@@ -563,6 +563,158 @@ techniek:
     afhankelijkheid.team: Eigenaarschap, beheer en logging.
     afhankelijkheid.bedrijf: Monitoring, architectuur, continuïteit en lifecycle management.
 
+# "Achtergrond bij jouw advies" op de adviescard van de medewerker (tekst en opbouw van IJK). Toetsers zien hun eigen
+# beoordelingen. Zinnen per antwoord: zinnen.<gegeven>.<antwoord>; ontbreekt er een, dan "<naam>: <antwoord>".
+# TODO: valideren door Team DO en de toetsers (concepttekst bij de zinnen).
+achtergrond:
+  titel: Achtergrond bij jouw advies
+  intro: >-
+    Hier zie je hoe jouw advies tot stand is gekomen. Je vindt de uitkomsten van de privacy- en AI-beoordeling,
+    eventuele aandachtspunten en de antwoorden waarop het advies is gebaseerd.
+  privacy_ai_titel: 1. Privacy en AI
+  privacy_kop: "Privacy: {klasse}"
+  privacy_klasse:
+    geen: waarschijnlijk geen volledige DPIA nodig
+    waarschijnlijk: waarschijnlijk een volledige DPIA nodig
+    verplicht: volledige DPIA verplicht
+  privacy_niet_actief: niet van toepassing
+  privacy_uitleg:
+    geen: Op basis van je antwoorden zijn er weinig aanwijzingen voor verhoogde privacyrisico's. Een uitgebreide privacybeoordeling (DPIA) lijkt daarom niet nodig.
+    waarschijnlijk: Op basis van je antwoorden zijn er meerdere aanwijzingen voor verhoogde privacyrisico's. Waarschijnlijk is een uitgebreide privacybeoordeling (DPIA) nodig. De AI governance & compliance officer kijkt met je mee.
+    verplicht: Op basis van je antwoorden zijn er duidelijke aanwijzingen voor verhoogde privacyrisico's. Een uitgebreide privacybeoordeling (DPIA) is verplicht. De AI governance & compliance officer kijkt met je mee.
+  privacy_niet_nodig: Je werkt niet met persoonsgegevens. Een privacybeoordeling (DPIA) is daarom niet nodig.
+  ai_kop: "AI: {klasse}"
+  ai_klasse:
+    laag: geen of laag risico vastgesteld
+    beperkt: beperkt risico vastgesteld
+    hoog: hoog risico vastgesteld
+  ai_niet_actief: niet van toepassing
+  ai_uitleg:
+    laag: Op basis van je antwoorden zijn er geen duidelijke aanwijzingen voor een verhoogd AI-risico.
+    beperkt: Op basis van je antwoorden is er een beperkt AI-risico. Hieronder staat wat je moet regelen.
+    hoog: Op basis van je antwoorden is er een verhoogd AI-risico. De AI governance & compliance officer bepaalt in welke klasse van de AI Act (de Europese wet voor AI) je toepassing valt.
+  ai_niet_nodig: Je oplossing gebruikt geen AI. Een AI-risicobeoordeling is daarom niet nodig.
+  meegenomen: Wat is meegenomen in de beoordeling?
+  regelen_ai: "Wat moet je regelen?"
+  techniek_titel: 2. Techniek en beheer
+  techniek_sub: Wat moet je nog regelen?
+  techniek_geen: Op basis van je antwoorden hoef je hiervoor niets extra te regelen.
+  # Per check.antwoord (zelfde sleutels als techniek.punten): titel en uitleg.
+  techniek:
+    systemen.lezen: { titel: Veilige koppeling met alleen leesrechten, tekst: Gebruik een goedgekeurde koppeling met IJK-credentials en alleen leesrechten. }
+    systemen.koppelen: { titel: Rechten en logging van de koppeling, tekst: Leg vast welke rechten en inloggegevens de koppeling gebruikt, en zorg voor logging zodat je kunt terugzien wat er is uitgewisseld. }
+    systemen.schrijven: { titel: Wijzigingen in bedrijfssystemen, tekst: Leg vast wat de oplossing mag wijzigen in het bedrijfssysteem, zorg voor logging en regel hoe je fouten herstelt. }
+    gebruikers.afdeling: { titel: Beheer en ondersteuning voor je afdeling of team, tekst: Regel wie de gebruikers helpt bij vragen en wie de oplossing beheert. }
+    gebruikers.organisatie: { titel: "Beheer, ondersteuning en continuïteit", tekst: Regel beheer en ondersteuning voor gebruikers in heel IJK, en wat er gebeurt als de oplossing uitvalt. }
+    gebruikers.extern: { titel: Beveiligde toegang voor mensen buiten IJK, tekst: Zorg dat alleen de juiste mensen buiten IJK toegang krijgen, en laat de beveiliging beoordelen. }
+    afhankelijkheid.persoonlijk: { titel: Documentatie en beveiliging, tekst: "Leg vast hoe je oplossing werkt, welke gegevens je gebruikt en hoe de beveiliging is geregeld. Laat waar nodig controleren of de oplossing voldoet aan de beveiligings- en beheerrichtlijnen van IJK." }
+    afhankelijkheid.team: { titel: "Eigenaarschap, beheer en logging", tekst: Spreek af wie eigenaar is en wie het beheer doet, en zorg dat je kunt terugzien wat de oplossing heeft gedaan. }
+    afhankelijkheid.bedrijf: { titel: "Monitoring, architectuur en continuïteit", tekst: Laat de oplossing bewaken en de architectuur toetsen, regel wat er gebeurt bij uitval en plan onderhoud en vervanging. }
+  antwoorden_titel: 3. Jouw antwoorden
+  antwoorden_intro: Hieronder zie je de antwoorden waarop de beoordeling is gebaseerd.
+  checks_titel: De zes checks
+  aanvullend_titel: Aanvullende vragen
+  privacy_groep: Privacy
+  ai_groep: AI
+  laatste_titel: Laatste controle
+  laatste_geen: Geen aanvullende aandachtspunten vastgesteld.
+  laatste_geen_uitleg: Je hebt alle vragen van de laatste controle met ‘Nee’ beantwoord.
+  weten_titel: 4. Belangrijk om te weten
+  weten:
+    - Dit is een eerste beoordeling op basis van jouw antwoorden en de richtlijnen van IJK.
+    - De uitkomst geeft een indicatie van mogelijke risico's, maar is geen definitief oordeel over privacy, beveiliging of AI-regelgeving.
+    - Als aanvullende beoordeling nodig is, wordt je aanvraag voorgelegd aan de juiste specialist.
+  # Volgorde van de feiten bij "Wat is meegenomen" en bij de aanvullende vragen.
+  privacy_feiten: [persoonsgegevens, ai_gebruik, bijzondere_persoonsgegevens, kwetsbare_groepen, grote_schaal, koppeling_datasets, profilering, geautomatiseerd_besluit, significante_gevolgen]
+  ai_feiten: [ai_gebruik, profilering, ai_uitlegbaarheid, geautomatiseerd_besluit, ai_invloed, ai_doorslaggevend, ai_discriminatie, ai_herziening, ai_transparantie, ai_toezicht]
+  privacy_vragen: [bijzondere_persoonsgegevens, kwetsbare_groepen, grote_schaal, koppeling_datasets, significante_gevolgen]
+  ai_vragen: [ai_gebruik, profilering, geautomatiseerd_besluit, ai_invloed, ai_doorslaggevend, ai_domein, ai_discriminatie, ai_herziening, ai_transparantie, ai_toezicht, ai_uitlegbaarheid]
+  namen:
+    bijzondere_persoonsgegevens: Bijzondere persoonsgegevens
+    kwetsbare_groepen: Gegevens van mensen in een kwetsbare positie
+    grote_schaal: Grote groepen mensen of structureel volgen
+    koppeling_datasets: Persoonsgegevens uit verschillende bronnen gecombineerd
+    significante_gevolgen: Mogelijke gevolgen voor betrokken personen
+    ai_gebruik: Gebruik van AI
+    profilering: Beoordelen of vergelijken van personen
+    geautomatiseerd_besluit: Zelfstandige besluiten over mensen
+    ai_invloed: Invloed van de AI op mensen
+    ai_doorslaggevend: Invloed van de AI op de beslissing
+    ai_domein: Waarvoor de AI wordt gebruikt
+    ai_discriminatie: Ongelijke behandeling of uitsluiting
+    ai_herziening: Controle door een mens
+    ai_transparantie: Informeren over AI
+    ai_toezicht: Regelmatige controle van de uitkomsten
+    ai_uitlegbaarheid: Uitlegbaarheid van AI-uitkomsten
+  zinnen:
+    persoonsgegevens:
+      ja: Je werkt met persoonsgegevens.
+      onzeker: Je weet niet zeker of je met persoonsgegevens werkt. Daarom gaan we uit van wel.
+    bijzondere_persoonsgegevens:
+      ja: Je verwerkt bijzondere persoonsgegevens, zoals informatie over iemands gezondheid.
+      nee: Je verwerkt geen bijzondere persoonsgegevens.
+      onzeker: Je weet niet zeker of je bijzondere persoonsgegevens verwerkt.
+    kwetsbare_groepen:
+      ja: Je werkt met gegevens van mensen in een kwetsbare positie.
+      nee: Je werkt niet met gegevens van mensen in een kwetsbare positie.
+      weet_niet: Je weet niet zeker of je werkt met gegevens van mensen in een kwetsbare positie.
+    koppeling_datasets:
+      ja: Je combineert persoonsgegevens uit verschillende bronnen.
+      nee: Je combineert geen persoonsgegevens uit verschillende bronnen.
+      weet_niet: Je weet niet zeker of je persoonsgegevens uit verschillende bronnen combineert.
+    grote_schaal:
+      ja: Je verwerkt gegevens van grote groepen mensen of volgt personen structureel.
+      nee: Je verwerkt geen gegevens van grote groepen mensen en volgt personen niet structureel.
+      weet_niet: Je weet niet zeker of je gegevens van grote groepen mensen verwerkt of personen structureel volgt.
+    profilering:
+      ja: De oplossing beoordeelt of vergelijkt personen.
+      nee: De oplossing beoordeelt of vergelijkt geen personen.
+      weet_niet: Je weet niet zeker of de oplossing personen beoordeelt of vergelijkt.
+    geautomatiseerd_besluit:
+      ja: De oplossing neemt zelfstandig besluiten over mensen.
+      nee: De oplossing neemt geen zelfstandige besluiten over mensen.
+      weet_niet: Je weet niet zeker of de oplossing zelfstandig besluiten over mensen neemt.
+    significante_gevolgen:
+      ja: Een fout kan gevolgen hebben voor de mensen van wie je gegevens gebruikt.
+      nee: Een fout heeft geen grote gevolgen voor de mensen van wie je gegevens gebruikt.
+      weet_niet: Je weet niet zeker of een fout gevolgen kan hebben voor de mensen van wie je gegevens gebruikt.
+    ai_gebruik:
+      ja: Je gebruikt AI als onderdeel van je oplossing.
+      nee: Je gebruikt geen AI.
+      weet_niet: Je weet niet zeker of je oplossing AI gebruikt. Daarom gaan we uit van wel.
+    ai_invloed:
+      nee: De AI heeft geen invloed op persoonlijke besluiten.
+      indirect: De AI geeft adviezen of signalen die bij besluiten over mensen worden gebruikt.
+      direct: De AI neemt zelf besluiten over mensen of bepaalt de uitkomst in belangrijke mate.
+    ai_doorslaggevend:
+      nee: Een mens beslist; de AI geeft informatie of advies.
+      mede: Het advies van de AI weegt mee in de beslissing.
+      doorslaggevend: De AI heeft een doorslaggevende invloed op de beslissing.
+    ai_discriminatie:
+      nee: De AI leidt volgens jouw inschatting niet tot ongelijke behandeling of uitsluiting.
+      mogelijk: De AI kan mogelijk leiden tot ongelijke behandeling of uitsluiting.
+      ja: De AI kan leiden tot ongelijke behandeling of uitsluiting.
+    ai_herziening:
+      altijd: Mensen kunnen een beslissing waarbij AI is gebruikt altijd door een mens laten controleren.
+      beperkt: Mensen kunnen een beslissing waarbij AI is gebruikt niet in alle gevallen door een mens laten controleren.
+      nee: Mensen kunnen een beslissing waarbij AI is gebruikt niet door een mens laten controleren.
+      onzeker: Je weet niet zeker of mensen een beslissing waarbij AI is gebruikt door een mens kunnen laten controleren.
+    ai_transparantie:
+      ja: Iedereen wordt geïnformeerd dat er AI wordt gebruikt.
+      gedeeltelijk: Niet iedereen wordt geïnformeerd dat er AI wordt gebruikt.
+      nee: De betrokken personen weten niet dat er AI wordt gebruikt.
+      onzeker: Je weet niet zeker of de betrokken personen weten dat er AI wordt gebruikt.
+    ai_toezicht:
+      structureel: Iemand controleert de uitkomsten van de AI structureel.
+      incidenteel: Iemand controleert de uitkomsten van de AI af en toe.
+      nee: Niemand controleert de uitkomsten van de AI regelmatig.
+      onzeker: Je weet niet zeker of iemand de uitkomsten van de AI regelmatig controleert.
+    ai_uitlegbaarheid:
+      goed: De uitkomsten van de AI zijn volgens jouw inschatting goed uitlegbaar.
+      beperkt: De uitkomsten van de AI zijn volgens jouw inschatting gedeeltelijk uitlegbaar.
+      niet: De uitkomsten van de AI zijn volgens jouw inschatting niet uitlegbaar.
+      onbekend: Je weet niet zeker of de uitkomsten van de AI uitlegbaar zijn.
+
 disclaimer: >-
   Dit is een eerste risico-indicatie, geen definitief juridisch of compliance-oordeel. Laat het waar nodig controleren
   door een specialist in privacy, security of AI.
