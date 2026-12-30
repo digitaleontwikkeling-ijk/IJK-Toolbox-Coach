@@ -20,6 +20,14 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: afronding zonder controle op afwijkingen; meer ruimte onder de vragen
+
+- Na de laatste vraag alleen een afrondende boodschap: "Dat waren alle vragen, bedankt. Op basis van je antwoorden geef
+  ik je nu mijn advies, volgens de vaste spelregels van IJK." De meldingen "Let op: bij … stelde ik … voor, jij koos …"
+  zijn weg (gesprek en formulier); je antwoorden staan ook in het advies. Toetsers zien de afwijkingen nog wel
+  (`gesprek.afwijking` vervalt; `toetsing.afwijking` blijft).
+- Meer ruimte tussen een vraag en de antwoordknoppen, overal waar keuzes staan.
 ## teksten: zonder "Niet de tool bepaalt wat mag …"
 
 - De zin "Niet de tool bepaalt wat mag, maar wat je ermee doet." staat nergens meer: niet in de voet van elke pagina,

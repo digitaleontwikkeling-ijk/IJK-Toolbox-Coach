@@ -419,8 +419,7 @@ gesprek:
   volgende: Volgende
   wijzig: Wijzig
   jouw_antwoord: "Jouw antwoord:"
-  klaar: Dat waren alle vragen. Klopt alles, dan geef ik je advies volgens de vaste spelregels van IJK.
-  afwijking: "Let op: bij {vraag} stelde ik ‘{voorstel}’ voor, jij koos ‘{gekozen}’. Klopt dat? Anders pas je het aan met Wijzig."
+  klaar: Dat waren alle vragen, bedankt. Op basis van je antwoorden geef ik je nu mijn advies, volgens de vaste spelregels van IJK.
   naar_gesprek: Terug naar het gesprek
   # Fase 1 als gesprek (wat wil je bereiken, vragen van de coach, tooladvies).
   # Eén alinea per regel.
