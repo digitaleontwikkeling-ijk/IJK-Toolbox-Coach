@@ -8,8 +8,8 @@ test("volledige wizard via Hermes: tooladvies, voorinvullen en uitleg", async ({
   await expect(page.locator(".tool-kaart")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Claude Code", level: 3 })).toBeVisible();
   await naarChecks(page, "Claude Code past, verder →");
-  await expect(page.getByLabel("Openbaar", { exact: true })).toBeChecked();
-  await expect(page.getByLabel("Eenmalig of om uit te proberen (experiment)", { exact: true })).toBeChecked();
+  await expect(page.getByLabel("Openbare informatie", { exact: true })).toBeChecked();
+  await expect(page.getByLabel("Experiment", { exact: true })).toBeChecked();
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.getByRole("heading", { name: "Direct aan de slag", level: 2 })).toBeVisible();
@@ -26,12 +26,12 @@ test("Hermes faalt: de wizard valt terug op handmatig invullen en blijft bruikba
   await page.locator(`label[for="tool-m365_copilot"]`).click();
   await naarChecks(page, "Microsoft 365 Copilot past, verder →");
   await expect(page.getByText("Voorgesteld door de coach")).toHaveCount(0);
-  await kies(page, "data", "Intern");
+  await kies(page, "data", "Interne informatie");
   await kies(page, "systemen", "Geen");
-  await kies(page, "gebruikers", "Collega's");
-  await kies(page, "autonomie", "Assisteren");
-  await kiesImpact(page, { beschikbaarheid: "Beperkt" });
-  await kies(page, "afhankelijkheid", "Regelmatig, voor mijn eigen werk (persoonlijke oplossing)");
+  await kies(page, "gebruikers", "Een paar collega's");
+  await kies(page, "autonomie", "Ondersteunen");
+  await kiesImpact(page, { beschikbaarheid: "Beperkte gevolgen" });
+  await kies(page, "afhankelijkheid", "Persoonlijk gebruik");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.getByRole("heading", { name: "Aan de slag met voorwaarden", level: 2 })).toBeVisible();
@@ -42,7 +42,7 @@ test("coach geeft ongeldige checks: niets wordt voorgeselecteerd, handmatig invu
   await naarStap3(page, "Een dashboard bouwen voor mijn team #ongeldige-checks");
   await naarChecks(page);
   await expect(page.getByRole("heading", { name: /Zes checks/ })).toBeVisible();
-  for (const naam of ["Openbaar", "Intern", "Persoonsgegevens", "Vertrouwelijk/gevoelig"]) {
+  for (const naam of ["Openbare informatie", "Interne informatie", "Persoonsgegevens", "Vertrouwelijke informatie"]) {
     await expect(page.getByLabel(naam, { exact: true })).not.toBeChecked();
   }
 });

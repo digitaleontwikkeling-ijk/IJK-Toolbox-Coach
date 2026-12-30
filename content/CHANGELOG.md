@@ -17,6 +17,22 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## regelset 0.9.5: vragen en antwoorden in fase 2 verbeterd (tekst van IJK)
+
+- Alle vragen, antwoorden en uitleg in fase 2 in de verwoording van IJK. Alleen teksten en namen zijn veranderd; de
+  ids, kleuren, beslisregels, toetsers en wanneer een vraag verschijnt (of automatisch wordt ingevuld) niet.
+  TODO: valideren door toetsers.
+- Nieuwe namen van checks: Gegevens (was Data), Zelfstandigheid (was Autonomie), Gevolgen (was Impact) en Gebruik en
+  beheer (was Afhankelijkheid). Systemen en Gebruikers blijven.
+- Antwoorden met een korte naam en een uitleg achter het "i"-knopje, bijvoorbeeld "Openbare informatie" (informatie
+  die iedereen mag bekijken). Bij Gevolgen heeft elk antwoord per deelvraag een eigen uitleg (`voorbeelden`, nu ook
+  zichtbaar in de wizard).
+- Privacy- en AI-vragen: kortere vragen met een voorbeeld als uitleg; die uitleg staat nu ook in het gesprek
+  (`gesprek.uitleg_bij`).
+- Aanvullende vragen heten nu "Laatste controle · Belangrijke aandachtspunten", met per vraag een titel (nieuw veld
+  `titel`): Accounts en wachtwoorden, Besluiten door AI, Toegang voor anderen, Beheer en verantwoordelijkheid. Bij
+  Accounts en wachtwoorden blijft de zin dat Copilot workflows op je eigen account niet meetellen.
 ## regelset 0.9.4: uitkomst "Eerst laten toetsen"
 
 - De oranje uitkomst heet nu "Eerst laten toetsen" (was "Eerst toetsen"), overal: adviescard, uitleg, toetsing,

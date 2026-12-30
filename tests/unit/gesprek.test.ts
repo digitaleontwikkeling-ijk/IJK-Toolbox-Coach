@@ -47,7 +47,7 @@ describe("gesprek", () => {
     expect(lijst[0]!.check?.nummer).toBe(1);
     expect(lijst[0]!.kop).toContain("Check 1 van 6");
     expect(lijst.at(-1)!.check).toBeNull();
-    expect(lijst.at(-1)!.kop).toMatch(/^Aanvullende vraag \d+$/);
+    expect(lijst.at(-1)!.kop).toMatch(/^Laatste controle \d+ · \S/);
   });
 
   it("een voorstel van de coach telt pas als het is bevestigd", () => {
@@ -122,7 +122,7 @@ describe("oefencoach in het gesprek", () => {
     const { MockCoachClient } = await import("@/coach/MockCoachClient");
     const lezen = content.regelset.checks.find((c) => c.id === "autonomie")!.antwoorden.find((a) => a.id === "lezen")!;
     const r = await new MockCoachClient(geladen).chat({
-      stap: 3, beschrijving: "", geschiedenis: [], vraag: "Wat bedoel je met lezen?",
+      stap: 3, beschrijving: "", geschiedenis: [], vraag: "Wat bedoel je met informatie ophalen?",
       onderwerp: onderwerpVanVeld(content.regelset, "autonomie"),
     });
     expect(r.antwoord).toContain(lezen.uitleg!);
@@ -150,7 +150,7 @@ describe("uitleg in het gesprek", () => {
       expect(b.uitleg ?? "", b.id).not.toMatch(/Je gaf aan|Daarom/);
       if (b.check && b.id !== b.check.id && !b.id.startsWith(`${b.check.id}-`) && b.uitleg) expect(toegestaan.has(b.id), b.id).toBe(true);
     }
-    expect(lijst.find((b) => b.id === "kwetsbare_groepen")?.uitleg).toBeUndefined();
+    expect(lijst.find((b) => b.id === "kwetsbare_groepen")?.uitleg).toContain("Denk bijvoorbeeld aan kinderen");
     expect(lijst.find((b) => b.id === "bijzondere_persoonsgegevens")?.uitleg).toContain("gezondheid");
   });
 });

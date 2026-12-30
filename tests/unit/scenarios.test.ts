@@ -70,7 +70,7 @@ describe("testscenario's hoofdstuk 7", () => {
     expect(u.dpia.klasse).toBe("waarschijnlijk");
     expect(u.aiActSignaal).toBe(false);
     expect(u.aiRisico.actief).toBe(false);
-    expect(u.motivatie).toBe("Persoonsgegevens (Data), Afdeling (Gebruikers) en Serieus (Impact – Beschikbaarheid).");
+    expect(u.motivatie).toBe("Persoonsgegevens (Gegevens), Mijn afdeling of team (Gebruikers) en Serieuze gevolgen (Gevolgen – Beschikbaarheid).");
   });
 
   it("5. HR-gegevens wekelijks automatisch in AFAS verwerken (HubBI, zonder AI) → oranje, beide toetsers, DPIA; geen AI-beoordeling (0.8, B3)", () => {
@@ -129,7 +129,7 @@ describe("testscenario's hoofdstuk 7", () => {
   it("9. Alles groen, behalve Vertrouwelijkheid = Groot → rood (geen alternatief: contact volgt; zonder persoonsgegevens geen DPIA, 0.8 B2)", () => {
     const u = evalueer(invoer({ checks: { impact: V("groot") } }), regelset);
     expect(u.kleur).toBe("rood");
-    expect(u.motivatie).toBe("Groot (Impact – Vertrouwelijkheid).");
+    expect(u.motivatie).toBe("Grote gevolgen (Gevolgen – Vertrouwelijkheid).");
     expect(u.alternatieven).toEqual([]);
     expect(u.contactNodig).toBe(true);
     expect(u.dpiaSignaal).toBe(false);

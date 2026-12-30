@@ -121,7 +121,7 @@ export function antwoordenOverzicht(regelset: Regelset, tools: ToolsConfig, a: O
   // ---------- Aanvullende vragen ----------
   const invoer = { checks: a.antwoorden.checks, rodeVlaggen: a.rodeVlaggen };
   groepen.push({
-    titel: "Aanvullende vragen",
+    titel: "Laatste controle",
     regels: regelset.rode_vlaggen.map((r) =>
       rodeVlagVanToepassing(r.id, invoer, regelset)
         ? { vraag: r.vraag, antwoord: jaNee(a.rodeVlaggen[r.id]), ...(v === null ? {} : { herkomst: "zelf" as const }) }

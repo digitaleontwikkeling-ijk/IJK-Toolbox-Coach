@@ -281,7 +281,7 @@ describe("feedback compliance officer (T01–T05)", () => {
       "tool.ai_gebruik": { voorstel: "ja", zekerheid: "middel" },
     });
     expect(lijst.map((a) => a.sleutel)).toEqual(["data", "impact.vertrouwelijkheid"]);
-    expect(lijst[0]).toMatchObject({ vraag: "Data", voorstel: "Persoonsgegevens", gekozen: "Intern" });
+    expect(lijst[0]).toMatchObject({ vraag: "Gegevens", voorstel: "Persoonsgegevens", gekozen: "Interne informatie" });
     // Meer risico dan voorgesteld is geen afwijking om te melden.
     expect(afwijkingen(content.regelset, { data: "persoonsgegevens" }, { data: { voorstel: "intern", zekerheid: "hoog" } })).toEqual([]);
   });

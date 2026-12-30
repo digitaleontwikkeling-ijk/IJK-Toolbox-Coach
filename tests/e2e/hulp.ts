@@ -61,7 +61,7 @@ export async function vinkAan(page: Page, veld: string, label: string) {
 /** Impact: per deelvraag (beschikbaarheid, integriteit, vertrouwelijkheid) een niveau. Niet genoemd = Nauwelijks. */
 export async function kiesImpact(page: Page, niveaus: Partial<Record<"beschikbaarheid" | "integriteit" | "vertrouwelijkheid", string>> = {}) {
   for (const d of ["beschikbaarheid", "integriteit", "vertrouwelijkheid"] as const) {
-    await kies(page, `impact-${d}`, niveaus[d] ?? "Nauwelijks");
+    await kies(page, `impact-${d}`, niveaus[d] ?? "Nauwelijks gevolgen");
   }
 }
 
@@ -81,14 +81,14 @@ export const RUSTIGE_VERDIEPING: Record<string, string> = {
   profilering: "Nee",
   geautomatiseerd_besluit: "Nee",
   significante_gevolgen: "Nee",
-  ai_invloed: "Nee",
-  ai_doorslaggevend: "Niet doorslaggevend: een mens beslist",
+  ai_invloed: "Nee: de AI heeft geen invloed op persoonlijke besluiten.",
+  ai_doorslaggevend: "Ondersteunend: de AI geeft informatie of advies, maar een mens beslist.",
   ai_domein: "Iets anders",
   ai_discriminatie: "Nee",
   ai_herziening: "Ja, altijd",
-  ai_transparantie: "Ja",
+  ai_transparantie: "Ja, iedereen wordt hierover geïnformeerd.",
   ai_toezicht: "Ja, structureel",
-  ai_uitlegbaarheid: "Goed uitlegbaar",
+  ai_uitlegbaarheid: "Goed: ik kan duidelijk uitleggen hoe de uitkomst tot stand komt.",
 };
 
 /**

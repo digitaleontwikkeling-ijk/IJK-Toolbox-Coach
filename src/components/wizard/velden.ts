@@ -76,7 +76,7 @@ export function alleVelden(content: Content, data: Data): { id: string; naam: st
   for (const { vlag: v, nummer } of zichtbareVlaggen(content, data)) {
     uit.push({
       id: v.id,
-      naam: content.teksten.aanvullende_vragen.vraag_label.replace("{nummer}", String(nummer)),
+      naam: content.teksten.aanvullende_vragen.vraag_label.replace("{nummer}", String(nummer)).replace("{titel}", v.titel ?? "").replace(/\. $/, ""),
       beantwoord: geldigExtraAntwoord(data.rodeVlaggen[v.id], true),
     });
   }
@@ -147,7 +147,8 @@ export function beurten(content: Content, data: Data): Beurt[] {
           kop: `${kopCheck(c)} – ${d.naam}`,
           vraag: d.vraag,
           uitleg: i === 0 ? c.vraag : undefined,
-          opties: c.antwoorden.map((a) => ({ id: a.id, label: a.label })),
+          // Per deelvraag de eigen uitleg bij elk antwoord (regelset 0.9.5).
+          opties: c.antwoorden.map((a) => ({ id: a.id, label: a.label, uitleg: d.voorbeelden[a.id] })),
           meerdere: false,
           gekozen: perDeel[d.id] ? [perDeel[d.id]!] : [],
           voorstel: coach(`${c.id}.${d.id}`),
@@ -207,8 +208,9 @@ export function beurten(content: Content, data: Data): Beurt[] {
     uit.push({
       id: v.id,
       check: null,
-      kop: t.gesprek.kop_aanvullend.replace("{nummer}", String(nummer)),
+      kop: t.gesprek.kop_aanvullend.replace("{nummer}", String(nummer)).replace("{titel}", v.titel ?? "").replace(/ · $/, ""),
       vraag: v.vraag,
+      uitleg: v.uitleg,
       intro: nummer === 1 ? t.aanvullende_vragen.intro : undefined,
       opties: [...JA_NEE, ONZEKER],
       meerdere: false,

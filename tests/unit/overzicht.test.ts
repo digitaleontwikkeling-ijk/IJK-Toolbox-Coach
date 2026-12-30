@@ -25,24 +25,24 @@ describe("overzicht alle vragen en antwoorden", () => {
       { checks: { data: "intern", systemen: "lezen" } },
       { data: { voorstel: "intern" }, systemen: { voorstel: "geen" } },
     ));
-    const data = regel(g, "Data", /Welke data gebruik je/);
-    expect(data.antwoord).toBe("Intern");
-    expect(data.antwoordKleuren).toEqual([{ label: "Intern", kleur: "groen" }]);
-    expect(regel(g, "Impact", /^Integriteit: /).antwoordKleuren?.[0]?.kleur).toBeDefined();
+    const data = regel(g, "Gegevens", /Met welke gegevens ga je werken/);
+    expect(data.antwoord).toBe("Interne informatie");
+    expect(data.antwoordKleuren).toEqual([{ label: "Interne informatie", kleur: "groen" }]);
+    expect(regel(g, "Gevolgen", /^Integriteit: /).antwoordKleuren?.[0]?.kleur).toBeDefined();
     expect(data.herkomst).toBe("voorstel");
-    const systemen = regel(g, "Systemen", /Welke systemen raak je/);
+    const systemen = regel(g, "Systemen", /Hoe gaat jouw oplossing gegevens/);
     expect(systemen.herkomst).toBe("aangepast");
     expect(systemen.toelichting).toContain("Geen");
-    expect(regel(g, "Gebruikers", /Wie gebruikt/).herkomst).toBe("zelf");
+    expect(regel(g, "Gebruikers", /Wie gaan jouw oplossing/).herkomst).toBe("zelf");
     // Impact per deelvraag, met de volledige vraag.
-    expect(regel(g, "Impact", /^Integriteit: /).vraag).toContain("Wat als de uitkomst fout is?");
+    expect(regel(g, "Gevolgen", /^Integriteit: /).vraag).toContain("verkeerde informatie of resultaten oplevert");
     // Fase 1: de verduidelijkende vraag en de tool (voorstel van de coach).
     expect(regel(g, "Fase 1", /Met welke gegevens/).antwoord).toBe("Alleen testdata");
     expect(regel(g, "Fase 1", /Welke tool past/).herkomst).toBe("voorstel");
   });
 
   it("vragen die niet gesteld zijn: afgeleid uit een ander antwoord, of niet van toepassing", () => {
-    // Autonomie = Beslissen (over mensen): sommige AI-vragen volgen daaruit; de aanvullende vraag over AI wordt gesteld.
+    // Autonomie = Besluiten nemen over mensen: sommige AI-vragen volgen daaruit; de aanvullende vraag over AI wordt gesteld.
     const g = antwoordenOverzicht(regelset, content.tools, advies(
       { checks: { autonomie: "beslissen" }, verdieping: { ai_gebruik: "ja" } },
       {},
@@ -52,12 +52,12 @@ describe("overzicht alle vragen en antwoorden", () => {
     expect(afgeleid.every((r) => r.toelichting)).toBe(true);
     // Zonder Beslissen wordt de aanvullende vraag over AI die over mensen beslist niet gesteld.
     const g2 = antwoordenOverzicht(regelset, content.tools, advies({ checks: { autonomie: "assisteren" } }, {}));
-    expect(regel(g2, "Aanvullende", /Beslist AI zelfstandig/).herkomst).toBe("niet_gesteld");
+    expect(regel(g2, "Laatste controle", /Neemt jouw AI-oplossing zelfstandig/).herkomst).toBe("niet_gesteld");
   });
 
   it("oudere adviezen zonder bewaarde voorstellen: geen herkomst bij de checks", () => {
     const g = antwoordenOverzicht(regelset, content.tools, advies({}, null));
-    expect(regel(g, "Data", /Welke data/).herkomst).toBeUndefined();
-    expect(regel(g, "Aanvullende", /eigen account/).herkomst).toBeUndefined();
+    expect(regel(g, "Gegevens", /Met welke gegevens/).herkomst).toBeUndefined();
+    expect(regel(g, "Laatste controle", /persoonlijke inloggegevens/).herkomst).toBeUndefined();
   });
 });

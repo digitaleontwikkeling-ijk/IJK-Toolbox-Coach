@@ -16,7 +16,7 @@ test("stap 3 toont Impact in drie deelvragen (zonder voorbeelden) en hulpteksten
   }
   // Geen voorbeelden bij de keuzes (keuze IJK: verwarrend, sluiten vaak niet aan op de use case).
   await expect(impact).not.toContainText("Een afdeling of klantproces ligt stil.");
-  await expect(impact).toContainText("De hoogste score telt.");
+  await expect(impact).toContainText("telt de hoogste score van deze drie vragen");
   await expect(page.locator("#veld-data")).toContainText("Een kopie van echte gegevens of een testomgeving met productiegegevens is géén testdata.");
   await expect(page.locator("#veld-autonomie")).toContainText("Beslist de tool, of beslis jij op basis van wat de tool aangeeft?");
   // "Wat moet je extra regelen?" hoort bij het advies, niet bij de vraag.
@@ -29,50 +29,50 @@ test("AI-risico: AI keurt zelfstandig facturen goed (scenario 11, regelset 0.8)"
   await login(page, "Testmedewerker Anna");
   await naarStap3(page, "AI keurt facturen zelfstandig goed voor betaling.");
   await naarChecks(page);
-  await kies(page, "data", "Intern");
+  await kies(page, "data", "Interne informatie");
   await kies(page, "systemen", "Geen");
-  await kies(page, "gebruikers", "Alleen ik");
-  await kies(page, "autonomie", "Handelen");
-  await kiesImpact(page, { integriteit: "Serieus" });
-  await kies(page, "afhankelijkheid", "Regelmatig, voor mijn eigen werk (persoonlijke oplossing)");
+  await kies(page, "gebruikers", "Alleen ikzelf");
+  await kies(page, "autonomie", "Acties uitvoeren");
+  await kiesImpact(page, { integriteit: "Serieuze gevolgen" });
+  await kies(page, "afhankelijkheid", "Persoonlijk gebruik");
   // AI Flows gebruikt AI: de vraag staat al op Ja (de medewerker bevestigt).
   await expect(page.locator("#veld-ai_gebruik")).toContainText("Voorgesteld op basis van de gekozen tool");
   await expect(page.locator("#veld-ai_gebruik").getByLabel("Ja", { exact: true })).toBeChecked();
   await expect(page.getByRole("group", { name: "Over de AI in je oplossing" })).toBeVisible();
   // Facturen, geen mensen: de vragen over betrokkenen verschijnen niet.
-  await kies(page, "ai_invloed", "Nee");
+  await kies(page, "ai_invloed", "Nee: de AI heeft geen invloed op persoonlijke besluiten.");
   await expect(page.locator("#veld-ai_domein")).toHaveCount(0);
-  await kies(page, "ai_uitlegbaarheid", "Beperkt uitlegbaar");
+  await kies(page, "ai_uitlegbaarheid", "Gedeeltelijk: ik kan dit voor een deel uitleggen.");
   await geenRodeVlaggen(page);
   await expect(page.locator(".voortgang")).toContainText("zijn beantwoord");
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Eerst laten toetsen", level: 2 })).toBeVisible();
   await expect(card).toContainText("AI: Beperkt risico");
-  await expect(card).toContainText("Uitlegbaarheid: Beperkt uitlegbaar (jouw antwoord)");
+  await expect(card).toContainText("Uitlegbaarheid: Gedeeltelijk: ik kan dit voor een deel uitleggen. (jouw antwoord)");
   await expect(card).toContainText("Privacy: niet van toepassing");
   // De toelichting en je antwoorden staan ingeklapt onder "Achtergrond".
-  await expect(card.getByRole("row", { name: /5\. Impact/ })).toHaveCount(0);
+  await expect(card.getByRole("row", { name: /5\. Gevolgen/ })).toHaveCount(0);
   await card.getByText(/^Achtergrond/).click();
-  await expect(card.getByRole("row", { name: /5\. Impact/ })).toContainText("Integriteit: Serieus");
+  await expect(card.getByRole("row", { name: /5\. Gevolgen/ })).toContainText("Integriteit: Serieuze gevolgen");
   // Op de adviescard onder "Let op": wat je extra moet regelen, alleen bij het gekozen antwoord, met wat je doet.
   await expect(card.getByRole("heading", { name: "Let op" })).toBeVisible();
-  await expect(card.locator(".let-op")).toContainText("Persoonlijke oplossing.");
+  await expect(card.locator(".let-op")).toContainText("Persoonlijk gebruik.");
   await expect(card.locator(".let-op")).toContainText("Wat je doet: Schrijf op hoe je oplossing werkt");
-  await expect(card).not.toContainText("Bedrijfsoplossing: + monitoring");
+  await expect(card).not.toContainText("Organisatiebreed gebruik: + monitoring");
 });
 
 test("rood zonder alternatief: status 'Contact volgt' (scenario 9)", async ({ page }) => {
   await login(page, "Testmedewerker Anna");
   await naarStap3(page, "Een prototype voor mezelf met testdata.");
   await naarChecks(page);
-  await kies(page, "data", "Openbaar");
-  await kiesImpact(page, { vertrouwelijkheid: "Groot" });
+  await kies(page, "data", "Openbare informatie");
+  await kiesImpact(page, { vertrouwelijkheid: "Grote gevolgen" });
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
   await expect(page.getByRole("heading", { name: "Niet op deze manier", level: 2 })).toBeVisible();
-  await expect(card).toContainText("Groot (Impact – Vertrouwelijkheid).");
+  await expect(card).toContainText("Grote gevolgen (Gevolgen – Vertrouwelijkheid).");
   await expect(card).toContainText("Status: Contact volgt.");
   await expect(card).toContainText("Team Digitale Ontwikkeling neemt contact met je op");
   await expect(card).toContainText("Wie kijkt mee?");
@@ -97,16 +97,16 @@ test("'i'-knopje bij een keuze toont de toelichting, kiest het antwoord niet, en
   await expect(info).toHaveAttribute("aria-expanded", "false");
   await info.click();
   await expect(info).toHaveAttribute("aria-expanded", "true");
-  await expect(data.locator(".keuze__uitleg")).toContainText("Persoonsgegevens: Naam, e-mailadres, personeelsnummer");
+  await expect(data.locator(".keuze__uitleg")).toContainText("Persoonsgegevens: Informatie over medewerkers, klanten of andere personen.");
   await expect(data.getByLabel("Persoonsgegevens", { exact: true })).not.toBeChecked();
 
   // Een ander knopje vervangt de toelichting; Escape sluit hem.
-  await data.getByRole("button", { name: "Uitleg bij Openbaar" }).click();
-  await expect(data.locator(".keuze__uitleg")).toContainText("Openbaar: Informatie die iedereen mag zien");
+  await data.getByRole("button", { name: "Uitleg bij Openbare informatie" }).click();
+  await expect(data.locator(".keuze__uitleg")).toContainText("Openbare informatie: Informatie die iedereen mag bekijken.");
   await page.keyboard.press("Escape");
   await expect(data.locator(".keuze__uitleg")).toBeHidden();
 
-  // Elke keuze bij de checks (behalve Impact, met voorbeelden) heeft een knopje.
+  // Elke keuze bij de checks heeft een knopje; bij Gevolgen per deelvraag (regelset 0.9.5).
   await expect(page.locator("#veld-autonomie").getByRole("button", { name: /^Uitleg bij/ })).toHaveCount(6);
-  await expect(page.locator("#veld-impact").getByRole("button", { name: /^Uitleg bij/ })).toHaveCount(0);
+  await expect(page.locator("#veld-impact").getByRole("button", { name: /^Uitleg bij/ })).toHaveCount(12);
 });

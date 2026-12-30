@@ -161,7 +161,7 @@ export function Stap3({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
                       </>
                     }
                     vraag={d.vraag}
-                    opties={c.antwoorden.map((a) => ({ id: a.id, label: a.label }))}
+                    opties={c.antwoorden.map((a) => ({ id: a.id, label: a.label, uitleg: d.voorbeelden[a.id] }))}
                     waarde={perDeel[d.id]}
                     onKies={(id) => zetCheck(c.id, { ...perDeel, [d.id]: id })}
                   />
@@ -223,7 +223,7 @@ export function Stap3({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
           <Keuze
             naam={v.id}
             fout={ontbrekend.has(v.id)}
-            legend={t.aanvullende_vragen.vraag_label.replace("{nummer}", String(nummer))}
+            legend={t.aanvullende_vragen.vraag_label.replace("{nummer}", String(nummer)).replace("{titel}", v.titel ?? "").replace(/\. $/, "")}
             vraag={v.vraag}
             toelichting={v.uitleg}
             opties={[...JA_NEE, { id: "onzeker", label: "Weet ik niet zeker" }]}

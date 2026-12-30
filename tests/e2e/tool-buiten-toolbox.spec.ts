@@ -27,12 +27,12 @@ test("andere tool: naam en link invullen, checks doorlopen → Eerst toetsen bij
   expect(r.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
 
   await naarChecks(page, "Notion past, verder →");
-  await kies(page, "data", "Openbaar");
+  await kies(page, "data", "Openbare informatie");
   await kies(page, "systemen", "Geen");
-  await kies(page, "gebruikers", "Alleen ik");
-  await kies(page, "autonomie", "Assisteren");
+  await kies(page, "gebruikers", "Alleen ikzelf");
+  await kies(page, "autonomie", "Ondersteunen");
   await kiesImpact(page);
-  await kies(page, "afhankelijkheid", "Eenmalig of om uit te proberen (experiment)");
+  await kies(page, "afhankelijkheid", "Experiment");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
 

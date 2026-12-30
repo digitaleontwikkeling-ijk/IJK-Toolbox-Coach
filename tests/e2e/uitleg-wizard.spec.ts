@@ -47,7 +47,7 @@ test("links naar de uitleg: inlogpagina, voet, chatvenster en bij 'Waarom deze k
 
   await naarStap3(page, "Een prototype voor mezelf met testdata.");
   await naarChecks(page);
-  await kies(page, "data", "Openbaar");
+  await kies(page, "data", "Openbare informatie");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   await expect(page.locator(".adviescard")).toContainText("Deze kleur is berekend met de vaste spelregels van IJK, niet door de AI agent.");
@@ -63,7 +63,7 @@ test("na het tooladvies volgt eerst uitleg over fase 2: werking, vragen en waaro
     await expect(page.getByRole("heading", { name: kop })).toBeVisible();
   }
   const uitleg = page.locator(".fase-uitleg");
-  await expect(uitleg).toContainText("Data: welke data gebruik je?");
+  await expect(uitleg).toContainText("Gegevens: met welke gegevens ga je werken?");
   await expect(uitleg).toContainText("Hoe zelfstandiger de oplossing werkt, hoe belangrijker menselijke controle is.");
   for (const u of ["Direct aan de slag", "Aan de slag met voorwaarden", "Eerst laten toetsen", "Niet op deze manier"]) await expect(uitleg).toContainText(u);
   await expect(page.getByRole("button", { name: "Bekijk het advies →" })).toHaveCount(0);

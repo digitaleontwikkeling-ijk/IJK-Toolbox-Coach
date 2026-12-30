@@ -15,12 +15,12 @@ test("zonder coach: alles handmatig invullen geeft een advies", async ({ page })
 
   await expect(page.getByText("De coach is nu niet beschikbaar")).toBeVisible();
   await expect(page.getByText("Voorgesteld door de coach")).toHaveCount(0);
-  await kies(page, "data", "Intern");
+  await kies(page, "data", "Interne informatie");
   await kies(page, "systemen", "Geen");
-  await kies(page, "gebruikers", "Collega's");
-  await kies(page, "autonomie", "Assisteren");
-  await kiesImpact(page, { beschikbaarheid: "Beperkt" });
-  await kies(page, "afhankelijkheid", "Regelmatig, voor mijn eigen werk (persoonlijke oplossing)");
+  await kies(page, "gebruikers", "Een paar collega's");
+  await kies(page, "autonomie", "Ondersteunen");
+  await kiesImpact(page, { beschikbaarheid: "Beperkte gevolgen" });
+  await kies(page, "afhankelijkheid", "Persoonlijk gebruik");
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
 
