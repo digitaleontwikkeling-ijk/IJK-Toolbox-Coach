@@ -9,7 +9,8 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   await naarStap3(page, "Ik wil een verzuimdashboard van mijn afdeling, met gegevens uit AFAS. Het is voor de afdeling.");
   // De mock-coach adviseert HubBI (AFAS); de medewerker kiest zelf Claude Code.
   await expect(page.getByRole("heading", { name: "HubBI", level: 3 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Wat mag je zelf doen?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Spelregels voor HubBI" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Wat kun je ermee?" })).toBeVisible();
   await page.getByRole("button", { name: "Zelf een tool kiezen" }).click();
   await page.locator(`label[for="tool-claude_code"]`).click();
   await naarChecks(page, "Claude Code past, verder →");

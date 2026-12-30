@@ -111,7 +111,7 @@ describe("schema vangt fouten in de content", () => {
 describe("beheer van de tools (tools 0.7)", () => {
   const beheer = (id: string) => content.tools.tools.find((t) => t.id === id)?.beheer;
   it("per tool wie het beheert en waar je een licentie of account aanvraagt", () => {
-    expect(content.tools.versie).toBe("0.18");
+    expect(content.tools.versie).toBe("0.19");
     expect(beheer("m365_copilot")).toMatchObject({ naam: "ICT Driessen Groep", email: "ict@driessengroep.nl" });
     expect(beheer("copilot_workflows")).toMatchObject({ naam: "ICT Driessen Groep", email: "ict@driessengroep.nl" });
     expect(beheer("hubbi")).toMatchObject({ naam: "HR tech (IJK)", email: "info@hubbi.nl" });
@@ -122,5 +122,20 @@ describe("beheer van de tools (tools 0.7)", () => {
     const azure = content.adviesregels.regels.filter((r) => r.tekst.includes("Azure OpenAI-voorkeursmodellen"));
     expect(azure.map((r) => r.tool)).toEqual(expect.arrayContaining(["ai_flows", "azure_openai"]));
     expect(systeemPrompt("tooladvies", content)).toContain("Azure OpenAI-voorkeursmodellen");
+  });
+});
+
+describe("toolkaart: elke tool heeft de gegevens voor de vaste opbouw (tools 0.19)", () => {
+  it("korte omschrijving, waarom, minder geschikt (begint met Voor/Om) en drie gevulde lijsten met spelregels", () => {
+    for (const t of content.tools.tools) {
+      expect(t.uitleg.kort, t.id).toBeTruthy();
+      expect(t.uitleg.waarom, t.id).toBeTruthy();
+      expect(t.uitleg.niet_geschikt_voor, t.id).toMatch(/^(Voor|Om) /);
+      const s = content.spelregels[t.id]!;
+      for (const lijst of [s.zelf_doen, s.eerst_toetsen, s.altijd]) expect(lijst.length, t.id).toBeGreaterThan(0);
+    }
+    expect(content.tools.tools.find((t) => t.id === "m365_copilot")!.uitleg.kort).toBe(
+      "Jouw AI-assistent voor het schrijven, samenvatten en verwerken van informatie binnen Microsoft 365.",
+    );
   });
 });

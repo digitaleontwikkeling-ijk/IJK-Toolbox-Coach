@@ -10,7 +10,7 @@ test("andere tool: naam en link invullen, checks doorlopen → Eerst toetsen bij
   await page.getByText("Een andere tool (nog niet in de IJK Toolbox)", { exact: true }).click();
   await expect(page.locator(".andere-tool")).toContainText("altijd ter toetsing");
   // Geen spelregels: die zijn er voor deze tool nog niet.
-  await expect(page.getByRole("heading", { name: "Wat mag je zelf doen?" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Wat kun je ermee?" })).toHaveCount(0);
 
   // Zonder naam kun je niet verder.
   await page.getByRole("button", { name: "Volgende →" }).click();

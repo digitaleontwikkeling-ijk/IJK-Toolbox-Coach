@@ -1,14 +1,20 @@
 "use client";
+/**
+ * De spelregels van een tool in drie kolommen (uit content/spelregels/<tool>.yaml): wat kun je ermee, wanneer moet je
+ * extra opletten, en de belangrijkste spelregels. Ontbreekt een lijst, dan staat dat er (geen verzonnen regels).
+ */
 import type { ContentDto } from "./client";
 
-export function Spelregels({ content, tool }: { content: ContentDto; tool: string }) {
+export function Spelregels({ content, tool, kopNiveau = 4 }: { content: ContentDto; tool: string; kopNiveau?: 4 | 5 }) {
   const regels = content.spelregels[tool];
-  if (!regels) return null;
+  const onbekend = content.teksten.tooladvies.spelregels_onbekend;
+  if (!regels) return <p className="hulptekst">{onbekend}</p>;
   const k = content.teksten.spelregels_kopjes;
+  const Kop = `h${kopNiveau}` as "h4" | "h5";
   const lijst = (titel: string, items: string[]) => (
     <div>
-      <h4>{titel}</h4>
-      <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>
+      <Kop>{titel}</Kop>
+      {items.length ? <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul> : <p className="hulptekst">{onbekend}</p>}
     </div>
   );
   return (

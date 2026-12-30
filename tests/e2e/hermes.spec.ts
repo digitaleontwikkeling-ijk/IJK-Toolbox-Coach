@@ -5,7 +5,7 @@ import { beantwoordFase1, geenRodeVlaggen, kies, kiesImpact, login, naarStap3, n
 test("volledige wizard via Hermes: tooladvies, voorinvullen en uitleg", async ({ page }) => {
   await login(page, "Testmedewerker Anna");
   await naarStap3(page, "Ik wil voor mezelf een prototype bouwen met testdata.");
-  await expect(page.getByText("Advies van de coach")).toBeVisible();
+  await expect(page.locator(".tool-kaart")).toBeVisible();
   await expect(page.getByRole("heading", { name: "Claude Code", level: 3 })).toBeVisible();
   await naarChecks(page, "Claude Code past, verder →");
   await expect(page.getByLabel("Openbaar", { exact: true })).toBeChecked();

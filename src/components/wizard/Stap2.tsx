@@ -8,6 +8,8 @@ import { ToolIcoon } from "../ToolIcoon";
 import { toolNaam } from "../client";
 import type { StapProps } from "./types";
 import { ervaringUit, ondersteuningVoor } from "@/domain/fase1";
+import type { ContentDto } from "../client";
+import type { WizardData } from "@/domain/wizard";
 
 interface Props extends StapProps {
   coachNietBeschikbaar: boolean;
@@ -26,7 +28,6 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
   const andere = advies?.andereTool ?? { naam: "", link: "" };
   const linkFout = buiten && !geldigeLink(andere.link);
   const ta = content.teksten.tooladvies;
-  const rolLabel = (id: string) => content.tools.tools.find((x) => x.id === id)?.rol ?? "";
   // Keuzehulp: de algemene adviesregels die nu gelden (beheerbaar).
   const keuzehulp = (content.adviesregelsActief ?? []).filter((r) => r.actief && r.tool === "algemeen" && (r.soort === "algemeen" || r.soort === "voorwaarde"));
 
@@ -54,71 +55,7 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
       )}
 
       {advies && !buiten && (
-        <div className="tool-kaart">
-          <p className="hulptekst" style={{ margin: 0 }}>
-            {advies.bron === "coach" ? (ikVorm ? g.tool_label : "Advies van de coach") : "Door jou gekozen"}
-          </p>
-          {advies.doel && (
-            <p className="tool-doel"><strong>{ta.doel_label}:</strong> {advies.doel.replace(/^Je wilt:\s*/i, "")}</p>
-          )}
-          <h3 className="tool-naam"><ToolIcoon content={content} tool={advies.tool} groot />{toolNaam(content, advies.tool)}</h3>
-          <p className="tool-rol">{rolLabel(advies.tool)}{advies.rol ? ` · ${advies.rol}` : ""}</p>
-          {(advies.redenen?.length ?? 0) > 0 ? (
-            <div className="tool-redenen">
-              <h4>{content.teksten.fase1.waarom_titel}</h4>
-              <ul>{advies.redenen!.map((r) => <li key={r}>{r}</li>)}</ul>
-            </div>
-          ) : (
-            advies.motivatie && <p>{advies.motivatie}</p>
-          )}
-          {advies.niet_geschikt_voor && (
-            <p><strong>{content.teksten.fase1.niet_geschikt}</strong> {advies.niet_geschikt_voor}</p>
-          )}
-          {(() => {
-            // Vraagt de tool meer ervaring dan je hebt? Dan alleen met begeleiding (verandert de kleur niet).
-            const o = ondersteuningVoor(content.tools, ervaringUit(content.tools, data.verduidelijking), advies.tool);
-            return o?.opmerking ? (
-              <p className="tool-begeleiding"><strong>{content.teksten.fase1.begeleiding_titel}:</strong> {o.opmerking}</p>
-            ) : null;
-          })()}
-          {/* Tooladvies is geen toestemming: dat bepalen de zes checks. */}
-          <p className="hulptekst tool-geen-toestemming">{content.teksten.fase1.geen_toestemming}</p>
-          {(advies.aanvullend?.length ?? 0) > 0 && (
-            <div className="tool-aanvullend">
-              <h4>{ta.aanvullend_titel}</h4>
-              <ul>
-                {advies.aanvullend!.map((a) => (
-                  <li key={a.tool}>
-                    <ToolIcoon content={content} tool={a.tool} /> <strong>{toolNaam(content, a.tool)}</strong> · {rolLabel(a.tool)}
-                    <br />
-                    {a.rol}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {(advies.alternatieven?.length ?? 0) > 0 && (
-            <details className="tool-alternatieven">
-              <summary>{ta.alternatieven_titel}</summary>
-              <ul>
-                {advies.alternatieven!.map((a) => (
-                  <li key={a.tool}><strong>{toolNaam(content, a.tool)}</strong>: {a.waarom_niet}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-          <p className="info tool-geen-goedkeuring">{ta.geen_goedkeuring}</p>
-          {(() => {
-            const b = content.tools.tools.find((x) => x.id === advies.tool)?.beheer;
-            return b ? (
-              <p className="hulptekst tool-beheer">
-                {content.teksten.beheer_tool.replace("{naam}", b.naam).replace("{email}", b.email)}
-                {b.licentie ? ` ${b.licentie}` : ""}
-              </p>
-            ) : null;
-          })()}
-          <Spelregels content={content} tool={advies.tool} />
-        </div>
+        <ToolKaart content={content} advies={advies} ervaring={ervaringUit(content.tools, data.verduidelijking)} />
       )}
 
       {advies && !kiesHandmatig && (
@@ -225,5 +162,93 @@ export function Stap2({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * De toolkaart: voor elke tool dezelfde opbouw; de inhoud komt uit de content (tools.yaml, spelregels) en het
+ * tooladvies van de coach. 1. naam, logo en korte omschrijving; 2. Waarom deze tool?; 3. Wanneer is deze tool minder
+ * geschikt?; 4. toetsing van het gebruik; 5. beheer en licenties; 6. Spelregels voor <tool>.
+ */
+export function ToolKaart({ content, advies, ervaring }: {
+  content: ContentDto;
+  advies: NonNullable<WizardData["tooladvies"]>;
+  ervaring: string | null;
+}) {
+  const ta = content.teksten.tooladvies;
+  const f1 = content.teksten.fase1;
+  const tool = content.tools.tools.find((x) => x.id === advies.tool);
+  const naam = toolNaam(content, advies.tool);
+  const rolLabel = (id: string) => content.tools.tools.find((x) => x.id === id)?.rol ?? "";
+  const redenen = advies.redenen?.length ? advies.redenen : advies.motivatie ? [advies.motivatie] : tool ? [tool.uitleg.waarom] : [];
+  const minderGeschikt = advies.niet_geschikt_voor || tool?.uitleg.niet_geschikt_voor;
+  const begeleiding = ondersteuningVoor(content.tools, ervaring, advies.tool)?.opmerking;
+  const b = tool?.beheer;
+  return (
+    <div className="tool-kaart">
+      {/* 1. Naam, logo en korte omschrijving */}
+      <h3 className="tool-naam"><ToolIcoon content={content} tool={advies.tool} groot />{naam}</h3>
+      <p className="tool-omschrijving">{tool?.uitleg.kort ?? tool?.rol}</p>
+      {(advies.aanvullend?.length ?? 0) > 0 && (
+        <div className="tool-aanvullend">
+          <h4>{ta.aanvullend_titel}</h4>
+          <ul>
+            {advies.aanvullend!.map((a) => (
+              <li key={a.tool}>
+                <ToolIcoon content={content} tool={a.tool} /> <strong>{toolNaam(content, a.tool)}</strong> · {rolLabel(a.tool)}
+                <br />
+                {a.rol}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* 2. Waarom deze tool? */}
+      {redenen.length > 0 && (
+        <section className="tool-sectie" aria-labelledby="tool-waarom">
+          <h4 id="tool-waarom">{f1.waarom_titel}</h4>
+          <ul>{redenen.map((r) => <li key={r}>{r}</li>)}</ul>
+          {(advies.alternatieven?.length ?? 0) > 0 && (
+            <details className="tool-alternatieven">
+              <summary>{ta.alternatieven_titel}</summary>
+              <ul>
+                {advies.alternatieven!.map((a) => (
+                  <li key={a.tool}><strong>{toolNaam(content, a.tool)}</strong>: {a.waarom_niet}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </section>
+      )}
+
+      {/* 3. Wanneer is deze tool minder geschikt? */}
+      {minderGeschikt && (
+        <section className="tool-sectie" aria-labelledby="tool-minder">
+          <h4 id="tool-minder">{f1.niet_geschikt}</h4>
+          <p>{minderGeschikt}</p>
+        </section>
+      )}
+
+      {/* 4. Toetsing van het gebruik: een tooladvies is nog geen toestemming. */}
+      {begeleiding && (
+        <p className="tool-begeleiding"><strong>{f1.begeleiding_titel}:</strong> {begeleiding}</p>
+      )}
+      <p className="info tool-toetsing">{ta.geen_goedkeuring}</p>
+
+      {/* 5. Beheer en licenties (ondergeschikt) */}
+      <p className="hulptekst tool-beheer">
+        {b
+          ? `${content.teksten.beheer_tool.replace("{naam}", b.naam).replace("{email}", b.email)}${b.licentie ? ` ${b.licentie}` : ""}`
+          : ta.beheer_onbekend}
+      </p>
+
+      {/* 6. Spelregels voor <tool> */}
+      <section className="tool-spelregels" aria-labelledby="tool-spelregels">
+        <h4 id="tool-spelregels">{ta.spelregels_titel.replace("{tool}", naam)}</h4>
+        <p>{ta.spelregels_intro}</p>
+        <Spelregels content={content} tool={advies.tool} kopNiveau={5} />
+      </section>
+    </div>
   );
 }
