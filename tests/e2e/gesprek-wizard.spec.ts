@@ -181,11 +181,11 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
 
   // Verder: de uitleg over fase 2 in het gesprek, daarna de eerste check.
   await actief(page).getByRole("button", { name: /past, verder →$/ }).click();
-  await expect(actief(page).getByRole("heading", { name: "Hoe gaat fase 2 in zijn werk?" })).toBeFocused();
+  await expect(actief(page).getByRole("heading", { name: "Hoe werkt fase 2?" })).toBeFocused();
   // De coach praat zelf: geen "de coach" in zijn beurt.
   await expect(actief(page)).not.toContainText(/de coach/i);
-  await expect(actief(page)).toContainText("Nu toetsen we je use case aan de compliance- en architectuurnormen van IJK.");
-  await expect(actief(page).getByRole("heading", { name: "Wat is verder goed om te weten?" })).toBeVisible();
+  await expect(actief(page)).toContainText("In deze fase kijken we of je jouw idee veilig en verantwoord kunt uitvoeren, volgens de richtlijnen van IJK.");
+  await expect(actief(page).getByRole("heading", { name: "Wat moet je verder weten?" })).toBeVisible();
   await actief(page).getByRole("button", { name: "Vervolg de vragen →" }).click();
   await expect(actief(page).locator("h2")).toContainText("Check 1 van 6");
   await expect(actief(page).locator("h2")).toBeFocused();

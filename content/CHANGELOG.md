@@ -15,6 +15,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: uitleg over fase 2 in het gesprek
+
+- Kop "Hoe werkt fase 2?" (was "Hoe gaat fase 2 in zijn werk?") en nieuwe teksten van IJK bij de intro, "Hoe werkt
+  het?", de vier adviezen en "Wat moet je verder weten?" (nu als opsomming). De namen van de uitkomsten (met kleur)
+  komen uit de regelset. Geen wijziging in de regels.
 ## teksten: nieuwe namen van de fases
 
 - "Fase 1 · Welke tool past bij mijn idee?" (was "Welke tool past?") en "Fase 2 · Kan en mag ik hiermee aan de slag?"

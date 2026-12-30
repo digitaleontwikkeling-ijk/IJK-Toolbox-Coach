@@ -72,7 +72,7 @@ function Fase2UitlegGesprek({ content }: { content: ContentDto }) {
       </ul>
 
       <h3>{t.verder_titel}</h3>
-      {t.verder.map((alinea) => <p key={alinea}>{alinea}</p>)}
+      <ul>{t.verder.map((alinea) => <li key={alinea}>{alinea}</li>)}</ul>
     </div>
   );
 }
