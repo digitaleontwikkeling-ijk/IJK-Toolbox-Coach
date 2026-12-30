@@ -26,6 +26,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## regelset 0.9.7 en teksten: "AI" in plaats van "de AI"
+
+- Overal "AI" in plaats van "de AI" (en "de AI agent"), bijvoorbeeld "We beperken de informatie die AI verwerkt". Samenstellingen
+  (de AI-coach), de rol (de AI governance & compliance officer), de AI Act en de AI Flows-add-on blijven. Alleen tekst.
 ## teksten: "Hoe werkt de IJK Toolbox Coach?" (tekst van IJK)
 
 - Nieuwe titel, intro, stappen bij "Wie doet wat?", redenen, privacy en "Wat als de AI-coach niet beschikbaar is?".

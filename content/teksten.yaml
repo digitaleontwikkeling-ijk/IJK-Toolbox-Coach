@@ -290,7 +290,7 @@ fase2_uitleg:
   hoe:
     - De coach (een AI agent) vult de checks alvast in op basis van je use case.
     - Jij controleert de antwoorden en past ze aan waar nodig.
-    - Je advies volgt uit de vaste spelregels van IJK, niet uit de AI agent.
+    - Je advies volgt uit de vaste spelregels van IJK, niet uit AI.
   vragen_titel: Welke vragen krijg je, en waarom?
   vragen_intro: "Zes checks, elk over een ander soort risico:"
   # Per check-id: waarom we dit vragen.
@@ -417,8 +417,8 @@ contact_opnieuw:
 verdieping:
   privacy_intro: Je gebruikt persoonsgegevens. Daarom een paar extra vragen over wat de oplossing ermee doet.
   privacy_intro_onzeker: Je weet niet zeker of je persoonsgegevens gebruikt. Voor de zekerheid gaan we uit van wel.
-  ai_titel: Over de AI in je oplossing
-  ai_intro: Je oplossing gebruikt AI. Daarom een paar vragen over wat de AI doet.
+  ai_titel: Over AI in je oplossing
+  ai_intro: Je oplossing gebruikt AI. Daarom een paar vragen over wat AI doet.
   ai_intro_onzeker: Je weet niet zeker of je oplossing AI gebruikt. Voor de zekerheid gaan we uit van wel.
   tool_voorstel: Voorgesteld op basis van de gekozen tool
   voortgang: "Nog {aantal} van {totaal} vragen te beantwoorden."
@@ -542,13 +542,13 @@ ai:
   titel: AI
   niet_nodig: Je oplossing gebruikt geen AI, dus een AI-risicobeoordeling is niet nodig.
   per_klasse:
-    laag: Het risico van de AI is laag.
-    beperkt: Het risico van de AI is beperkt. Regel wat hieronder staat.
+    laag: Het risico van AI is laag.
+    beperkt: Het risico van AI is beperkt. Regel wat hieronder staat.
     hoog: >-
-      Het risico van de AI is hoog. De AI governance & compliance officer bepaalt in welke klasse van de AI Act (de
+      Het risico van AI is hoog. De AI governance & compliance officer bepaalt in welke klasse van de AI Act (de
       Europese wet voor AI) je toepassing valt.
   redenen_titel: "Dit gaf de doorslag:"
-  feiten_titel: "Wat we weten over de AI:"
+  feiten_titel: "Wat we weten over AI:"
 
 techniek:
   titel: Techniek en beheer
@@ -640,9 +640,9 @@ achtergrond:
     ai_gebruik: Gebruik van AI
     profilering: Beoordelen of vergelijken van personen
     geautomatiseerd_besluit: Zelfstandige besluiten over mensen
-    ai_invloed: Invloed van de AI op mensen
-    ai_doorslaggevend: Invloed van de AI op de beslissing
-    ai_domein: Waarvoor de AI wordt gebruikt
+    ai_invloed: Invloed van AI op mensen
+    ai_doorslaggevend: Invloed van AI op de beslissing
+    ai_domein: Waarvoor AI wordt gebruikt
     ai_discriminatie: Ongelijke behandeling of uitsluiting
     ai_herziening: Controle door een mens
     ai_transparantie: Informeren over AI
@@ -685,17 +685,17 @@ achtergrond:
       nee: Je gebruikt geen AI.
       weet_niet: Je weet niet zeker of je oplossing AI gebruikt. Daarom gaan we uit van wel.
     ai_invloed:
-      nee: De AI heeft geen invloed op persoonlijke besluiten.
-      indirect: De AI geeft adviezen of signalen die bij besluiten over mensen worden gebruikt.
-      direct: De AI neemt zelf besluiten over mensen of bepaalt de uitkomst in belangrijke mate.
+      nee: AI heeft geen invloed op persoonlijke besluiten.
+      indirect: AI geeft adviezen of signalen die bij besluiten over mensen worden gebruikt.
+      direct: AI neemt zelf besluiten over mensen of bepaalt de uitkomst in belangrijke mate.
     ai_doorslaggevend:
-      nee: Een mens beslist; de AI geeft informatie of advies.
-      mede: Het advies van de AI weegt mee in de beslissing.
-      doorslaggevend: De AI heeft een doorslaggevende invloed op de beslissing.
+      nee: Een mens beslist; AI geeft informatie of advies.
+      mede: Het advies van AI weegt mee in de beslissing.
+      doorslaggevend: AI heeft een doorslaggevende invloed op de beslissing.
     ai_discriminatie:
-      nee: De AI leidt volgens jouw inschatting niet tot ongelijke behandeling of uitsluiting.
-      mogelijk: De AI kan mogelijk leiden tot ongelijke behandeling of uitsluiting.
-      ja: De AI kan leiden tot ongelijke behandeling of uitsluiting.
+      nee: AI leidt volgens jouw inschatting niet tot ongelijke behandeling of uitsluiting.
+      mogelijk: AI kan mogelijk leiden tot ongelijke behandeling of uitsluiting.
+      ja: AI kan leiden tot ongelijke behandeling of uitsluiting.
     ai_herziening:
       altijd: Mensen kunnen een beslissing waarbij AI is gebruikt altijd door een mens laten controleren.
       beperkt: Mensen kunnen een beslissing waarbij AI is gebruikt niet in alle gevallen door een mens laten controleren.
@@ -707,15 +707,15 @@ achtergrond:
       nee: De betrokken personen weten niet dat er AI wordt gebruikt.
       onzeker: Je weet niet zeker of de betrokken personen weten dat er AI wordt gebruikt.
     ai_toezicht:
-      structureel: Iemand controleert de uitkomsten van de AI structureel.
-      incidenteel: Iemand controleert de uitkomsten van de AI af en toe.
-      nee: Niemand controleert de uitkomsten van de AI regelmatig.
-      onzeker: Je weet niet zeker of iemand de uitkomsten van de AI regelmatig controleert.
+      structureel: Iemand controleert de uitkomsten van AI structureel.
+      incidenteel: Iemand controleert de uitkomsten van AI af en toe.
+      nee: Niemand controleert de uitkomsten van AI regelmatig.
+      onzeker: Je weet niet zeker of iemand de uitkomsten van AI regelmatig controleert.
     ai_uitlegbaarheid:
-      goed: De uitkomsten van de AI zijn volgens jouw inschatting goed uitlegbaar.
-      beperkt: De uitkomsten van de AI zijn volgens jouw inschatting gedeeltelijk uitlegbaar.
-      niet: De uitkomsten van de AI zijn volgens jouw inschatting niet uitlegbaar.
-      onbekend: Je weet niet zeker of de uitkomsten van de AI uitlegbaar zijn.
+      goed: De uitkomsten van AI zijn volgens jouw inschatting goed uitlegbaar.
+      beperkt: De uitkomsten van AI zijn volgens jouw inschatting gedeeltelijk uitlegbaar.
+      niet: De uitkomsten van AI zijn volgens jouw inschatting niet uitlegbaar.
+      onbekend: Je weet niet zeker of de uitkomsten van AI uitlegbaar zijn.
 
 disclaimer: >-
   Dit is een eerste risico-indicatie, geen definitief juridisch of compliance-oordeel. Laat het waar nodig controleren
@@ -744,7 +744,7 @@ hoe_werkt_het:
   intro:
     - >-
       De IJK Toolbox Coach gebruikt AI om met je mee te denken en je te helpen bij het uitwerken en beoordelen van
-      jouw idee. De AI bepaalt niet wat wel of niet is toegestaan. Dat gebeurt op basis van de vaste spelregels van IJK
+      jouw idee. AI bepaalt niet wat wel of niet is toegestaan. Dat gebeurt op basis van de vaste spelregels van IJK
       en, waar nodig, een beoordeling door de verantwoordelijke toetsers.
     - "Zo zorgen we ervoor dat de beoordeling transparant en consistent is: dezelfde antwoorden leiden tot hetzelfde advies."
   wie_titel: Wie doet wat?
@@ -770,7 +770,7 @@ hoe_werkt_het:
     - onderdeel: De volgende stap zetten
       wie: Jij
       hoe: Jij bepaalt wanneer je verdergaat. Pas wanneer je zelf op de betreffende knop klikt, wordt bijvoorbeeld een account aangevraagd of je aanvraag doorgestuurd naar de toetsers.
-  waarom_titel: Waarom bepaalt de AI niet zelf het advies?
+  waarom_titel: Waarom bepaalt AI niet zelf het advies?
   waarom_intro: "Daar zijn drie belangrijke redenen voor:"
   # Tekst vóór de eerste dubbele punt wordt vet getoond.
   waarom:
@@ -778,10 +778,10 @@ hoe_werkt_het:
     - "Consistent: dezelfde antwoorden leiden altijd tot dezelfde uitkomst. Bij een AI-model is dat niet vanzelfsprekend."
     - "Controleerbaar: Team Digitale Ontwikkeling en de AI governance & compliance officer beheren de spelregels en kunnen deze waar nodig aanpassen."
   privacy_titel: Welke informatie krijgt de AI-coach?
-  privacy_intro: We beperken de informatie die de AI verwerkt tot wat nodig is om je te helpen.
+  privacy_intro: We beperken de informatie die AI verwerkt tot wat nodig is om je te helpen.
   privacy:
     - "Alleen relevante informatie: zoals de beschrijving van je idee en je antwoorden."
-    - "Geen directe identificatie: je naam en e-mailadres worden niet meegestuurd. De AI herkent je alleen via een willekeurige code."
+    - "Geen directe identificatie: je naam en e-mailadres worden niet meegestuurd. AI herkent je alleen via een willekeurige code."
     - "Persoonsgegevens worden zoveel mogelijk verwijderd: e-mailadressen, telefoonnummers en rekeningnummers worden vooraf uit je tekst gefilterd. Vermijd daarom ook zelf het invoeren van persoonsgegevens."
     - "Geen opslag van het gesprek in het adviesregister: het gesprek wordt niet opgenomen in het adviesregister en na afronding verwijderd."
   zonder_ai_titel: Wat als de AI-coach niet beschikbaar is?
@@ -789,4 +789,4 @@ hoe_werkt_het:
     - Dan kun je de vragen gewoon zelf beantwoorden en de checks doorlopen.
     - De beoordeling blijft hetzelfde, omdat het advies altijd wordt bepaald door de vaste spelregels van IJK, ongeacht of je daarbij hulp krijgt van AI.
   demo_melding: In deze demo werkt de coach nog zonder AI. Je krijgt daarom eenvoudige voorbeeldantwoorden.
-  kleur_hint: Deze kleur is berekend met de vaste spelregels van IJK, niet door de AI agent.
+  kleur_hint: Deze kleur is berekend met de vaste spelregels van IJK, niet door AI.

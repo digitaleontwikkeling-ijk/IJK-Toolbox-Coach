@@ -66,7 +66,7 @@ test("compliance officer keurt goed met voorwaarden", async ({ page }) => {
   await expect(kaart).toContainText("De uitkomst is ‘Eerst laten toetsen’ (oranje). Dat komt door het volgende:");
   await expect(kaart.getByRole("heading", { name: "Aandachtspunten voor de toetsing", level: 3 })).toBeVisible();
   await expect(kaart.getByRole("heading", { name: /^Privacy:/, level: 4 })).toBeVisible();
-  await expect(kaart).not.toContainText("niet door de AI agent");
+  await expect(kaart).not.toContainText("niet door AI");
   await expect(kaart).not.toContainText("eerste risico-indicatie");
   await expect(kaart).toContainText("Mensen in een kwetsbare positie: Ja (antwoord van de medewerker)");
   await expect(kaart).not.toContainText("jouw antwoord");

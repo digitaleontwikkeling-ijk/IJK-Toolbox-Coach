@@ -203,7 +203,7 @@ const REGELS: Record<GegevenId, Regel> = {
       if (heeftEen(c.autonomie, "beslissen")) return uitAutonomie(c, "doorslaggevend", ["beslissen"]);
       // "Ja, direct" is gedefinieerd als: de uitkomst beslist of weegt zwaar mee.
       if (c.waarde("ai_invloed") === "direct") {
-        return { waarde: "doorslaggevend", bron: "verdieping.ai_invloed", toelichting: "afgeleid uit: de AI raakt mensen direct" };
+        return { waarde: "doorslaggevend", bron: "verdieping.ai_invloed", toelichting: "afgeleid uit: AI raakt mensen direct" };
       }
       return null;
     },
