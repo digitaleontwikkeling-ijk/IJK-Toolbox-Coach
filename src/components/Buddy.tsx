@@ -1,6 +1,6 @@
 /**
  * Buddy, de mascotte van de IJK Toolbox Coach. Klein (rond hoofdje) naast "Coach" bij de berichten van de coach;
- * groot bij de welkomsttekst en op "Hoe werkt de coach?". Naast de naam "Coach" is het plaatje versiering (alt="").
+ * groot bij de welkomsttekst en op "Hoe werkt de IJK Toolbox Coach?". Naast de naam "Coach" is het plaatje versiering (alt="").
  */
 /* eslint-disable @next/next/no-img-element -- statische afbeeldingen; werken ook in de statische demo */
 import buddy from "@/assets/buddy.webp";

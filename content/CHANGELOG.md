@@ -27,6 +27,10 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: link "Hoe werkt de IJK Toolbox Coach?"
+
+- De links naar de uitlegpagina (voet, chat, welkom) heten nu zoals de pagina.
 ## regelset 0.9.7 en teksten: "AI" in plaats van "de AI"
 
 - Overal "AI" in plaats van "de AI" (en "de AI agent"), bijvoorbeeld "We beperken de informatie die AI verwerkt". Samenstellingen

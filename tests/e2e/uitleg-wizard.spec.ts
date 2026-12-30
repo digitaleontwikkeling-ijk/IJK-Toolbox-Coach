@@ -1,4 +1,4 @@
-/** De uitlegpagina "Hoe werkt de coach?" en de verwijzingen ernaar. */
+/** De uitlegpagina "Hoe werkt de IJK Toolbox Coach?" en de verwijzingen ernaar. */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { geenRodeVlaggen, kies, login, naarStap3, naarChecks } from "./hulp";
@@ -37,12 +37,12 @@ test("welkomsttekst ook bovenaan een nieuw idee (wie al is ingelogd, ziet de inl
 
 test("links naar de uitleg: inlogpagina, voet, chatvenster en bij 'Waarom deze kleur?'", async ({ page }) => {
   await page.goto("/login");
-  await expect(page.getByRole("main").getByRole("link", { name: "Hoe werkt de coach?" })).toHaveAttribute("href", "/hoe-werkt-het");
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Hoe werkt de coach?" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: "Hoe werkt de IJK Toolbox Coach?" })).toHaveAttribute("href", "/hoe-werkt-het");
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Hoe werkt de IJK Toolbox Coach?" })).toBeVisible();
 
   // Chris: andere tests verwachten dat Bram geen adviezen heeft (gedeelde testdatabase).
   await login(page, "Testmedewerker Chris");
-  const chatLink = page.locator(".chat").getByRole("link", { name: /Hoe werkt de coach\?/ });
+  const chatLink = page.locator(".chat").getByRole("link", { name: /Hoe werkt de IJK Toolbox Coach\?/ });
   await expect(chatLink).toHaveAttribute("target", "_blank");
 
   await naarStap3(page, "Een prototype voor mezelf met testdata.");
@@ -51,7 +51,7 @@ test("links naar de uitleg: inlogpagina, voet, chatvenster en bij 'Waarom deze k
   await geenRodeVlaggen(page);
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   // De link naar de uitleg staat in de voet van elke pagina.
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Hoe werkt de coach?" })).toBeVisible();
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Hoe werkt de IJK Toolbox Coach?" })).toBeVisible();
 });
 
 test("na het tooladvies volgt eerst uitleg over fase 2: werking, vragen en waarom, en wat er daarna gebeurt", async ({ page }) => {
