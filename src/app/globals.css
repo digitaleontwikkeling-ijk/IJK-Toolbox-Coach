@@ -225,15 +225,20 @@ fieldset.keuze legend + * { clear: both; }
 /* ---------- Tooladvies en spelregels ---------- */
 .tool-kaart { border: 2px solid var(--blad); border-radius: var(--radius); padding: 1.25rem 1.5rem; }
 .tool-kaart h3 { font-size: 1.3rem; margin-bottom: 0.25rem; }
-.tool-rol { margin-top: 0; color: var(--tekst-zacht, #4a5560); font-weight: 600; }
-.tool-doel { margin-top: 0.25rem; }
+.tool-omschrijving { margin-top: 0; color: var(--tekst-zacht); font-weight: 600; }
+.tool-sectie { margin-top: 1.25rem; }
+.tool-sectie h4, .tool-spelregels > h4 { margin-bottom: 0.4rem; }
+.tool-sectie ul { padding-left: 1.25rem; }
+.tool-toetsing { margin: 1.25rem 0 0.75rem; }
+.tool-spelregels { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rand); }
+.tool-spelregels > p { margin-bottom: 0; }
 .tool-aanvullend ul, .keuzehulp { padding-left: 1.25rem; }
 .tool-aanvullend li { margin-bottom: 0.5rem; }
 .tool-aanvullend li img { vertical-align: middle; }
 .tool-alternatieven { margin: 0.75rem 0; }
 .witruimte { white-space: pre-line; }
 .spelregels { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin-top: 1.25rem; }
-.spelregels h4 { margin: 0 0 0.5rem; font-size: 0.95rem; }
+.spelregels h4, .spelregels h5 { margin: 0 0 0.5rem; font-size: 0.95rem; }
 .spelregels ul { margin: 0; padding-left: 1.1rem; }
 
 /* ---------- Adviescard ---------- */

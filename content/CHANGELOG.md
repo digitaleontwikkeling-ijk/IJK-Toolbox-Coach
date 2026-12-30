@@ -11,6 +11,19 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.19 en teksten: één vaste opbouw voor de toolkaart
+
+- Elke toolkaart (alle tools) heeft dezelfde opbouw: 1. naam, logo en korte omschrijving; 2. Waarom deze tool?;
+  3. Wanneer is deze tool minder geschikt?; 4. de melding dat je in de volgende stap ontdekt of en onder welke
+  voorwaarden je de tool mag gebruiken; 5. beheer en licenties (ondergeschikt; zonder beheer: "nog niet
+  vastgesteld"); 6. Spelregels voor <tool> met drie kolommen: Wat kun je ermee?, Wanneer moet je extra opletten? en
+  Wat zijn de belangrijkste spelregels? (uit `spelregels/*.yaml`; een lege lijst staat er als "nog geen spelregels").
+- Weg: "Dit adviseer ik" met "Wat je wilt bereiken", de reden over hoe vaak en door wie, en "Dit is nog geen
+  toestemming …".
+- tools 0.19: per tool `uitleg.kort` (korte omschrijving); "minder geschikt" begint met "Voor …" of "Om …";
+  Microsoft 365 Copilot: nieuwe tekst bij minder geschikt en bij de licentie, en de spelregels in de verwoording van
+  IJK. De kopjes van de spelregels zijn ook in het beheerscherm de nieuwe. Geen wijziging in de regels of checks.
 ## tools 0.18: antwoorden bij gebruik en ervaring anders verwoord
 
 - Gebruik: "door" in plaats van "voor" (bijvoorbeeld "Regelmatig, door mijn team"), passend bij de vraag "Hoe vaak en

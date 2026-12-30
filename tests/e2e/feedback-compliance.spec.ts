@@ -33,5 +33,5 @@ test("'Iets anders' zonder eigen antwoord: een melding die zegt wat je moet doen
 
   // Tooladvies: mogelijk passend, geen toestemming.
   await beantwoordFase1(page);
-  await expect(page.locator(".tool-geen-toestemming")).toContainText("Dat is nog geen toestemming; de zes checks bepalen wat je ermee mag doen.");
+  await expect(page.locator(".tool-toetsing")).toContainText("Of je deze tool voor jouw idee mag gebruiken en welke voorwaarden daarbij gelden, ontdek je in de volgende stap.");
 });

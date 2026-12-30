@@ -1,20 +1,21 @@
-# Letterlijk uit de presentatie "Verantwoord innoveren en ontwikkelen met de IJK Toolbox coach" (nov. 2026).
+# Uit de presentatie "Verantwoord innoveren en ontwikkelen met de IJK Toolbox coach" (nov. 2026); verwoording
+# bijgewerkt door IJK (tools 0.19).
 tool: m365_copilot
 zelf_doen:
-  - Teksten opstellen, herschrijven of samenvatten
+  - Teksten schrijven, verbeteren en samenvatten
   - E-mails en Teams-gesprekken samenvatten
-  - Conceptantwoorden laten maken
-  - Vergaderingen samenvatten en actiepunten opstellen
-  - Informatie zoeken in je eigen IJK-omgeving
+  - Ideeën uitwerken en concepten opstellen
+  - Vergaderingen samenvatten en actiepunten verzamelen
+  - Informatie zoeken binnen je IJK-werkomgeving
 eerst_toetsen:
-  - De uitkomst wordt gebruikt voor besluiten over personen
-  - Je bouwt of deelt een Copilot-agent met anderen
-  - Copilot wordt gekoppeld aan externe bronnen
-  - Output gaat zonder controle naar klanten
-  - Bijzondere persoonsgegevens worden verwerkt
+  - Als je de uitkomsten gebruikt voor besluiten over personen
+  - Als je een Copilot-agent bouwt of deelt met anderen
+  - Als je Copilot koppelt aan externe gegevensbronnen
+  - Als informatie automatisch naar klanten of anderen wordt verstuurd
+  - Als je bijzondere persoonsgegevens verwerkt
 altijd:
-  - Controleer de uitkomst voordat je hem gebruikt
+  - Controleer altijd de uitkomsten voordat je ze gebruikt
   - Je blijft zelf verantwoordelijk voor het resultaat
-  - Werk alleen met je IJK-account
-  - "Houd bestandsrechten op orde (Copilot ziet wat jij mag zien)"
+  - Gebruik Copilot uitsluitend met je IJK-account
+  - Controleer met wie je bestanden en informatie deelt
   - Meld onjuiste of ongewenste uitkomsten

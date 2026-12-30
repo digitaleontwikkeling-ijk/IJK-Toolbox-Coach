@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.18"
+versie: "0.19"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -14,6 +14,8 @@ versie: "0.18"
 # zonder AI (flow editor binnen HubBI), dus daar niet.
 # beheer: wie de tool beheert en waar je een licentie of account aanvraagt. Bij "Account aanvragen" gaat de
 # aanvraag per e-mail naar dit adres. licentienaam: hoe de licentie heet in de aanvraagmail ({licentie}).
+# uitleg (op de toolkaart, voor de medewerker): kort = korte omschrijving onder de naam; waarom = waar de tool voor
+# bedoeld is; niet_geschikt_voor = "Wanneer is deze tool minder geschikt?" (begint met "Voor …" of "Om …").
 tools:
   - id: m365_copilot
     naam: Microsoft 365 Copilot
@@ -21,8 +23,9 @@ tools:
     rol: Assistent voor de medewerker
     # Voor de medewerker (tools 0.12). TODO: valideren door Team DO
     uitleg:
+      kort: "Jouw AI-assistent voor het schrijven, samenvatten en verwerken van informatie binnen Microsoft 365."
       waarom: "Microsoft 365 Copilot helpt je bij je eigen dagelijkse werk, zoals mails samenvatten, teksten schrijven en vergaderingen samenvatten in Outlook, Word en Teams."
-      niet_geschikt_voor: "Werk dat vanzelf en steeds opnieuw moet lopen, of werk met gegevens uit AFAS."
+      niet_geschikt_voor: "Voor processen die volledig automatisch moeten verlopen of waarbij rechtstreeks gegevens uit AFAS moeten worden verwerkt."
     spelregels: spelregels/m365_copilot.yaml
     ai: true
     icoon: iconen/m365_copilot.png
@@ -30,15 +33,16 @@ tools:
       naam: ICT Driessen Groep
       email: ict@driessengroep.nl
       licentienaam: Copilot for MS365 licentie
-      licentie: De uitgebreide licentie Copilot for Microsoft 365. Daarmee heb je ook Copilot workflows.
+      licentie: Voor de uitgebreide Copilot-functionaliteiten heb je een Microsoft 365 Copilot-licentie nodig.
   - id: copilot_workflows
     naam: Copilot workflows
     categorie: automatiseren
     rol: Automatiseringsplatform binnen Microsoft 365
     # Voor de medewerker (tools 0.12). TODO: valideren door Team DO
     uitleg:
+      kort: "Automatiseert terugkerend werk binnen Microsoft 365, zoals meldingen, herinneringen en overzichten."
       waarom: "Met Copilot workflows automatiseer je terugkerend werk binnen Microsoft 365, zoals meldingen en herinneringen in Outlook, Teams en SharePoint."
-      niet_geschikt_voor: "Koppelingen met systemen buiten Microsoft 365, zoals AFAS."
+      niet_geschikt_voor: "Voor koppelingen met systemen buiten Microsoft 365, zoals AFAS."
     spelregels: spelregels/copilot_workflows.yaml
     icoon: iconen/copilot_workflows.png
     beheer:
@@ -52,8 +56,9 @@ tools:
     rol: Automatiseringsplatform voor bedrijfsprocessen
     # Voor de medewerker (tools 0.12). TODO: valideren door Team DO
     uitleg:
+      kort: "Het platform van IJK om bedrijfsprocessen te automatiseren, vooral in en rond AFAS en andere bedrijfssystemen."
       waarom: "HubBI is het platform van IJK om bedrijfsprocessen te automatiseren, vooral processen in en rond AFAS en andere bedrijfssystemen."
-      niet_geschikt_voor: "Automatisering die alleen binnen Microsoft 365 speelt; daarvoor ligt Copilot workflows meer voor de hand."
+      niet_geschikt_voor: "Voor automatisering die alleen binnen Microsoft 365 speelt; daarvoor ligt Copilot workflows meer voor de hand."
     spelregels: spelregels/hubbi.yaml
     icoon: iconen/hubbi.png
     beheer:
@@ -66,8 +71,9 @@ tools:
     rol: Flow editor binnen HubBI
     # Voor de medewerker (tools 0.12). TODO: valideren door Team DO
     uitleg:
+      kort: "De flow editor binnen HubBI waarmee je een proces stap voor stap opbouwt, met of zonder AI."
       waarom: "AI Flows is de flow editor binnen HubBI. Daarmee bouw je een proces stap voor stap op, met of zonder AI."
-      niet_geschikt_voor: "Gebruik los van HubBI: AI Flows is een onderdeel van HubBI."
+      niet_geschikt_voor: "Voor gebruik los van HubBI: AI Flows is een onderdeel van HubBI."
     spelregels: spelregels/ai_flows.yaml
     icoon: iconen/ai_flows.png
     beheer:
@@ -81,8 +87,9 @@ tools:
     rol: Ontwikkeltool
     # Voor de medewerker (tools 0.12). TODO: valideren door Team DO
     uitleg:
+      kort: "Ontwikkeltool om zelf maatwerk te bouwen, zoals een app, tool of dashboard."
       waarom: "Met Claude Code bouw je zelf maatwerk, zoals een app, tool of dashboard, als een standaardoplossing niet volstaat."
-      niet_geschikt_voor: "Werk dat een bestaande tool al kan, zoals mails samenvatten of een proces in AFAS automatiseren."
+      niet_geschikt_voor: "Voor werk dat een bestaande tool al kan, zoals mails samenvatten of een proces in AFAS automatiseren."
     spelregels: spelregels/claude_code.yaml
     icoon: iconen/claude_code.png
     beheer:
@@ -95,8 +102,9 @@ tools:
     rol: AI-model en capability
     # Voor de medewerker (tools 0.12). TODO: valideren door Team DO
     uitleg:
+      kort: "De AI-modellen die IJK zelf beheert, voor eigen oplossingen en processen die AI nodig hebben."
       waarom: "Azure OpenAI levert de AI-modellen die IJK zelf beheert, voor eigen oplossingen en processen die AI nodig hebben."
-      niet_geschikt_voor: "Direct zelf mee werken of chatten: het is een bouwsteen voor andere oplossingen, geen app voor medewerkers."
+      niet_geschikt_voor: "Om direct zelf mee te werken of te chatten: het is een bouwsteen voor andere oplossingen, geen app voor medewerkers."
     # TODO: beheer en aanvraagadres voor Azure OpenAI nog bepalen.
     spelregels: spelregels/azure_openai.yaml
     ai: true

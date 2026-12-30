@@ -318,6 +318,8 @@ export const toolsSchema = z
            * coach en komen nooit letterlijk in beeld.
            */
           uitleg: z.object({
+            /** Korte omschrijving onder de naam op de toolkaart. Ontbreekt hij, dan de rol. */
+            kort: tekst.optional(),
             /** Waar de tool voor bedoeld is, in één of twee korte zinnen. */
             waarom: tekst,
             /** Waar de tool niet geschikt voor is (ook gebruikt als de tool als alternatief afvalt). */
@@ -425,7 +427,6 @@ export const tekstenSchema = z.object({
     eigen_leeg: tekst,
     te_vaag: tekst,
     te_vaag_voorbeeld: tekst,
-    geen_toestemming: tekst,
   }),
   aanpak: z.object({
     waarom_titel: tekst,
@@ -537,7 +538,7 @@ export const tekstenSchema = z.object({
     bevestig_verwijderen: tekst, bevestig_terugzetten: tekst, verwijderde_titel: tekst, historie_titel: tekst, historie_leeg: tekst,
     historie_toegevoegd: tekst, historie_gewijzigd: tekst, historie_verwijderd: tekst, vorige_terugzetten: tekst,
   }),
-  tooladvies: z.object({ doel_label: tekst, aanvullend_titel: tekst, alternatieven_titel: tekst, geen_goedkeuring: tekst, keuzehulp_titel: tekst }),
+  tooladvies: z.object({ aanvullend_titel: tekst, alternatieven_titel: tekst, geen_goedkeuring: tekst, keuzehulp_titel: tekst, spelregels_titel: tekst, spelregels_intro: tekst, spelregels_onbekend: tekst, beheer_onbekend: tekst }),
   beheer_tool: tekst,
   aanvraag_naar: tekst,
   aanvraag_mail: z.object({ onderwerp: tekst, tekst: tekst, opnieuw: tekst }),
@@ -607,7 +608,6 @@ export const tekstenSchema = z.object({
     verduidelijking_kop_twee: tekst,
     zoekt_tool: tekst,
     vult_checks: tekst,
-    tool_label: tekst,
     niet_beschikbaar: tekst,
     fase2: z.object({
       intro: tekst,

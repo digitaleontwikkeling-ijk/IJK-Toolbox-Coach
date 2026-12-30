@@ -47,7 +47,7 @@ export function oefenToolkeuze(
   // De adviesregels zijn instructies voor de coach; aan de medewerker tonen we de teksten uit tools.yaml (uitleg).
   const nietGeschikt = (id: string) => {
     const t = tools.tools.find((x) => x.id === id);
-    return t ? `Niet geschikt voor ${kleineLetter(t.uitleg.niet_geschikt_voor)}` : "";
+    return t ? `Minder geschikt ${kleineLetter(t.uitleg.niet_geschikt_voor)}` : "";
   };
   const geldt = (r: Adviesregel) => r.trefwoorden.length === 0 || r.trefwoorden.some((w) => komtVoor(tekst, w));
 
@@ -124,14 +124,14 @@ export function oefenToolkeuze(
 
   // Redenen die naar de antwoorden verwijzen (2 of 3), en waar de tool niet voor is.
   const antwoord = (punt: string) => verduidelijking.find((v) => v.punt === punt)?.antwoord.trim();
-  const gebruik = antwoord("gebruik");
   const omgeving = antwoord("omgeving");
   const redenen = [
     woorden.length
       ? `Je noemt ${opsomming(woorden.slice(0, 3).map((w) => `"${w}"`))}: daar is ${toolInfo.naam} voor bedoeld.`
       : `Ik herken geen duidelijke toepassing. Kijk dus goed of ${toolInfo.naam} past.`,
     toolInfo.uitleg.waarom,
-    omgeving ? `Je gegevens staan hier: ${kleineLetter(omgeving)}.` : gebruik ? `Je gebruikt het zo: ${kleineLetter(gebruik)}.` : "",
+    // Geen reden over hoe vaak of door wie (keuze IJK): die zegt weinig over de tool.
+    omgeving ? `Je gegevens staan hier: ${kleineLetter(omgeving)}.` : "",
   ]
     .filter(Boolean)
     .map((r) => r.slice(0, 300));

@@ -91,12 +91,12 @@ test("medewerker ziet bij een AFAS-proces met AI: HubBI, met AI Flows en Azure O
   await naarStap3(page, "Binnenkomende documenten in AFAS automatisch laten classificeren met AI (testscenario).");
   const kaart = page.locator(".tool-kaart");
   await expect(kaart.getByRole("heading", { name: "HubBI", level: 3 })).toBeVisible();
-  await expect(kaart).toContainText("Automatiseringsplatform voor bedrijfsprocessen");
+  await expect(kaart.locator(".tool-omschrijving")).toContainText("Het platform van IJK om bedrijfsprocessen te automatiseren");
   await expect(kaart.getByRole("heading", { name: "Aanvullende tools" })).toBeVisible();
   await expect(kaart).toContainText("AI Flows");
   await expect(kaart).toContainText("Dat kan ook zonder AI.");
   await expect(kaart).toContainText("Azure OpenAI");
-  await expect(kaart).toContainText("Of je de tool voor deze use case mag gebruiken");
+  await expect(kaart).toContainText("Of je deze tool voor jouw idee mag gebruiken");
   // Azure OpenAI is een AI-bouwsteen: de vraag "Gebruikt je oplossing AI?" staat daarna vooraf op Ja.
   await page.getByRole("button", { name: /HubBI past, verder/ }).click();
   const begin = page.getByRole("button", { name: /^(Begin met de checks|Vervolg de vragen) →$/ });
@@ -113,4 +113,39 @@ test("medewerker in het gesprek: een webapp zonder AI krijgt Claude Code, zonder
   await expect(kaart.getByRole("heading", { name: "Claude Code", level: 3 })).toBeVisible();
   await expect(kaart).toContainText("Ontwikkeltool");
   await expect(kaart.getByRole("heading", { name: "Aanvullende tools" })).toHaveCount(0);
+});
+
+test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool", async ({ page }) => {
+  await login(page, "Testmedewerker Anna");
+  await naarStap3(page, "Ik wil hulp bij het schrijven van teksten en het samenvatten van lange e-mails (testscenario).");
+  const kaart = page.locator(".tool-kaart");
+  await expect(kaart.getByRole("heading", { name: "Microsoft 365 Copilot", level: 3 })).toBeVisible();
+  await expect(kaart.locator(".tool-omschrijving")).toHaveText("Jouw AI-assistent voor het schrijven, samenvatten en verwerken van informatie binnen Microsoft 365.");
+  // Vaste volgorde van de koppen.
+  const koppen = await kaart.locator("h3, h4, h5").allInnerTexts();
+  const zonderAanvullend = koppen.filter((k) => k !== "Aanvullende tools");
+  expect(zonderAanvullend).toEqual([
+    "Microsoft 365 Copilot",
+    "Waarom deze tool?",
+    "Wanneer is deze tool minder geschikt?",
+    "Spelregels voor Microsoft 365 Copilot",
+    "Wat kun je ermee?",
+    "Wanneer moet je extra opletten?",
+    "Wat zijn de belangrijkste spelregels?",
+  ]);
+  await expect(kaart).toContainText("Voor processen die volledig automatisch moeten verlopen");
+  await expect(kaart.locator(".tool-toetsing")).toContainText("ontdek je in de volgende stap");
+  await expect(kaart.locator(".tool-beheer")).toContainText("Beheer en licenties: ICT Driessen Groep (ict@driessengroep.nl).");
+  // Weggehaald: "Dit adviseer ik", "Wat je wilt bereiken", de reden over gebruik en "Dit is nog geen toestemming".
+  await expect(kaart).not.toContainText("Dit adviseer ik");
+  await expect(kaart).not.toContainText("Wat je wilt bereiken");
+  await expect(kaart).not.toContainText("Je gebruikt het zo");
+  await expect(kaart).not.toContainText("Dit is nog geen toestemming");
+
+  // Een andere tool: dezelfde koppen, eigen inhoud. Azure OpenAI heeft (nog) geen beheer: dat staat er netjes.
+  await page.getByRole("button", { name: "Zelf een tool kiezen" }).click();
+  await page.locator(`label[for="tool-azure_openai"]`).click();
+  await expect(kaart.getByRole("heading", { name: "Spelregels voor Azure OpenAI" })).toBeVisible();
+  await expect(kaart.locator(".tool-beheer")).toHaveText("Beheer en licenties: voor deze tool nog niet vastgesteld.");
+  await expect(kaart.getByRole("heading", { name: "Wanneer is deze tool minder geschikt?" })).toBeVisible();
 });
