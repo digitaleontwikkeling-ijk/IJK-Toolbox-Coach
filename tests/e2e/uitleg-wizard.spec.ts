@@ -5,10 +5,10 @@ import { geenRodeVlaggen, kies, login, naarStap3, naarChecks } from "./hulp";
 
 test("uitlegpagina is zonder inloggen te lezen en toegankelijk", async ({ page }) => {
   await page.goto("/hoe-werkt-het");
-  await expect(page.getByRole("heading", { name: "Hoe werkt de coach?", level: 1 })).toBeVisible();
-  await expect(page.getByText("maar die beslist niet of je idee mag")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Waarom bepaalt de AI agent niet de kleur?" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Wat gaat er naar de AI agent?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hoe werkt de IJK Toolbox Coach?", level: 1 })).toBeVisible();
+  await expect(page.getByText("De AI bepaalt niet wat wel of niet is toegestaan.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Waarom bepaalt de AI niet zelf het advies?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welke informatie krijgt de AI-coach?" })).toBeVisible();
   await expect(page).toHaveTitle(/IJK Toolbox Coach/);
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
