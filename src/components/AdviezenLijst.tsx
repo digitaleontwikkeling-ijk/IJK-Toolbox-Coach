@@ -5,12 +5,14 @@ import { useEffect, useState } from "react";
 import { beheerAdviesPad, toetsingPad } from "@/lib/paden";
 import { Aanvrager } from "./Aanvrager";
 import { ToolIcoon } from "./ToolIcoon";
+import { restVanBeschrijving, useCaseNaam, zoek, Zoekveld } from "./AanvragenZoeken";
 import { api, datum, isTerInformatie, kleurVan, toetserNaam, toolWeergave, useContent, type AdviesDto, type ContentDto } from "./client";
 
 export function AdviezenLijst({ modus }: { modus: "toetsing" | "beheer" }) {
   const content = useContent();
   const [adviezen, setAdviezen] = useState<AdviesDto[] | null>(null);
   const [fout, setFout] = useState<string | null>(null);
+  const [vraag, setVraag] = useState("");
 
   useEffect(() => {
     api<{ adviezen: AdviesDto[] }>(modus === "toetsing" ? "/api/toetsing" : "/api/beheer/adviezen")
@@ -21,15 +23,24 @@ export function AdviezenLijst({ modus }: { modus: "toetsing" | "beheer" }) {
   if (fout) return <p className="foutmelding" role="alert">{fout}</p>;
   if (!content || !adviezen) return <p role="status">Bezig met laden…</p>;
 
-  const open = modus === "toetsing" ? adviezen.filter((a) => a.status === "in_toetsing") : adviezen;
-  const info = modus === "toetsing" ? adviezen.filter((a) => a.status !== "in_toetsing" && isTerInformatie(content, a.uitkomst)) : [];
-  const klaar = modus === "toetsing" ? adviezen.filter((a) => a.status !== "in_toetsing" && !isTerInformatie(content, a.uitkomst)) : [];
+  const alle = adviezen;
+  const gevonden = zoek(alle, vraag, content);
+  const open = modus === "toetsing" ? gevonden.filter((a) => a.status === "in_toetsing") : gevonden;
+  const info = modus === "toetsing" ? gevonden.filter((a) => a.status !== "in_toetsing" && isTerInformatie(content, a.uitkomst)) : [];
+  const klaar = modus === "toetsing" ? gevonden.filter((a) => a.status !== "in_toetsing" && !isTerInformatie(content, a.uitkomst)) : [];
 
   return (
     <>
+      <Zoekveld
+        waarde={vraag}
+        onWijzig={setVraag}
+        label={modus === "toetsing" ? "Zoek in de aanvragen" : "Zoek in alle adviezen"}
+        gevonden={gevonden.length}
+        totaal={alle.length}
+      />
       <section aria-labelledby="open-titel">
         <h2 id="open-titel">{modus === "toetsing" ? `Te beoordelen (${open.length})` : `Alle adviezen (${open.length})`}</h2>
-        {open.length === 0 ? <p>Er zijn geen aanvragen.</p> : <Lijst adviezen={open} content={content} modus={modus} />}
+        {open.length === 0 ? <p>{vraag.trim() ? "Geen aanvragen gevonden. Probeer een ander woord." : "Er zijn geen aanvragen."}</p> : <Lijst adviezen={open} content={content} modus={modus} />}
       </section>
       {info.length > 0 && (
         <section aria-labelledby="info-titel" style={{ marginTop: "2rem" }}>
@@ -54,18 +65,22 @@ function Lijst({ adviezen, content, modus }: { adviezen: AdviesDto[]; content: C
       {adviezen.map((a) => {
         const k = kleurVan(content, a.uitkomst)!;
         const href = modus === "toetsing" ? toetsingPad(a.id) : beheerAdviesPad(a.id);
+        const rest = restVanBeschrijving(a.beschrijving);
         return (
           <li key={a.id} className="aanvraag">
+            <h3 className="aanvraag__naam">
+              <Link href={href}>{useCaseNaam(a.beschrijving)}<span className="sr-only"> ({a.referentie})</span></Link>
+            </h3>
             <div className="aanvraag__regel">
-              <Link className="aanvraag__ref" href={href}>{a.referentie}</Link>
+              <span className="aanvraag__ref">{a.referentie}</span>
               <span>{datum(a.aangemaaktOp)}</span>
               <span className="badge-kleur" style={{ background: k.hex, color: k.tekstkleur }}>{k.uitkomst}</span>
               <span className="status">Status: {content.teksten.statussen[a.status]}</span>
               {a.dpiaSignaal && <span className="status">DPIA-signaal</span>}
             </div>
             <p style={{ margin: 0 }}>
-              <ToolIcoon content={content} tool={a.tooladvies.tool} /><strong>{toolWeergave(content, a.tooladvies)}</strong> ·{" "}
-              {a.beschrijving.length > 160 ? `${a.beschrijving.slice(0, 160)}…` : a.beschrijving}
+              <ToolIcoon content={content} tool={a.tooladvies.tool} /><strong>{toolWeergave(content, a.tooladvies)}</strong>
+              {rest && <span className="aanvraag__beschrijving"> · {rest}</span>}
             </p>
             <p className="aanvraag__aanvrager" style={{ margin: 0 }}><Aanvrager advies={a} /></p>
             {a.toetsers.length > 0 && (

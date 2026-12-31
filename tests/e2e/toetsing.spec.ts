@@ -50,6 +50,18 @@ test("compliance officer keurt goed met voorwaarden", async ({ page }) => {
   await page.getByRole("link", { name: "Toetsing" }).click();
   await expect(page.getByRole("heading", { name: /Te beoordelen/ })).toBeVisible();
   await expect(page.locator(".aanvraag", { hasText: referentie })).toContainText("Ingediend door: Testmedewerker Anna · anna@voorbeeld.invalid");
+  // De naam van de use case is de titel (een link), met het referentienummer erbij.
+  const rij = page.locator(".aanvraag", { hasText: referentie });
+  await expect(rij.getByRole("heading", { name: /^Een verzuimdashboard bouwen voor de afdeling/ })).toBeVisible();
+  // Zoeken: op een woord uit de naam en op het referentienummer; een onbekend woord geeft geen resultaten.
+  const zoekveld = page.getByRole("searchbox", { name: "Zoek in de aanvragen" });
+  await zoekveld.fill("verzuimdashboard");
+  await expect(rij).toBeVisible();
+  await zoekveld.fill("xyzonbekend");
+  await expect(page.locator(".aanvraag")).toHaveCount(0);
+  await expect(page.getByRole("status").filter({ hasText: "0 van" })).toBeVisible();
+  await zoekveld.fill(referentie);
+  await expect(page.locator(".aanvraag")).toHaveCount(1);
   await geenOvertredingen(page);
   await page.getByRole("link", { name: referentie }).click();
   await expect(page.getByRole("heading", { name: `Aanvraag ${referentie}` })).toBeVisible();

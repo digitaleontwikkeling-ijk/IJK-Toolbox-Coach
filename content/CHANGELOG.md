@@ -42,6 +42,13 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## opmaak: aanvragen met de naam van de use case, en zoeken
+
+- Bij Mijn aanvragen, Toetsing en Beheer is de naam van de use case (de eerste zin van de beschrijving) de titel van
+  elke aanvraag; het referentienummer staat eronder.
+- Op alle drie de schermen een zoekveld: zoeken op een woord uit de naam of beschrijving, het referentienummer, de
+  tool, de uitkomst, de status en (voor toetsers en beheerders) de aanvrager.
 ## teksten: kopje "Hoe krijg ik toegang tot deze tool?"
 
 - Bij het tooladvies staat het beheer onder een eigen kopje "Hoe krijg ik toegang tot deze tool?", met "Het beheer en
