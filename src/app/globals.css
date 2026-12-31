@@ -644,3 +644,13 @@ body:has(.startscherm) .voet { display: none; }
 /* Gesprek: de actieve vraag scrolt naar boven, net onder de vaste stappenbalk */
 .gesprek__bericht--actief { scroll-margin-top: 1rem; }
 @media (min-width: 700px) { .gesprek__bericht--actief { scroll-margin-top: 7rem; } }
+
+/* Aanvragen: de naam van de use case als titel, en een zoekveld boven de lijst */
+.aanvraag__naam { margin: 0; font-size: 1.2rem; line-height: 1.3; text-transform: none; letter-spacing: 0; }
+.aanvraag__naam a { color: inherit; }
+.aanvraag__ref { font-weight: 600; font-size: 0.95rem; }
+.aanvraag__beschrijving { color: var(--tekst-zacht); }
+.zoeken { display: grid; gap: 0.35rem; max-width: 40rem; margin: 0 0 1.25rem; }
+.zoeken label { font-weight: 700; }
+.zoeken input { font: inherit; padding: 0.6rem 0.75rem; border: 1px solid var(--tekst-zacht); border-radius: var(--radius); }
+.zoeken .hulptekst { margin: 0; min-height: 1.2em; }

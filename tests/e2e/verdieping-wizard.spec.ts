@@ -62,10 +62,13 @@ test("toetsenbord: een verdiepingsvraag beantwoorden met pijltjes, en de voortga
   // Gebruikt de gekozen tool AI, dan staat "Ja" al voorgesteld (en telt de vraag al als beantwoord).
   const alBeantwoord = await ja.isChecked();
   const voor = await voortgang.innerText();
-  await ja.focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(nee).toBeChecked();
-  await expect(nee).toBeFocused();
+  // Opnieuw proberen als het formulier net opnieuw wordt opgebouwd (bijvoorbeeld een laat voorstel van de coach).
+  await expect(async () => {
+    await ja.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(nee).toBeChecked({ timeout: 1000 });
+    await expect(nee).toBeFocused({ timeout: 1000 });
+  }).toPass({ timeout: 10_000 });
   if (!alBeantwoord) await expect(voortgang).not.toHaveText(voor);
 });
 

@@ -3,12 +3,14 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { adviesPad, volledigPad, wizardPad } from "@/lib/paden";
 import { ToolIcoon } from "./ToolIcoon";
+import { restVanBeschrijving, useCaseNaam, zoek, Zoekveld } from "./AanvragenZoeken";
 import { api, datum, kleurVan, toolWeergave, useContent, type AdviesDto } from "./client";
 
 export function MijnAanvragen() {
   const content = useContent();
   const [adviezen, setAdviezen] = useState<AdviesDto[] | null>(null);
   const [fout, setFout] = useState<string | null>(null);
+  const [vraag, setVraag] = useState("");
 
   useEffect(() => {
     api<{ adviezen: AdviesDto[] }>("/api/mijn-aanvragen")
@@ -39,11 +41,16 @@ export function MijnAanvragen() {
           Je hebt nog geen adviezen. <Link href="/wizard">Begin met een nieuw idee</Link>.
         </p>
       ) : (
+        <>
+        <Zoekveld waarde={vraag} onWijzig={setVraag} label="Zoek in je aanvragen" gevonden={zoek(adviezen, vraag, content).length} totaal={adviezen.length} />
+        {zoek(adviezen, vraag, content).length === 0 && <p>Geen aanvragen gevonden. Probeer een ander woord.</p>}
         <ul className="aanvragen">
-          {adviezen.map((a) => {
+          {zoek(adviezen, vraag, content).map((a) => {
             const k = kleurVan(content, a.uitkomst)!;
+            const rest = restVanBeschrijving(a.beschrijving);
             return (
               <li key={a.id} className="aanvraag">
+                <h2 className="aanvraag__naam">{useCaseNaam(a.beschrijving)}</h2>
                 <div className="aanvraag__regel">
                   <span className="aanvraag__ref">{a.referentie}</span>
                   <span>{datum(a.aangemaaktOp)}</span>
@@ -56,7 +63,8 @@ export function MijnAanvragen() {
                   </span>
                 </div>
                 <p style={{ margin: 0 }}>
-                  <ToolIcoon content={content} tool={a.tooladvies.tool} /><strong>{toolWeergave(content, a.tooladvies)}</strong> · {a.beschrijving.length > 160 ? `${a.beschrijving.slice(0, 160)}…` : a.beschrijving}
+                  <ToolIcoon content={content} tool={a.tooladvies.tool} /><strong>{toolWeergave(content, a.tooladvies)}</strong>
+                  {rest && <span className="aanvraag__beschrijving"> · {rest}</span>}
                 </p>
                 <div className="knoppen" style={{ marginTop: 0 }}>
                   <Link className="knop knop--secundair" href={adviesPad(a.id)}>
@@ -70,6 +78,7 @@ export function MijnAanvragen() {
             );
           })}
         </ul>
+        </>
       )}
     </>
   );
