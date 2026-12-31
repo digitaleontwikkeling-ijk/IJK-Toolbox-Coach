@@ -4,7 +4,8 @@
  *   Aan de slag met voorwaarden → accountaanvraag, inclusief voorwaarden
  *   Eerst laten toetsen         → aanvraag naar de toetser(s) + melding in Teams
  *   Niet op deze manier         → geen aanvraag (alleen vastgelegd); is er geen alternatief,
- *                                 dan een melding aan Team Digitale Ontwikkeling en status "contact volgt"
+ *                                 dan een melding aan Team Digitale Ontwikkeling en status "contact volgt".
+ *                                 De toetsers krijgen een melding ter informatie (melding_toetsers, regelset 0.10.2).
  *
  * Volgorde, zodat dubbel klikken of een mislukte webhook geen rommel geeft:
  * 1. de status wordt eerst "geclaimd" (alleen als die nog "advies gegeven" is);
@@ -76,6 +77,20 @@ export function maakPayloads(advies: AdviesRij, o: Omit<VervolgactieOpties, "adv
     uitkomst: { kleur: kleur.id, naam: kleur.uitkomst },
   };
 
+  // Melding ter informatie aan de toetsers bij een uitkomst zonder aanvraag (rood).
+  const infoMelding = (zin: string): ActiePayload[] =>
+    kleur.melding_toetsers && advies.toetsers.length > 0
+      ? [
+          {
+            ...basis,
+            type: "teams_melding",
+            link: `${appUrl}/toetsing/${advies.id}`,
+            ontvangers: advies.toetsers.map((rol) => ({ rol, naam: content.regelset.toetsers.find((t) => t.id === rol)?.naam ?? rol })),
+            tekst: `Ter informatie: advies ${advies.referentie} (${tool.naam}) is "${kleur.uitkomst}". ${zin}`,
+          },
+        ]
+      : [];
+
   if (contactNodig(advies, content)) {
     const toetsers = advies.toetsers.map((rol) => ({ rol, naam: content.regelset.toetsers.find((t) => t.id === rol)?.naam ?? rol }));
     return [
@@ -87,7 +102,13 @@ export function maakPayloads(advies: AdviesRij, o: Omit<VervolgactieOpties, "adv
         toetsers,
         tekst: `Advies ${advies.referentie} is "${kleur.uitkomst}" zonder alternatief. Neem contact op met de medewerker.`,
       },
+      ...infoMelding("Er is geen alternatief; Team Digitale Ontwikkeling neemt contact op met de medewerker."),
     ];
+  }
+
+  if (kleur.vervolgactie === "alleen_vastleggen") {
+    // Rood mét alternatief: geen aanvraag, alleen de melding aan de toetsers (zie meldContactIndienNodig).
+    return infoMelding("De medewerker heeft een alternatief gekregen.");
   }
 
   if (kleur.vervolgactie === "toetsing") {
@@ -145,7 +166,7 @@ export async function voerVervolgactieUit(o: VervolgactieOpties): Promise<{ stat
     throw new ApiFout(502, "Je aanvraag kon niet worden verstuurd. Probeer het later opnieuw.");
   }
 
-  // 3. Teams-melding (alleen bij toetsing); een mislukte melding blokkeert de aanvraag niet.
+  // 3. Teams-melding (bij toetsing, en bij rood ter informatie); een mislukte melding blokkeert de aanvraag niet.
   let meldingVerstuurd: boolean | undefined;
   if (melding) {
     const m = await o.client.verstuur(melding);
@@ -163,12 +184,25 @@ export async function voerVervolgactieUit(o: VervolgactieOpties): Promise<{ stat
  * Rood zonder alternatief: direct een melding aan Team Digitale Ontwikkeling, maximaal één keer
  * per advies (keuze IJK). Mislukt de melding, dan blijft de status "advies gegeven" en kan de
  * medewerker het opnieuw proberen via de vervolgactie. Geeft de (eventueel nieuwe) status terug.
+ * Rood mét alternatief: alleen een melding ter informatie aan de toetsers (eenmalig, bij het vastleggen);
+ * een mislukte melding wordt gelogd en verandert niets aan het advies.
  */
 export async function meldContactIndienNodig(
   advies: AdviesRij,
   o: Omit<VervolgactieOpties, "adviesId">,
 ): Promise<Status> {
-  if (advies.status !== "advies_gegeven" || !contactNodig(advies, o.content)) return advies.status;
+  if (advies.status !== "advies_gegeven") return advies.status;
+  if (!contactNodig(advies, o.content)) {
+    // Alleen bij een uitkomst zonder aanvraag (rood); andere uitkomsten wachten op de knop van de medewerker.
+    const kleur = o.content.regelset.kleuren.find((k) => k.id === advies.uitkomst);
+    if (kleur?.vervolgactie !== "alleen_vastleggen") return advies.status;
+    for (const melding of maakPayloads(advies, o)) {
+      const m = await o.client.verstuur(melding);
+      await logActie(advies.id, melding.type, m);
+      if (!m.ok) console.warn(`[actie] Melding aan de toetsers voor ${advies.referentie} mislukt: ${m.melding}`);
+    }
+    return advies.status;
+  }
   try {
     return (await voerVervolgactieUit({ ...o, adviesId: advies.id })).status;
   } catch (e) {

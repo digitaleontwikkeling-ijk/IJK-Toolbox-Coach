@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.10.1"
+versie: "0.10.2"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -19,6 +19,7 @@ gevalideerd: false
 # motivatie: tekst voor "Waarom deze kleur?"; zie onderaan dit bestand.
 # toetsers: geen | per_check (de toetser van elke check met deze kleur) | alle (beide toetsers samen)
 # contact_als_geen_alternatief: is er geen alternatief, dan neemt Team Digitale Ontwikkeling contact op.
+# melding_toetsers: de toetsers krijgen een melding ter informatie (bij een uitkomst zonder aanvraag).
 kleuren:
   - id: groen
     uitkomst: Direct aan de slag
@@ -48,6 +49,8 @@ kleuren:
     vervolgactie: alleen_vastleggen
     toetsers: alle
     contact_als_geen_alternatief: true
+    # De toetsers krijgen een melding (ter informatie), met en zonder alternatief (keuze IJK, regelset 0.10.2).
+    melding_toetsers: true
     motivatie: "{redenen}."
 
 # Toetsers.

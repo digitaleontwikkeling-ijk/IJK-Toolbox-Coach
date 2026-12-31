@@ -187,7 +187,7 @@ describe("toetsing", () => {
       rodeVlaggen: { persoonlijke_inlog_of_secrets: false, open_zonder_toetsing: false, proces_zonder_eigenaar: false },
       uitkomst: "oranje",
       dpiaSignaal: true,
-      regelversie: "0.10.1",
+      regelversie: "0.10.2",
       besluiten: [],
     });
     await roep(toetsingRoute.GET as Handler, { gebruiker: COMPLIANCE });
@@ -274,21 +274,41 @@ describe("regelset 0.4: contact volgt, ter informatie en AI Act", () => {
   it("F17. rood zonder alternatief: direct een melding aan Team DO en status 'contact volgt'", async () => {
     const a = (await nieuwAdvies(ANNA, ROOD_ZONDER_ALT)) as unknown as { id: string; status: string; referentie: string };
     expect(a.status).toBe("contact_volgt");
-    expect(mock.ontvangen.map((o) => o.pad)).toEqual(["/contact"]);
+    expect(mock.ontvangen.map((o) => o.pad)).toEqual(["/contact", "/melding"]);
     expect(mock.ontvangen[0]!.body).toMatchObject({
       type: "contact",
       referentie: a.referentie,
       link: `https://coach.test/beheer/advies/${a.id}`,
       uitkomst: { kleur: "rood" },
     });
+    // Regelset 0.10.2: de toetsers (bij rood beide) krijgen een melding ter informatie.
+    expect(mock.ontvangen[1]!.body).toMatchObject({
+      type: "teams_melding",
+      link: `https://coach.test/toetsing/${a.id}`,
+      ontvangers: [{ rol: "toetser_compliance" }, { rol: "toetser_architect" }],
+    });
+    expect((mock.ontvangen[1]!.body as { tekst: string }).tekst).toMatch(/^Ter informatie: .*Team Digitale Ontwikkeling neemt contact op/);
     // Geen tweede melding voor hetzelfde advies.
     expect((await actie(a.id)).status).toBe(409);
-    expect(mock.ontvangen).toHaveLength(1);
+    expect(mock.ontvangen).toHaveLength(2);
   });
 
-  it("F18. rood mét alternatief: geen melding, status blijft 'advies gegeven'", async () => {
-    const a = (await nieuwAdvies(ANNA, ROOD_MET_ALT)) as unknown as { status: string };
+  it("F18. rood mét alternatief: alleen een melding ter informatie aan de toetsers, status blijft 'advies gegeven'", async () => {
+    const a = (await nieuwAdvies(ANNA, ROOD_MET_ALT)) as unknown as { id: string; status: string };
     expect(a.status).toBe("advies_gegeven");
+    expect(mock.ontvangen.map((o) => o.pad)).toEqual(["/melding"]);
+    expect(mock.ontvangen[0]!.body).toMatchObject({
+      type: "teams_melding",
+      link: `https://coach.test/toetsing/${a.id}`,
+      ontvangers: [{ rol: "toetser_compliance" }, { rol: "toetser_architect" }],
+    });
+    expect((mock.ontvangen[0]!.body as { tekst: string }).tekst).toContain("alternatief gekregen");
+    // Geen aanvraag mogelijk.
+    expect((await actie(a.id)).status).toBe(409);
+  });
+
+  it("groen: bij het vastleggen geen melding (pas bij de knop van de medewerker)", async () => {
+    await nieuwAdvies(ANNA, GROEN);
     expect(mock.ontvangen).toEqual([]);
   });
 

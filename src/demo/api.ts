@@ -151,7 +151,13 @@ function contactNodig(a: DemoAdvies): boolean {
 }
 
 function meldContact(s: DemoStaat, a: DemoAdvies) {
-  if (a.status !== "advies_gegeven" || !contactNodig(a)) return;
+  if (a.status !== "advies_gegeven") return;
+  // Rood: de toetsers krijgen een melding ter informatie (regelset 0.10.2).
+  const k = content.regelset.kleuren.find((x) => x.id === a.uitkomst);
+  if (k?.melding_toetsers && k.vervolgactie === "alleen_vastleggen" && a.toetsers.length) {
+    s.log.push({ tijd: nu(), tekst: `${a.referentie}: melding ter informatie aan de toetsers (demo: alleen gelogd, geen webhook)` });
+  }
+  if (!contactNodig(a)) return;
   a.status = "contact_volgt";
   s.log.push({ tijd: nu(), tekst: `${a.referentie}: contact met Team Digitale Ontwikkeling (demo: alleen gelogd, geen webhook)` });
 }
