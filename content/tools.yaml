@@ -6,7 +6,7 @@
 # adviesregels.yaml en is te beheren in het beheerscherm. Hier staan de vaste gegevens per tool.
 # TODO: valideren door toetsers
 
-versie: "0.23"
+versie: "0.24"
 
 # categorie: werken | automatiseren | bouwen | ai_modellen. rol: de rol van de tool in een oplossing (vast label).
 # ai: true = de tool gebruikt zelf AI. Dan staat de vraag "Gebruikt je oplossing AI?" vooraf op "Ja"
@@ -15,6 +15,7 @@ versie: "0.23"
 # beheer: wie de tool beheert en waar je een licentie of account aanvraagt. Bij "Account aanvragen" gaat de
 # aanvraag per e-mail naar dit adres. licentienaam: hoe de licentie heet in de aanvraagmail ({licentie}).
 # toegang: bij een tool zonder eigen beheer, de tekst onder "Hoe krijg ik toegang tot deze tool?".
+# beheer_via: geen eigen beheer; het beheer (en de accountaanvraag) van die tool geldt.
 # uitleg (op de toolkaart, voor de medewerker): kort = korte omschrijving onder de naam; waarom = waar de tool voor
 # bedoeld is; niet_geschikt_voor = "Wanneer is deze tool minder geschikt?" (begint met "Voor …" of "Om …").
 tools:
@@ -107,7 +108,9 @@ tools:
       waarom: "Azure OpenAI levert de AI-modellen die IJK zelf beheert, voor eigen oplossingen en processen die AI nodig hebben."
       niet_geschikt_voor: "Om direct zelf mee te werken of te chatten: het is een bouwsteen voor andere oplossingen, geen app voor medewerkers."
     # Geen apart beheer: Azure OpenAI is het voorkeursmodel binnen AI Flows (keuze IJK, tools 0.23).
-    toegang: Azure OpenAI is het AI-model dat IJK bij voorkeur gebruikt binnen AI Flows. Er is geen apart beheer of aparte licentie voor nodig.
+    toegang: Azure OpenAI is het AI-model dat IJK bij voorkeur gebruikt binnen AI Flows. Er is geen apart beheer; je krijgt toegang via AI Flows.
+    # De accountaanvraag gaat naar het beheer van AI Flows (keuze IJK, tools 0.24).
+    beheer_via: ai_flows
     spelregels: spelregels/azure_openai.yaml
     ai: true
     icoon: iconen/azure_openai.png

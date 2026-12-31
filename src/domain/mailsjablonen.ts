@@ -4,7 +4,7 @@
  * instellen (database). Pure functies; geen invloed op de uitkomst van een advies.
  */
 import { z } from "zod";
-import type { Teksten, ToolsConfig } from "./content-schema";
+import { beheerVanTool, type Teksten, type ToolsConfig } from "./content-schema";
 
 export interface Mailsjabloon {
   onderwerp: string;
@@ -48,5 +48,5 @@ export function mailsjablonen(
 /** Naam van de licentie in de mail: uit tools.yaml, anders "<tool>-licentie". */
 export function licentieNaam(tools: ToolsConfig, toolId: string): string {
   const t = tools.tools.find((x) => x.id === toolId);
-  return t?.beheer?.licentienaam ?? `${t?.naam ?? toolId}-licentie`;
+  return beheerVanTool(tools, toolId).beheer?.licentienaam ?? `${t?.naam ?? toolId}-licentie`;
 }

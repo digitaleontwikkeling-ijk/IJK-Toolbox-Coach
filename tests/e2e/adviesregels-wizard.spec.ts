@@ -150,6 +150,6 @@ test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool
   await page.getByRole("button", { name: "Zelf een tool kiezen" }).click();
   await page.locator(`label[for="tool-azure_openai"]`).click();
   await expect(kaart.getByRole("heading", { name: "Spelregels voor Azure OpenAI" })).toBeVisible();
-  await expect(kaart.locator(".tool-beheer")).toContainText("Azure OpenAI is het AI-model dat IJK bij voorkeur gebruikt binnen AI Flows. Er is geen apart beheer");
+  await expect(kaart.locator(".tool-beheer")).toContainText("Er is geen apart beheer; je krijgt toegang via AI Flows. Het beheer en de licenties liggen bij");
   await expect(kaart.getByRole("heading", { name: "Wanneer is deze tool minder geschikt?" })).toBeVisible();
 });

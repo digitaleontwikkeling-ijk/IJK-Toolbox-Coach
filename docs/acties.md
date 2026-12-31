@@ -37,7 +37,7 @@ Voorbeeld (accountaanvraag):
 }
 ```
 
-**E-mail naar de beheerder.** `tool.beheer` komt uit `content/tools.yaml` (wie de tool beheert en waar je een
+**E-mail naar de beheerder.** `tool.beheer` komt uit `content/tools.yaml` (bij een tool met `beheer_via`, zoals Azure OpenAI, het beheer van die tool; wie de tool beheert en waar je een
 licentie of account aanvraagt): Claude Code → digitaleontwikkeling@ijk.nl, Microsoft 365 Copilot en Copilot workflows
 → ict@driessengroep.nl, HubBI en AI Flows → info@hubbi.nl.
 

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ANDERE_TOOL } from "@/domain/content-schema";
+import { ANDERE_TOOL, beheerVanTool } from "@/domain/content-schema";
 import { geldigeLink } from "@/domain/wizard";
 import { Keuze } from "../Keuze";
 import { Spelregels } from "../Spelregels";
@@ -165,7 +165,7 @@ export function ToolKaart({ content, advies, ervaring }: {
   const redenen = advies.redenen?.length ? advies.redenen : advies.motivatie ? [advies.motivatie] : tool ? [tool.uitleg.waarom] : [];
   const minderGeschikt = advies.niet_geschikt_voor || tool?.uitleg.niet_geschikt_voor;
   const begeleiding = ondersteuningVoor(content.tools, ervaring, advies.tool)?.opmerking;
-  const b = tool?.beheer;
+  const b = beheerVanTool(content.tools, advies.tool).beheer;
   return (
     <div className="tool-kaart">
       {/* 1. Naam, logo en korte omschrijving */}
@@ -221,9 +221,10 @@ export function ToolKaart({ content, advies, ervaring }: {
       <section className="tool-sectie tool-beheer" aria-labelledby="tool-toegang">
         <h4 id="tool-toegang">{ta.toegang_titel}</h4>
         <p>
-          {b
-            ? `${content.teksten.beheer_tool.replace("{naam}", b.naam).replace("{email}", b.email)}${b.licentie ? ` ${b.licentie}` : ""}`
-            : tool?.toegang ?? ta.beheer_onbekend}
+          {[
+            tool?.toegang,
+            b ? `${content.teksten.beheer_tool.replace("{naam}", b.naam).replace("{email}", b.email)}${b.licentie && tool?.beheer ? ` ${b.licentie}` : ""}` : null,
+          ].filter(Boolean).join(" ") || ta.beheer_onbekend}
         </p>
       </section>
 
