@@ -166,7 +166,8 @@ tooladvies:
   spelregels_titel: "Spelregels voor {tool}"
   spelregels_intro: Voor deze tool gelden de volgende spelregels. Zo weet je wat je ermee kunt doen en waar je rekening mee moet houden.
   spelregels_onbekend: Voor deze tool zijn hier nog geen spelregels vastgesteld.
-  beheer_onbekend: "Beheer en licenties: voor deze tool nog niet vastgesteld."
+  toegang_titel: Hoe krijg ik toegang tot deze tool?
+  beheer_onbekend: Voor deze tool is nog niet vastgesteld wie het beheer en de licenties regelt.
   keuzehulp_titel: Zo kies ik een tool
   # "Welke tool past bij welke behoefte?" (inklapbaar bij het tooladvies). Opmaak: alinea's met een lege regel ertussen,
   # "## " en "### " voor koppen, "- " voor opsommingen, **vet** en een tabel met | kolommen |.
@@ -375,7 +376,7 @@ adviesregels_beheer:
   historie_verwijderd: verwijderd
   vorige_terugzetten: Vorige versie terugzetten
 
-beheer_tool: "Beheer en licenties: {naam} ({email})."
+beheer_tool: "Het beheer en de licenties liggen bij {naam} ({email})."
 aanvraag_naar: "De knop opent een e-mail aan {beheer}. Verstuur die om je licentie aan te vragen."
 # De e-mail voor de licentieaanvraag (mailto): de standaard voor elke tool. Een beheerder kan per tool een eigen
 # sjabloon instellen in het beheerscherm (database). Velden: {naam}, {tool}, {licentie}, {referentie}, {uitkomst},

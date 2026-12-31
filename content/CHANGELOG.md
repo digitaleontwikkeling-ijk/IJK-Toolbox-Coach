@@ -41,6 +41,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: kopje "Hoe krijg ik toegang tot deze tool?"
+
+- Bij het tooladvies staat het beheer onder een eigen kopje "Hoe krijg ik toegang tot deze tool?", met "Het beheer en
+  de licenties liggen bij {naam} ({email})." en de bestaande informatie over de licentie.
 ## teksten: medewerker ziet dat de toetsers op de hoogte zijn
 
 - Bij "Niet op deze manier" staat op de adviescard onder "Wie kijkt mee?": "Zij zijn op de hoogte gebracht van dit
