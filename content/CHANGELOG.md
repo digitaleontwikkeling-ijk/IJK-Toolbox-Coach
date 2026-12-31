@@ -40,6 +40,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: medewerker ziet dat de toetsers op de hoogte zijn
+
+- Bij "Niet op deze manier" staat op de adviescard onder "Wie kijkt mee?": "Zij zijn op de hoogte gebracht van dit
+  advies. Je hoeft daarvoor zelf niets te doen."
 ## regelset 0.10.2: melding aan de toetsers bij "Niet op deze manier"
 
 - Bij een rode uitkomst krijgen de toetsers (bij rood beide: de AI governance & compliance officer en de architect

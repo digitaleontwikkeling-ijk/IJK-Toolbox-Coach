@@ -143,6 +143,8 @@ test("rode vlag: Niet op deze manier, met alternatief en zonder aanvraagknop", a
   await expect(page.getByRole("heading", { name: "Niet op deze manier", level: 2 })).toBeVisible();
   await expect(card).toContainText("een oplossing met echte gegevens die zonder toetsing openstaat");
   await expect(card).toContainText("Eerst toetsen, dan pas delen.");
+  // Regelset 0.10.2: de toetsers krijgen een melding; de medewerker ziet dat.
+  await expect(card).toContainText("Zij zijn op de hoogte gebracht van dit advies.");
   await expect(card).not.toContainText("Rode vlag");
   // Waarom: de aanvullende vraag met Ja. Hoe: het alternatief en concrete stappen bij die vraag.
   await expect(card).toContainText("Bij de laatste controle antwoordde je Ja op: een oplossing met echte gegevens die zonder toetsing openstaat.");

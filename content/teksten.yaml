@@ -87,6 +87,8 @@ aanpak:
     - Wil je een experiment structureel gaan gebruiken? Laat de toepassing dan opnieuw beoordelen. Toestemming om iets uit te proberen betekent niet automatisch dat je het blijvend mag gebruiken.
   toetsers_titel: Wie beoordeelt je aanvraag?
   meekijkers_titel: Wie kijkt mee?
+  # Bij "Niet op deze manier" (melding_toetsers in de regelset). TODO: valideren (concepttekst)
+  toetsers_ingelicht: Zij zijn op de hoogte gebracht van dit advies. Je hoeft daarvoor zelf niets te doen.
   toetser_uitleg: Deze beoordeelt of en onder welke voorwaarden je de oplossing voor jouw idee mag gebruiken.
   wat_nu_titel: Wat kun je nu doen?
   vragen_hint: Heb je nog vragen? Stel ze hieronder aan mij.

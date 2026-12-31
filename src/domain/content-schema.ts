@@ -507,6 +507,8 @@ export const tekstenSchema = z.object({
     geldig: z.array(tekst).min(1),
     toetsers_titel: tekst,
     meekijkers_titel: tekst,
+    /** Bij een uitkomst met melding_toetsers (rood): de toetsers zijn op de hoogte. */
+    toetsers_ingelicht: tekst,
     toetser_uitleg: tekst,
     wat_nu_titel: tekst,
     vragen_hint: tekst,

@@ -306,6 +306,7 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
                     <li key={n}><strong>{n}</strong>{kleur.vervolgactie === "toetsing" && <><br />{ta.toetser_uitleg}</>}</li>
                   ))}
                 </ul>
+                {kleur.melding_toetsers && kleur.vervolgactie !== "toetsing" && <p>{ta.toetsers_ingelicht}</p>}
               </>
             ) : (
               <>
