@@ -49,7 +49,9 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   const verder = actief.getByRole("button", { name: "Volgende →" });
   for (let i = 0; i < 60 && (await verder.count()); i++) {
     if ((await actief.locator(".keuze__opties input:checked").count()) === 0) {
-      await actief.locator(".keuze__opties label").getByText("Nee", { exact: true }).first().click();
+      // "Nee" waar dat kan; vragen zonder "Nee" (zoals over beheer) krijgen het eerste antwoord.
+      const nee = actief.locator(".keuze__opties label").getByText("Nee", { exact: true });
+      await ((await nee.count()) ? nee.first() : actief.locator(".keuze__opties label").first()).click();
     }
     await verder.click();
   }

@@ -37,6 +37,18 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## regelset 0.10.0: vragen over beheer en onderhoud
+
+- Nieuw: vier vragen over beheer en onderhoud onder Gebruik en beheer (bron: sheet "Check 7 · Beheer, onderhoud en
+  eigenaarschap"). Geen zevende check, maar een verdieping zoals de privacy- en AI-vragen.
+- Alleen als Copilot workflows, HubBI, AI Flows of Claude Code in het advies staat (hoofdtool of aanvullende tool), of
+  een tool buiten de toolbox; niet bij Experiment. De vragen over afstemming en vertrek alleen bij Teamgebruik en
+  Organisatiebreed gebruik. Vraag 01 van de sheet is Gebruik en beheer zelf en wordt niet opnieuw gesteld.
+- Per antwoord een maatregel (bij "Waar moet je rekening mee houden?" en als voorwaarde). "Nog onbekend" (beheerder) en
+  "Nee" of "Nog niet te beoordelen" (onderhoud) maken de uitkomst minstens geel. Toetser: architect Digitale Ontwikkeling.
+- "Applicatie" heet in de vragen "oplossing", zoals in de rest van de tool.
+- TODO: valideren door toetsers (tools, maatregelen en kleuren zijn een voorstel).
 ## inlogpagina zonder welkom
 
 - De inlogpagina toont alleen het inloggen; de welkomsttekst staat op het startscherm van een nieuw idee.

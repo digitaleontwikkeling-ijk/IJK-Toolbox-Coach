@@ -135,3 +135,33 @@ test("aanvullende vraag 'Weet ik niet zeker' → Eerst toetsen, met beide toetse
   await expect(card).toContainText("AI governance & compliance officer");
   await expect(card).toContainText("architect Digitale Ontwikkeling");
 });
+
+test("beheer en onderhoud (regelset 0.10): alleen bij een bouwtool en niet bij Experiment; maatregel op de adviescard", async ({ page }) => {
+  await login(page, "Testmedewerker Chris");
+  await naarStap3(page, "Een overzicht van verlof voor mijn team (testscenario).");
+  await page.getByRole("button", { name: "Zelf een tool kiezen" }).click();
+  await page.locator(`label[for="tool-claude_code"]`).click();
+  await naarChecks(page, "Claude Code past, verder →");
+
+  const groep = page.getByRole("group", { name: "Over het beheer van je oplossing" });
+  await kies(page, "afhankelijkheid", "Experiment");
+  await expect(groep).toHaveCount(0);
+  // Persoonlijk gebruik: alleen wie beheert en of die het kan onderhouden.
+  await kies(page, "afhankelijkheid", "Persoonlijk gebruik");
+  await expect(groep).toBeVisible();
+  await expect(groep).toContainText("Wie gaat de oplossing beheren?");
+  await expect(page.locator("#veld-beheer_afgestemd")).toHaveCount(0);
+  // Teamgebruik: ook afstemming en vertrek.
+  await kies(page, "afhankelijkheid", "Teamgebruik");
+  await expect(page.locator("#veld-beheer_vertrek")).toBeVisible();
+  const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  expect(r.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
+
+  await kies(page, "beheer_vertrek", "Afhankelijk van één persoon");
+  await kiesImpact(page);
+  await rustigeVerdieping(page);
+  await geenRodeVlaggen(page);
+  await page.getByRole("button", { name: "Bekijk het advies →" }).click();
+  const card = page.locator(".adviescard");
+  await expect(card).toContainText("Zorg dat een tweede persoon de oplossing kent en kan overnemen");
+});

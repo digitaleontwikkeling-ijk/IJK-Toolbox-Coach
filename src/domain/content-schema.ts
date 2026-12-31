@@ -116,6 +116,10 @@ export const GEGEVEN_IDS = [
   "ai_transparantie",
   "ai_toezicht",
   "ai_uitlegbaarheid",
+  "beheer_beheerder",
+  "beheer_afgestemd",
+  "beheer_onderhoud",
+  "beheer_vertrek",
 ] as const;
 export type GegevenId = (typeof GEGEVEN_IDS)[number];
 /** DPIA-indicatoren kunnen ook uit de extra vraag over bijzondere persoonsgegevens komen. */
@@ -123,7 +127,7 @@ export const DPIA_BRONNEN = [...GEGEVEN_IDS, "bijzondere_persoonsgegevens"] as c
 
 const gegevenSchema = z.object({
   id: z.enum(GEGEVEN_IDS),
-  spoor: z.enum(["basis", "dpia", "ai"]),
+  spoor: z.enum(["basis", "dpia", "ai", "beheer"]),
   /** Onder welke check de vraag verschijnt. */
   plek: id,
   naam: tekst,
@@ -162,6 +166,32 @@ export const regelsetSchema = z
       /** Van laag naar hoog. */
       klassen: z.array(klasseMetMinimum).min(1),
       regels: z.array(z.object({ gegeven: z.enum(GEGEVEN_IDS), antwoord: id, klasse: id, voorwaarde: tekst.optional() })),
+      motivatie: tekst,
+    }),
+    /**
+     * Beheer en onderhoud (regelset 0.10): vragen onder Gebruik en beheer, alleen bij tools waarmee je iets bouwt dat
+     * beheerd moet worden. Wanneer welke vraag verschijnt, staat in src/domain/verdieping.ts.
+     */
+    beheer: z.object({
+      toetser: id,
+      /** Tools (id uit tools.yaml) waarbij de vragen verschijnen, als hoofdtool of als aanvullende tool. */
+      tools: z.array(id).min(1),
+      /** Ook bij een tool buiten de IJK Toolbox. */
+      ook_bij_tool_buiten_toolbox: z.boolean(),
+      /** Antwoorden bij Gebruik en beheer waarbij de vragen niet verschijnen (bijvoorbeeld Experiment). */
+      niet_bij: z.array(id).default([]),
+      /** Antwoorden bij Gebruik en beheer die structureel gebruik door anderen zijn (dan ook de vragen over afstemming en vertrek). */
+      structureel: z.array(id).min(1),
+      /** Per antwoord: wat je moet regelen, eventueel met een minimale kleur en alleen bij bepaald gebruik. */
+      regels: z.array(
+        z.object({
+          gegeven: z.enum(GEGEVEN_IDS),
+          antwoord: id,
+          maatregel: tekst,
+          minimale_uitkomst: id.optional(),
+          alleen_bij: z.array(id).optional(),
+        }),
+      ),
       motivatie: tekst,
     }),
     /** "Weet ik niet zeker" bij een aanvullende vraag: minstens deze kleur, met deze toetsers. */
@@ -245,6 +275,16 @@ export const regelsetSchema = z
     for (const regel of r.ai_risico.regels) {
       if (!aiKlassen.has(regel.klasse)) fout(`ai_risico: onbekende klasse "${regel.klasse}"`);
       if (!antwoordBestaat(regel.gegeven, regel.antwoord)) fout(`ai_risico: onbekend antwoord "${regel.antwoord}" bij ${regel.gegeven}`);
+    }
+    if (!toetserIds.has(r.beheer.toetser)) fout(`beheer: onbekende toetser "${r.beheer.toetser}"`);
+    const gebruik = checkById.get("afhankelijkheid");
+    const gebruikBestaat = (a: string) => gebruik?.antwoorden.some((x) => x.id === a) ?? false;
+    for (const a of [...r.beheer.niet_bij, ...r.beheer.structureel]) if (!gebruikBestaat(a)) fout(`beheer: onbekend antwoord "${a}" bij Gebruik en beheer`);
+    for (const regel of r.beheer.regels) {
+      if (!regel.gegeven.startsWith("beheer_")) fout(`beheer: regel bij "${regel.gegeven}" is geen beheervraag`);
+      if (!antwoordBestaat(regel.gegeven, regel.antwoord)) fout(`beheer: onbekend antwoord "${regel.antwoord}" bij ${regel.gegeven}`);
+      if (regel.minimale_uitkomst && !kleurIds.has(regel.minimale_uitkomst)) fout(`beheer: onbekende kleur "${regel.minimale_uitkomst}"`);
+      for (const a of regel.alleen_bij ?? []) if (!gebruikBestaat(a)) fout(`beheer: onbekend antwoord "${a}" bij Gebruik en beheer`);
     }
     if (!kleurIds.has(r.rode_vlag_onzeker.minimale_uitkomst)) {
       fout(`rode_vlag_onzeker: onbekende kleur "${r.rode_vlag_onzeker.minimale_uitkomst}"`);
@@ -588,6 +628,7 @@ export const tekstenSchema = z.object({
     weten_titel: tekst, weten: z.array(tekst).min(1),
     privacy_feiten: z.array(z.string()), ai_feiten: z.array(z.string()),
     privacy_vragen: z.array(z.string()), ai_vragen: z.array(z.string()),
+    beheer_groep: tekst, beheer_vragen: z.array(z.string()),
     namen: z.record(z.string(), tekst),
     zinnen: z.record(z.string(), z.record(z.string(), tekst)),
   }),
@@ -610,6 +651,8 @@ export const tekstenSchema = z.object({
     ai_titel: tekst,
     ai_intro: tekst,
     ai_intro_onzeker: tekst,
+    beheer_titel: tekst,
+    beheer_intro: tekst,
     tool_voorstel: tekst,
     voortgang: tekst,
     voortgang_een: tekst,

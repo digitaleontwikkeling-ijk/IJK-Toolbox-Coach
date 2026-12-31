@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.9.7"
+versie: "0.10.0"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -324,6 +324,42 @@ rode_vlaggen:
       - { id: vlag_vastleggen, tekst: "Schrijf op wat de oplossing doet, waar hij draait en wat je doet als hij niet werkt, zodat een collega hem kan overnemen." }
       - { id: vlag_ijk_omgeving, tekst: "Laat de oplossing draaien op een IJK-omgeving of IJK-account, niet op je eigen account of laptop. Team DO helpt je daarbij." }
 
+# Beheer en onderhoud (regelset 0.10). Uitgangspunt: geen structureel gebruik zonder eigenaar, beheerder en
+# passende achtervang. De vragen (bij gegevens, spoor beheer) verschijnen onder Gebruik en beheer als een van deze
+# tools in het advies staat (hoofdtool of aanvullende tool), behalve bij "niet_bij". De vragen over afstemming en
+# vertrek alleen bij structureel gebruik door anderen.
+# regels: per antwoord de maatregel (op de adviescard bij "Waar moet je rekening mee houden?" en als voorwaarde bij
+#   "Aan de slag met voorwaarden"), eventueel met een minimale kleur en alleen bij bepaald gebruik (alleen_bij).
+#   Teamgebruik en organisatiebreed gebruik zijn al "Eerst laten toetsen"; daar beoordeelt de architect het beheer.
+# TODO: valideren door toetsers (welke tools, de maatregelen en de kleuren zijn een voorstel)
+beheer:
+  toetser: toetser_architect
+  tools: [copilot_workflows, hubbi, ai_flows, claude_code]
+  ook_bij_tool_buiten_toolbox: true
+  niet_bij: [experiment]
+  structureel: [team, bedrijf]
+  regels:
+    - { gegeven: beheer_beheerder, antwoord: onbekend, minimale_uitkomst: geel,
+        maatregel: Spreek af wie de oplossing gaat beheren voordat je hem vast gaat gebruiken. }
+    - { gegeven: beheer_beheerder, antwoord: ikzelf, alleen_bij: [team, bedrijf],
+        maatregel: "Regel een collega als achtervang, zodat de oplossing blijft werken als jij er niet bent." }
+    - { gegeven: beheer_afgestemd, antwoord: nee,
+        maatregel: "Stem met je team of leidinggevende af wie eigenaar is, wie de oplossing beheert en wie de achtervang is." }
+    - { gegeven: beheer_afgestemd, antwoord: gedeeltelijk,
+        maatregel: "Maak de afspraken over eigenaar, beheer en achtervang compleet." }
+    - { gegeven: beheer_onderhoud, antwoord: nee, minimale_uitkomst: geel,
+        maatregel: "Zorg dat de beheerder de oplossing kan onderhouden, bijvoorbeeld met hulp van Team Digitale Ontwikkeling." }
+    - { gegeven: beheer_onderhoud, antwoord: onbekend, minimale_uitkomst: geel,
+        maatregel: Zoek uit wat het onderhoud van de oplossing vraagt en of de beheerder dat kan. }
+    - { gegeven: beheer_onderhoud, antwoord: ondersteuning,
+        maatregel: "Spreek af wie de beheerder helpt bij het onderhoud, bijvoorbeeld Team Digitale Ontwikkeling." }
+    - { gegeven: beheer_vertrek, antwoord: overdracht_voorbereiden,
+        maatregel: "Leg vast hoe de oplossing werkt en waar hij draait, zodat een collega hem kan overnemen." }
+    - { gegeven: beheer_vertrek, antwoord: een_persoon,
+        maatregel: "Zorg dat een tweede persoon de oplossing kent en kan overnemen, en leg vast hoe hij werkt." }
+  # Tekst in "Waarom deze kleur?" als het beheer de kleur verhoogde.
+  motivatie: het beheer van de oplossing is nog niet geregeld
+
 # "Weet ik niet zeker" bij een aanvullende vraag: de uitkomst is minstens deze kleur en beide toetsers
 # kijken mee, zodat er altijd iemand naar de twijfel kijkt (keuze IJK, regelset 0.9).
 # {kort} = de korte omschrijving van de vraag(en). TODO: valideren door toetsers
@@ -522,6 +558,54 @@ gegevens:
       - { id: onbekend, label: Weet ik niet zeker }
 
 # Privacy (pre-DPIA): telling van de acht indicatoren. "Ja" en "weet ik niet zeker" tellen allebei mee.
+  # ---- Beheer en onderhoud (regelset 0.10): onder Gebruik en beheer, alleen bij tools waarmee je iets bouwt dat
+  #      beheerd moet worden (zie beheer: hieronder). Bron: sheet "Check 7 · Beheer, onderhoud en eigenaarschap"
+  #      (dec. 2026); vraag 01 van de sheet is de check Gebruik en beheer zelf en wordt niet opnieuw gesteld.
+  #      TODO: valideren door toetsers
+  - id: beheer_beheerder
+    spoor: beheer
+    plek: afhankelijkheid
+    naam: Beheerder
+    vraag: Wie gaat de oplossing beheren?
+    uitleg: De beheerder zorgt dat de oplossing blijft werken, bijvoorbeeld door fouten op te lossen en aanpassingen te doen.
+    antwoorden:
+      - { id: ikzelf, label: Ikzelf }
+      - { id: ikzelf_achtervang, label: Ikzelf met achtervang }
+      - { id: collega_team, label: Collega/team }
+      - { id: centraal, label: Afgesproken centraal beheer }
+      - { id: onbekend, label: Nog onbekend }
+  - id: beheer_afgestemd
+    spoor: beheer
+    plek: afhankelijkheid
+    naam: Afstemming over het beheer
+    vraag: Is het beheer binnen je team of afdeling afgestemd?
+    uitleg: Bijvoorbeeld met je leidinggevende. Wie is eigenaar, wie beheert en wie neemt het over bij afwezigheid?
+    antwoorden:
+      - { id: ja, label: "Ja, inclusief eigenaar en achtervang" }
+      - { id: gedeeltelijk, label: Gedeeltelijk }
+      - { id: nee, label: "Nee, nog niet" }
+  - id: beheer_onderhoud
+    spoor: beheer
+    plek: afhankelijkheid
+    naam: Onderhoud
+    vraag: Kan de beheerder de oplossing onderhouden?
+    uitleg: Bijvoorbeeld als een koppeling, bron of instructie verandert, of als er een fout optreedt.
+    antwoorden:
+      - { id: zelfstandig, label: "Ja, zelfstandig" }
+      - { id: ondersteuning, label: Met ondersteuning }
+      - { id: nee, label: "Nee" }
+      - { id: onbekend, label: Nog niet te beoordelen }
+  - id: beheer_vertrek
+    spoor: beheer
+    plek: afhankelijkheid
+    naam: Als de beheerder vertrekt
+    vraag: Wat gebeurt er als de beheerder vertrekt?
+    uitleg: Blijft de oplossing werken als de beheerder ander werk gaat doen of bij IJK vertrekt?
+    antwoorden:
+      - { id: collega_neemt_over, label: Collega neemt over }
+      - { id: overdracht_voorbereiden, label: Overdracht moet nog worden voorbereid }
+      - { id: een_persoon, label: Afhankelijk van één persoon }
+
 # Alleen als er persoonsgegevens zijn, of als de medewerker dat niet zeker weet (Data).
 # Bron per indicator: een gegeven hierboven, of bijzondere_persoonsgegevens (extra vraag bij Data).
 dpia:
