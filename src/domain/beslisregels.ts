@@ -14,7 +14,7 @@
  *   uitkomst verhogen tot een minimale kleur (regelset: dpia.klassen en ai_risico.klassen).
  */
 import type { Antwoord, Check, Deelvraag, Kleur, Regelset, Vervolgactie } from "./content-schema";
-import { analyseer, evalueerAi, evalueerBeheer, evalueerDpia, type AiUitkomst, type BeheerUitkomst, type DpiaUitkomst, type Feit } from "./verdieping";
+import { analyseer, beheerVanToepassing, evalueerAi, evalueerBeheer, evalueerDpia, type AiUitkomst, type BeheerUitkomst, type DpiaUitkomst, type Feit } from "./verdieping";
 
 /** Antwoord op een extra vraag: ja, nee, of (als de vraag dat toestaat) "weet ik niet zeker". */
 export type ExtraAntwoord = boolean | "onzeker";
@@ -130,6 +130,8 @@ export function extraVraagVanToepassing(extraId: string, invoer: BeslisInvoer, r
 export function rodeVlagVanToepassing(vlagId: string, invoer: BeslisInvoer, regelset: Regelset): boolean {
   const v = regelset.rode_vlaggen.find((x) => x.id === vlagId);
   if (!v) return false;
+  // Worden de vragen over beheer gesteld, dan vervalt de aanvullende vraag die hetzelfde vraagt (regelset 0.10.1).
+  if (regelset.beheer.vervangt_rode_vlag === v.id && beheerVanToepassing(invoer, regelset)) return false;
   if (!v.toon_bij) return true;
   return gekozenIds(invoer, v.toon_bij.check).some((id) => v.toon_bij!.antwoorden.includes(id));
 }
