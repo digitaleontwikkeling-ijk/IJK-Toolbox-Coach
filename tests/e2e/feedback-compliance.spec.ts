@@ -8,20 +8,20 @@ import { beantwoordFase1, login, vinkAan } from "./hulp";
 
 test("T02: een vaag doel krijgt eerst de vraag om een concreet werkdoel", async ({ page }) => {
   await login(page, "Testmedewerker Anna", { weergave: "gesprek" });
-  await page.getByLabel("Jouw idee").fill("Ik wil iets met AI om tijd te besparen.");
+  await page.getByLabel("Jouw use case").fill("Ik wil iets met AI om tijd te besparen.");
   await page.getByRole("button", { name: "Volgende →" }).click();
   await expect(page.locator(".foutmelding")).toContainText("Je beschrijving is nog te algemeen om een tool te adviseren.");
   await expect(page.getByRole("heading", { name: /Vraag 1 van/ })).toHaveCount(0);
 
   // Concreet gemaakt: dan wel de vragen.
-  await page.getByLabel("Jouw idee").fill("Ik wil uit fictieve vergadernotities een conceptactielijst maken voor mijn team.");
+  await page.getByLabel("Jouw use case").fill("Ik wil uit fictieve vergadernotities een conceptactielijst maken voor mijn team.");
   await page.getByRole("button", { name: "Volgende →" }).click();
   await expect(page.getByRole("heading", { name: /Vraag 1 van|Ik heb nog/ })).toBeVisible();
 });
 
 test("'Iets anders' zonder eigen antwoord: een melding die zegt wat je moet doen", async ({ page }) => {
   await login(page, "Testmedewerker Anna");
-  await page.getByLabel("Jouw idee").fill("Ik wil uit fictieve vergadernotities een conceptactielijst maken voor mijn team.");
+  await page.getByLabel("Jouw use case").fill("Ik wil uit fictieve vergadernotities een conceptactielijst maken voor mijn team.");
   await page.getByRole("button", { name: "Volgende →" }).click();
   const eerste = page.locator('[id^="veld-verduidelijking-"]', { has: page.getByRole("group", { name: /Waar staan de gegevens/ }) });
   const veld = (await eerste.getAttribute("id"))!.replace(/^veld-/, "");
@@ -33,5 +33,5 @@ test("'Iets anders' zonder eigen antwoord: een melding die zegt wat je moet doen
 
   // Tooladvies: mogelijk passend, geen toestemming.
   await beantwoordFase1(page);
-  await expect(page.locator(".tool-toetsing")).toContainText("Of je deze tool voor jouw idee mag gebruiken en welke voorwaarden daarbij gelden, ontdek je in de volgende stap.");
+  await expect(page.locator(".tool-toetsing")).toContainText("Of je deze tool voor jouw use case mag gebruiken en welke voorwaarden daarbij gelden, ontdek je in de volgende stap.");
 });

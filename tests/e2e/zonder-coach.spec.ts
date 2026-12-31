@@ -4,7 +4,7 @@ import { beantwoordFase1, geenRodeVlaggen, kies, kiesImpact, login, naarChecks }
 
 test("zonder coach: alles handmatig invullen geeft een advies", async ({ page }) => {
   await login(page, "Testmedewerker Chris");
-  await page.getByLabel("Jouw idee").fill("Notulen van het teamoverleg automatisch laten maken.");
+  await page.getByLabel("Jouw use case").fill("Notulen van het teamoverleg automatisch laten maken.");
   await page.getByRole("button", { name: "Volgende →" }).click();
   // De vragen vóór het tooladvies komen uit de content: ook zonder coach.
   await beantwoordFase1(page);

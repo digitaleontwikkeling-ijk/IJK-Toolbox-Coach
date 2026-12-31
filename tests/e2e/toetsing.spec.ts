@@ -152,7 +152,7 @@ test("beheerder ziet alle adviezen en de inhoud, zonder besluitformulier", async
 
 test("na het inloggen begint iedereen op de pagina die bij de rol hoort; alleen medewerkers zien Nieuw idee", async ({ page }) => {
   for (const [naam, pad, eerste] of [
-    ["Testmedewerker Bram", "/wizard", "Nieuw idee"],
+    ["Testmedewerker Bram", "/wizard", "Nieuwe use case"],
     ["Testtoetser Compliance", "/toetsing", "Toetsing"],
     ["Testtoetser Architect", "/toetsing", "Toetsing"],
     ["Testbeheerder", "/beheer", "Beheer"],
@@ -163,7 +163,7 @@ test("na het inloggen begint iedereen op de pagina die bij de rol hoort; alleen 
     await expect(menu.first()).toHaveText(eerste);
     // Alleen medewerkers dienen ideeën in; toetsers en beheerders niet.
     const medewerker = naam.startsWith("Testmedewerker");
-    await expect(menu.filter({ hasText: "Nieuw idee" })).toHaveCount(medewerker ? 1 : 0);
+    await expect(menu.filter({ hasText: "Nieuwe use case" })).toHaveCount(medewerker ? 1 : 0);
     await expect(menu.filter({ hasText: "Mijn aanvragen" })).toHaveCount(medewerker ? 1 : 0);
     if (!medewerker) {
       await page.goto("/wizard");

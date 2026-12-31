@@ -22,7 +22,7 @@ test("demo: medewerker → toetsers → besluit, beheer, en geen WCAG-overtredin
   await login(page, "Testmedewerker Anna");
   await expect(page).toHaveURL(new RegExp(`${B}/wizard/(\\?concept=.*)?$`));
   await page.getByRole("button", { name: "Start een gesprek met de IJK Toolbox Coach" }).click();
-  await page.getByLabel("Jouw idee").fill("HR-gegevens van mijn afdeling wekelijks automatisch in AFAS verwerken.");
+  await page.getByLabel("Jouw use case").fill("HR-gegevens van mijn afdeling wekelijks automatisch in AFAS verwerken.");
   await page.getByRole("button", { name: "Volgende →" }).click();
   // Eerst de vragen (één tegelijk); pas daarna het tooladvies.
   const vraagKop = page.locator("h2").filter({ hasText: /^(Ik heb nog|Vraag \d+ van \d+)/ });

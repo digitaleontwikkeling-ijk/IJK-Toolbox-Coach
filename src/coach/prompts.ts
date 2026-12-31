@@ -71,7 +71,7 @@ const standaard = (c: Content) => samenvoegen(c.adviesregels.regels, {}, c.tools
 
 function spelregelsTekst(c: Content, tool?: string): string {
   if (tool === ANDERE_TOOL) {
-    return "De medewerker koos een tool die (nog) niet in de IJK Toolbox zit. Daarvoor zijn geen spelregels; het idee gaat altijd ter toetsing naar beide toetsers.";
+    return "De medewerker koos een tool die (nog) niet in de IJK Toolbox zit. Daarvoor zijn geen spelregels; de use case gaat altijd ter toetsing naar beide toetsers.";
   }
   const ids = tool && c.spelregels[tool] ? [tool] : Object.keys(c.spelregels);
   return ids

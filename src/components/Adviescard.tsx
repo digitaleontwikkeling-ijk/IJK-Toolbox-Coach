@@ -411,7 +411,7 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
             {onVraag && <button type="button" className="knop knop--secundair" onClick={onVraag}>Vraag stellen</button>}
             {onOpnieuw && (
               <button type="button" className="knop knop--secundair" onClick={onOpnieuw}>
-                {advies.status === "advies_gegeven" ? "Opnieuw beginnen" : "Nieuw idee"}
+                {advies.status === "advies_gegeven" ? "Opnieuw beginnen" : "Nieuwe use case"}
               </button>
             )}
           </div>

@@ -43,6 +43,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## teksten: "use case" in plaats van "idee"
+
+- Overal in de interface heet het idee van de medewerker nu "use case": "Nieuwe use case" in het menu, "Jouw use case",
+  "Vertel me over jouw use case!", "Welke tool past bij mijn use case?", het advies, de uitleg en de meldingen over een
+  onafgemaakte use case (keuze IJK).
 ## opmaak: aanvragen met de naam van de use case, en zoeken
 
 - Bij Mijn aanvragen, Toetsing en Beheer is de naam van de use case (de eerste zin van de beschrijving) de titel van

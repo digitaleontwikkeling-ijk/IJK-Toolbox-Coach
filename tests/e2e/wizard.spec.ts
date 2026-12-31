@@ -45,7 +45,7 @@ test("volledige wizard met mock-coach: verzuimdashboard → Eerst toetsen, aanvr
   await expect(page.locator(".adviescard__boven")).toContainText("Jouw advies");
   await expect(card).toContainText("Geadviseerde tool: Claude Code");
   await expect(card.getByRole("heading", { name: "Waarom is toetsing nodig?" })).toBeVisible();
-  await expect(card).toContainText("Je idee moet eerst worden beoordeeld voordat je ermee aan de slag kunt.");
+  await expect(card).toContainText("Je use case moet eerst worden beoordeeld voordat je ermee aan de slag kunt.");
   await expect(card).toContainText("Claude Code");
   await expect(card).toContainText("Persoonsgegevens (Gegevens), Mijn afdeling of team (Gebruikers) en Serieuze gevolgen (Gevolgen – Vertrouwelijkheid).");
   await expect(card).toContainText("AI governance & compliance officer");
@@ -79,7 +79,7 @@ test("Er is iets veranderd: wizard start opnieuw met vorige antwoorden en geeft 
   await page.getByRole("button", { name: /Er is iets veranderd/ }).first().click();
   await page.waitForURL(/\/wizard\?concept=/);
   await expect(page.getByText("Je past een eerder advies aan")).toBeVisible();
-  await expect(page.getByLabel("Jouw idee")).toHaveValue(/verzuimdashboard/);
+  await expect(page.getByLabel("Jouw use case")).toHaveValue(/verzuimdashboard/);
 
   await page.getByRole("button", { name: "Volgende →" }).click();
   await naarChecks(page, "Claude Code past, verder →");
