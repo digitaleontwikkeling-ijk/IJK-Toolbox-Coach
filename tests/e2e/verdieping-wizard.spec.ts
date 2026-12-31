@@ -146,6 +146,7 @@ test("beheer en onderhoud (regelset 0.10): alleen bij een bouwtool en niet bij E
   const groep = page.getByRole("group", { name: "Over het beheer van je oplossing" });
   await kies(page, "afhankelijkheid", "Experiment");
   await expect(groep).toHaveCount(0);
+  await expect(page.locator("#veld-proces_zonder_eigenaar")).toBeVisible();
   // Persoonlijk gebruik: alleen wie beheert en of die het kan onderhouden.
   await kies(page, "afhankelijkheid", "Persoonlijk gebruik");
   await expect(groep).toBeVisible();
@@ -154,6 +155,8 @@ test("beheer en onderhoud (regelset 0.10): alleen bij een bouwtool en niet bij E
   // Teamgebruik: ook afstemming en vertrek.
   await kies(page, "afhankelijkheid", "Teamgebruik");
   await expect(page.locator("#veld-beheer_vertrek")).toBeVisible();
+  // De aanvullende vraag "Beheer en verantwoordelijkheid" vervalt dan (regelset 0.10.1).
+  await expect(page.locator("#veld-proces_zonder_eigenaar")).toHaveCount(0);
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(r.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
 

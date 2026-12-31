@@ -182,6 +182,8 @@ export const regelsetSchema = z
       niet_bij: z.array(id).default([]),
       /** Antwoorden bij Gebruik en beheer die structureel gebruik door anderen zijn (dan ook de vragen over afstemming en vertrek). */
       structureel: z.array(id).min(1),
+      /** Aanvullende vraag die vervalt als de beheervragen worden gesteld. */
+      vervangt_rode_vlag: id.optional(),
       /** Per antwoord: wat je moet regelen, eventueel met een minimale kleur en alleen bij bepaald gebruik. */
       regels: z.array(
         z.object({
@@ -280,6 +282,9 @@ export const regelsetSchema = z
     const gebruik = checkById.get("afhankelijkheid");
     const gebruikBestaat = (a: string) => gebruik?.antwoorden.some((x) => x.id === a) ?? false;
     for (const a of [...r.beheer.niet_bij, ...r.beheer.structureel]) if (!gebruikBestaat(a)) fout(`beheer: onbekend antwoord "${a}" bij Gebruik en beheer`);
+    if (r.beheer.vervangt_rode_vlag && !r.rode_vlaggen.some((v) => v.id === r.beheer.vervangt_rode_vlag)) {
+      fout(`beheer: onbekende aanvullende vraag "${r.beheer.vervangt_rode_vlag}"`);
+    }
     for (const regel of r.beheer.regels) {
       if (!regel.gegeven.startsWith("beheer_")) fout(`beheer: regel bij "${regel.gegeven}" is geen beheervraag`);
       if (!antwoordBestaat(regel.gegeven, regel.antwoord)) fout(`beheer: onbekend antwoord "${regel.antwoord}" bij ${regel.gegeven}`);

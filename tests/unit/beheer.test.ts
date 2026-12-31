@@ -69,3 +69,17 @@ describe("beheer en onderhoud", () => {
     expect(l.find((x) => x.id === "beheer_onderhoud.ondersteuning")?.risico).toBe("Onderhoud: met ondersteuning");
   });
 });
+
+describe("aanvullende vraag over beheer (regelset 0.10.1)", () => {
+  it("vervalt als de beheervragen worden gesteld, en telt dan ook niet mee", async () => {
+    const { rodeVlagVanToepassing } = await import("@/domain/beslisregels");
+    expect(regelset.beheer.vervangt_rode_vlag).toBe("proces_zonder_eigenaar");
+    expect(rodeVlagVanToepassing("proces_zonder_eigenaar", met("team", { tools: ["hubbi"] }), regelset)).toBe(false);
+    expect(rodeVlagVanToepassing("proces_zonder_eigenaar", met("team", { tools: ["m365_copilot"] }), regelset)).toBe(true);
+    expect(rodeVlagVanToepassing("proces_zonder_eigenaar", met("experiment", { tools: ["hubbi"] }), regelset)).toBe(true);
+    // Een oud "ja" op de vervallen vraag maakt de uitkomst niet rood.
+    const i = met("team", { tools: ["hubbi"] }, ALLES_GOED);
+    const u = evalueer({ ...i, rodeVlaggen: { ...i.rodeVlaggen, proces_zonder_eigenaar: true } }, regelset);
+    expect(u.kleur).toBe("oranje");
+  });
+});

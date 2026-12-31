@@ -5,10 +5,10 @@
  * aangepast, of niet gevraagd omdat het uit een ander antwoord volgde). Pure functie: alles komt uit het
  * vastgelegde advies en de regelset. Het gesprek met de coach staat hier bewust niet in.
  */
-import { rodeVlagVanToepassing, type CheckAntwoord } from "./beslisregels";
+import { rodeVlagVanToepassing, toolsInAdvies, type CheckAntwoord } from "./beslisregels";
 import type { Regelset, ToolsConfig } from "./content-schema";
 import { ANDERE_TOOL } from "./content-schema";
-import type { Feit } from "./verdieping";
+import { beheerVanToepassing, type Feit } from "./verdieping";
 
 export type Herkomst = "zelf" | "voorstel" | "aangepast" | "afgeleid" | "niet_gesteld";
 
@@ -119,13 +119,26 @@ export function antwoordenOverzicht(regelset: Regelset, tools: ToolsConfig, a: O
   }
 
   // ---------- Aanvullende vragen ----------
-  const invoer = { checks: a.antwoorden.checks, rodeVlaggen: a.rodeVlaggen };
+  const invoer = {
+    checks: a.antwoorden.checks,
+    rodeVlaggen: a.rodeVlaggen,
+    tools: toolsInAdvies(a.tooladvies),
+    toolBuitenToolbox: a.tooladvies.tool === ANDERE_TOOL,
+  };
   groepen.push({
     titel: "Laatste controle",
     regels: regelset.rode_vlaggen.map((r) =>
       rodeVlagVanToepassing(r.id, invoer, regelset)
         ? { vraag: r.vraag, antwoord: jaNee(a.rodeVlaggen[r.id]), ...(v === null ? {} : { herkomst: "zelf" as const }) }
-        : { vraag: r.vraag, antwoord: "—", herkomst: "niet_gesteld" as const, toelichting: "niet van toepassing bij deze antwoorden" },
+        : {
+            vraag: r.vraag,
+            antwoord: "—",
+            herkomst: "niet_gesteld" as const,
+            toelichting:
+              regelset.beheer.vervangt_rode_vlag === r.id && beheerVanToepassing(invoer, regelset)
+                ? "vervallen: de vragen over beheer en onderhoud zijn gesteld"
+                : "niet van toepassing bij deze antwoorden",
+          },
     ),
   });
   return groepen;

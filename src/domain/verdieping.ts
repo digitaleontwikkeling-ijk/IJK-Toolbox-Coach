@@ -151,11 +151,13 @@ const raaktMensen = (c: Context) => aiActief(c) && c.waarde("ai_invloed") !== un
  * Beheer en onderhoud: alleen als een tool uit regelset.beheer.tools in het advies staat (of een tool buiten de
  * toolbox), en Gebruik en beheer is beantwoord met iets anders dan bijvoorbeeld Experiment.
  */
-const beheerActief = (c: Context) => {
-  const b = c.regelset.beheer;
-  const tool = (c.invoer.tools ?? []).some((t) => b.tools.includes(t)) || (b.ook_bij_tool_buiten_toolbox && c.invoer.toolBuitenToolbox === true);
-  return tool && c.afhankelijkheid.length > 0 && !c.afhankelijkheid.every((a) => b.niet_bij.includes(a));
-};
+export function beheerVanToepassing(invoer: Pick<VerdiepingInvoer, "checks" | "tools" | "toolBuitenToolbox">, regelset: Regelset): boolean {
+  const b = regelset.beheer;
+  const gebruik = gekozen(invoer as VerdiepingInvoer, "afhankelijkheid");
+  const tool = (invoer.tools ?? []).some((t) => b.tools.includes(t)) || (b.ook_bij_tool_buiten_toolbox && invoer.toolBuitenToolbox === true);
+  return tool && gebruik.length > 0 && !gebruik.every((a) => b.niet_bij.includes(a));
+}
+const beheerActief = (c: Context) => beheerVanToepassing(c.invoer, c.regelset);
 /** Structureel gebruik door anderen (team of organisatie): ook de vragen over afstemming en vertrek. */
 const structureel = (c: Context) => beheerActief(c) && heeftEen(c.afhankelijkheid, ...c.regelset.beheer.structureel);
 

@@ -8,7 +8,7 @@
 # Nog NIET gevalideerd door beide toetsers.
 # TODO: valideren door toetsers
 
-versie: "0.10.0"
+versie: "0.10.1"
 gevalideerd: false
 
 # Uitkomstkleuren, van laag naar hoog. De volgorde bepaalt welke kleur "het hoogst" is.
@@ -338,6 +338,8 @@ beheer:
   ook_bij_tool_buiten_toolbox: true
   niet_bij: [experiment]
   structureel: [team, bedrijf]
+  # Worden de beheervragen gesteld, dan vervalt deze aanvullende vraag (dezelfde informatie, keuze IJK, regelset 0.10.1).
+  vervangt_rode_vlag: proces_zonder_eigenaar
   regels:
     - { gegeven: beheer_beheerder, antwoord: onbekend, minimale_uitkomst: geel,
         maatregel: Spreek af wie de oplossing gaat beheren voordat je hem vast gaat gebruiken. }

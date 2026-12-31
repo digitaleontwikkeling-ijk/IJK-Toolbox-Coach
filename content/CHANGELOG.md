@@ -38,6 +38,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## regelset 0.10.1: aanvullende vraag over beheer vervalt bij de beheervragen
+
+- Worden de vragen over beheer en onderhoud gesteld, dan vervalt de aanvullende vraag "Beheer en verantwoordelijkheid"
+  (proces zonder eigenaar): dezelfde informatie wordt niet twee keer gevraagd (keuze IJK). Instelbaar met
+  `beheer.vervangt_rode_vlag`. In alle andere gevallen blijft de vraag zoals hij was.
 ## regelset 0.10.0: vragen over beheer en onderhoud
 
 - Nieuw: vier vragen over beheer en onderhoud onder Gebruik en beheer (bron: sheet "Check 7 · Beheer, onderhoud en

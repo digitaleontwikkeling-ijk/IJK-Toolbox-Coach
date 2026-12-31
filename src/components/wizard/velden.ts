@@ -49,7 +49,12 @@ export function verdiepingVan(content: Content, data: Data) {
 
 /** De aanvullende vragen die nu gesteld worden, met hun volgnummer. */
 export function zichtbareVlaggen(content: Content, data: Data) {
-  const invoer = { checks: data.checks, rodeVlaggen: data.rodeVlaggen };
+  const invoer = {
+    checks: data.checks,
+    rodeVlaggen: data.rodeVlaggen,
+    tools: toolsInAdvies(data.tooladvies),
+    toolBuitenToolbox: data.tooladvies?.tool === ANDERE_TOOL,
+  };
   return content.regelset.rode_vlaggen
     .filter((v) => rodeVlagVanToepassing(v.id, invoer, content.regelset))
     .map((v, i) => ({ vlag: v, nummer: i + 1 }));

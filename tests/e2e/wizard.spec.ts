@@ -91,6 +91,8 @@ test("Er is iets veranderd: wizard start opnieuw met vorige antwoorden en geeft 
   await kies(page, "autonomie", "Ondersteunen");
   await kiesImpact(page);
   await kies(page, "afhankelijkheid", "Experiment");
+  // Bij Experiment vervallen de beheervragen; de aanvullende vraag over beheer komt dan terug (regelset 0.10.1).
+  await kies(page, "proces_zonder_eigenaar", "Nee");
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
 
   await expect(page.getByRole("heading", { name: "Direct aan de slag", level: 2 })).toBeVisible();
@@ -130,8 +132,11 @@ test("rode vlag: Niet op deze manier, met alternatief en zonder aanvraagknop", a
   await kies(page, "open_zonder_toetsing", "Ja");
   // "AI beslist over mensen" verschijnt alleen bij Autonomie = Beslissen (regelset 0.8).
   await expect(page.locator("#veld-ai_beslist_over_mensen")).toHaveCount(0);
-  for (const v of ["persoonlijke_inlog_of_secrets", "proces_zonder_eigenaar"]) await kies(page, v, "Nee");
   await rustigeVerdieping(page);
+  // "Beheer en verantwoordelijkheid" vervalt als de beheervragen worden gesteld (regelset 0.10.1).
+  for (const v of ["persoonlijke_inlog_of_secrets", "proces_zonder_eigenaar"]) {
+    if (await page.locator(`#veld-${v}`).count()) await kies(page, v, "Nee");
+  }
   // Coach is onzeker over sommige checks: die moet de medewerker bevestigen of zijn al voorgesteld.
   await page.getByRole("button", { name: "Bekijk het advies →" }).click();
   const card = page.locator(".adviescard");
