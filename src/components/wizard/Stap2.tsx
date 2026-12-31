@@ -217,12 +217,15 @@ export function ToolKaart({ content, advies, ervaring }: {
         <p className="tool-begeleiding"><strong>{f1.begeleiding_titel}:</strong> {begeleiding}</p>
       )}
 
-      {/* 5. Beheer en licenties (ondergeschikt) */}
-      <p className="hulptekst tool-beheer">
-        {b
-          ? `${content.teksten.beheer_tool.replace("{naam}", b.naam).replace("{email}", b.email)}${b.licentie ? ` ${b.licentie}` : ""}`
-          : ta.beheer_onbekend}
-      </p>
+      {/* 5. Hoe krijg ik toegang tot deze tool? Beheer en licenties (tools.yaml). */}
+      <section className="tool-sectie tool-beheer" aria-labelledby="tool-toegang">
+        <h4 id="tool-toegang">{ta.toegang_titel}</h4>
+        <p>
+          {b
+            ? `${content.teksten.beheer_tool.replace("{naam}", b.naam).replace("{email}", b.email)}${b.licentie ? ` ${b.licentie}` : ""}`
+            : ta.beheer_onbekend}
+        </p>
+      </section>
 
       {/* 6. Spelregels voor <tool> */}
       <section className="tool-spelregels" aria-labelledby="tool-spelregels">

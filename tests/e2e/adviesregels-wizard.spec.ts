@@ -128,6 +128,7 @@ test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool
     "Microsoft 365 Copilot",
     "Waarom deze tool?",
     "Wanneer is deze tool minder geschikt?",
+    "Hoe krijg ik toegang tot deze tool?",
     "Spelregels voor Microsoft 365 Copilot",
     "Wat kun je ermee?",
     "Wanneer moet je extra opletten?",
@@ -137,7 +138,8 @@ test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool
   // Of je de tool mag gebruiken: onder "Mijn advies", niet midden in de toolkaart.
   await expect(page.locator(".tool-toetsing")).toContainText("ontdek je in de volgende stap");
   await expect(kaart.locator(".tool-toetsing")).toHaveCount(0);
-  await expect(kaart.locator(".tool-beheer")).toContainText("Beheer en licenties: ICT Driessen Groep (ict@driessengroep.nl).");
+  await expect(kaart.locator(".tool-beheer")).toContainText("Het beheer en de licenties liggen bij ICT Driessen Groep (ict@driessengroep.nl).");
+  await expect(kaart.getByRole("heading", { name: "Hoe krijg ik toegang tot deze tool?" })).toBeVisible();
   // Weggehaald: "Dit adviseer ik", "Wat je wilt bereiken", de reden over gebruik en "Dit is nog geen toestemming".
   await expect(kaart).not.toContainText("Dit adviseer ik");
   await expect(kaart).not.toContainText("Wat je wilt bereiken");
@@ -148,6 +150,6 @@ test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool
   await page.getByRole("button", { name: "Zelf een tool kiezen" }).click();
   await page.locator(`label[for="tool-azure_openai"]`).click();
   await expect(kaart.getByRole("heading", { name: "Spelregels voor Azure OpenAI" })).toBeVisible();
-  await expect(kaart.locator(".tool-beheer")).toHaveText("Beheer en licenties: voor deze tool nog niet vastgesteld.");
+  await expect(kaart.locator(".tool-beheer")).toContainText("Voor deze tool is nog niet vastgesteld wie het beheer en de licenties regelt.");
   await expect(kaart.getByRole("heading", { name: "Wanneer is deze tool minder geschikt?" })).toBeVisible();
 });
