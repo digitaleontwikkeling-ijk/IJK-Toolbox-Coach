@@ -66,10 +66,8 @@ test("compliance officer keurt goed met voorwaarden", async ({ page }) => {
   await page.getByRole("link", { name: referentie }).click();
   await expect(page.getByRole("heading", { name: `Aanvraag ${referentie}` })).toBeVisible();
   await expect(page.getByRole("link", { name: "anna@voorbeeld.invalid" })).toHaveAttribute("href", "mailto:anna@voorbeeld.invalid");
-  // Waarom deze aanvraag bij jouw rol hoort, en wat we van je vragen.
-  const waarom = page.locator("section", { has: page.getByRole("heading", { name: "Waarom krijg jij deze aanvraag?" }) });
-  await expect(waarom).toContainText("Je beoordeelt als AI governance & compliance officer.");
-  await expect(waarom).toContainText("Geef je advies: kan het zo");
+  // Het blok "Waarom krijg jij deze aanvraag?" is weggehaald.
+  await expect(page.getByRole("heading", { name: "Waarom krijg jij deze aanvraag?" })).toHaveCount(0);
   // Titel van de use case (eerste zin) en de volledige beschrijving.
   await expect(page.getByRole("heading", { name: "Use case: Een verzuimdashboard bouwen voor de afdeling met gegevens uit AFAS", level: 2 })).toBeVisible();
   const kaart = page.locator(".adviescard");

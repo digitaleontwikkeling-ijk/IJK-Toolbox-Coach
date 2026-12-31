@@ -46,6 +46,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## opmaak: toetsing zonder "Waarom krijg jij deze aanvraag?"
+
+- Bij het openen van een aanvraag zien toetsers het blok "Waarom krijg jij deze aanvraag?" niet meer (voegde niets toe,
+  tekst was onduidelijk). Afwijkingen van het voorstel van de coach blijven, als die er zijn, in een eigen blok staan.
 ## tools 0.24: accountaanvraag voor Azure OpenAI naar het beheer van AI Flows
 
 - Kiest een medewerker Azure OpenAI als hoofdtool, dan gaat de accountaanvraag naar het beheer van AI Flows (HR tech,
