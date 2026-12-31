@@ -35,10 +35,17 @@ test("een nieuw idee begint met het startscherm; na de knop volgen de stappenbal
   await expect(page.getByLabel("Jouw use case")).toHaveCount(0);
   const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(r.violations.map((v) => v.id)).toEqual([]);
+  // Op een kleiner scherm, en ook als je op het startscherm naar beneden scrolde: na de knop staat de pagina bovenaan.
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.mouse.wheel(0, 2000);
   await page.getByRole("button", { name: "Start een gesprek met de IJK Toolbox Coach" }).click();
   await expect(start).toHaveCount(0);
   await expect(page.locator(".stappenbalk")).toBeVisible();
   await expect(page.getByLabel("Jouw use case")).toBeVisible();
+  await expect(page.getByLabel("Jouw use case")).toBeFocused();
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.getByRole("banner")).toBeInViewport();
 });
 
 test("links naar de uitleg: inlogpagina (voet), chatvenster en bij 'Waarom deze kleur?'", async ({ page }) => {

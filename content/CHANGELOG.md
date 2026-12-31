@@ -47,6 +47,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## opmaak: eerste vraag bovenaan de pagina
+
+- Na "Start een gesprek" op het startscherm staat de pagina bovenaan, met de kop en de stappenbalk in beeld. Alleen
+  bij latere vragen scrolt de wizard de nieuwe vraag naar boven.
 ## opmaak: toetsing zonder "Waarom krijg jij deze aanvraag?"
 
 - Bij het openen van een aanvraag zien toetsers het blok "Waarom krijg jij deze aanvraag?" niet meer (voegde niets toe,

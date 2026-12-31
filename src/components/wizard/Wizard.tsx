@@ -89,7 +89,13 @@ export function Wizard() {
       if (!bericht) return;
       const rustig = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
       // Na de render (het bericht kan net zijn vervangen), zodat de positie klopt.
-      requestAnimationFrame(() => bericht.scrollIntoView({ block: "start", behavior: rustig ? "auto" : "smooth" }));
+      // Bij de allereerste vraag (nog niets besproken) blijft de hele pagina in beeld, met de kop bovenaan.
+      const eerste = document.querySelector(".gesprek__bericht") === bericht;
+      requestAnimationFrame(() =>
+        eerste
+          ? window.scrollTo({ top: 0, behavior: "auto" })
+          : bericht.scrollIntoView({ block: "start", behavior: rustig ? "auto" : "smooth" }),
+      );
     }
     document.addEventListener("focusin", naarVraag);
     return () => document.removeEventListener("focusin", naarVraag);
@@ -545,7 +551,11 @@ export function Wizard() {
         onStart={() => {
           setGestart(true);
           // De eerste vraag krijgt de focus (in het gesprek de kop, in het formulier het tekstveld).
-          setTimeout(() => (document.querySelector<HTMLElement>(".gesprek__kop") ?? document.getElementById("beschrijving"))?.focus(), 30);
+          // Zonder te scrollen: de pagina begint bovenaan, met de kop en de stappenbalk in beeld.
+          setTimeout(() => {
+            (document.querySelector<HTMLElement>(".gesprek__kop") ?? document.getElementById("beschrijving"))?.focus({ preventScroll: true });
+            window.scrollTo({ top: 0, behavior: "auto" });
+          }, 30);
         }}
       />
     );
