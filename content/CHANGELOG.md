@@ -39,6 +39,13 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## regelset 0.10.2: melding aan de toetsers bij "Niet op deze manier"
+
+- Bij een rode uitkomst krijgen de toetsers (bij rood beide: de AI governance & compliance officer en de architect
+  Digitale Ontwikkeling) direct een melding ter informatie, met een link naar het advies. Dat geldt met en zonder
+  alternatief (keuze IJK). Zonder alternatief krijgt Team Digitale Ontwikkeling daarnaast, zoals eerder, de
+  contactmelding. Instelbaar met `melding_toetsers` bij de kleur.
 ## regelset 0.10.1: aanvullende vraag over beheer vervalt bij de beheervragen
 
 - Worden de vragen over beheer en onderhoud gesteld, dan vervalt de aanvullende vraag "Beheer en verantwoordelijkheid"

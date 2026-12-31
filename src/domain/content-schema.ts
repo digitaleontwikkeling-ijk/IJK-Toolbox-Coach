@@ -28,6 +28,8 @@ const kleurSchema = z.object({
   toetsers: z.enum(["geen", "per_check", "alle"]).default("geen"),
   /** Geen alternatief bij deze uitkomst? Dan neemt Team Digitale Ontwikkeling contact op. */
   contact_als_geen_alternatief: z.boolean().default(false),
+  /** Bij deze uitkomst krijgen de toetsers een melding (ter informatie), ook als er geen aanvraag is (regelset 0.10.2). */
+  melding_toetsers: z.boolean().default(false),
   motivatie: tekst,
 });
 

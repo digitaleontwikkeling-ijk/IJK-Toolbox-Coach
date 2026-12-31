@@ -7,8 +7,12 @@
 | Direct aan de slag | Accountaanvraag | `ACTIE_ACCOUNT_URL` | account aangevraagd |
 | Aan de slag met voorwaarden | Accountaanvraag + voorwaarden | `ACTIE_ACCOUNT_URL` | account aangevraagd |
 | Eerst laten toetsen | Aanvraag naar toetser(s) + Teams-melding | `ACTIE_TOETSING_URL`, `ACTIE_MELDING_URL` | in toetsing |
-| Niet op deze manier, met alternatief | Geen aanvraag, alleen vastgelegd; alternatief op de adviescard | – | advies gegeven |
-| Niet op deze manier, zonder alternatief | Melding aan Team Digitale Ontwikkeling, dat contact opneemt | `ACTIE_CONTACT_URL` | contact volgt |
+| Niet op deze manier, met alternatief | Geen aanvraag, alleen vastgelegd; alternatief op de adviescard. Melding ter informatie aan de toetsers | `ACTIE_MELDING_URL` | advies gegeven |
+| Niet op deze manier, zonder alternatief | Melding aan Team Digitale Ontwikkeling, dat contact opneemt, en een melding ter informatie aan de toetsers | `ACTIE_CONTACT_URL`, `ACTIE_MELDING_URL` | contact volgt |
+
+Bij "Niet op deze manier" gaat de melding aan de toetsers (`teams_melding`, met `ontvangers` en een link naar
+`/toetsing/<id>`) direct bij het vastleggen van het advies (instelbaar met `melding_toetsers` bij de kleur in
+`regelset.yaml`, regelset 0.10.2). Een mislukte melding wordt gelogd en verandert niets aan het advies.
 
 De webhooks wijzen naar automatiseringen die IJK zelf beheert (bijvoorbeeld in HubBI of Microsoft 365).
 Elke aanroep is een `POST` met JSON en de headers:
