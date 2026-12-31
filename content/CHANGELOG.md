@@ -44,6 +44,12 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.23: Azure OpenAI zonder apart beheer
+
+- Azure OpenAI is het voorkeursmodel binnen AI Flows; er is geen apart beheer. Bij "Hoe krijg ik toegang tot deze
+  tool?" staat dat nu, in plaats van "nog niet vastgesteld". Nieuw veld `toegang` in tools.yaml voor tools zonder
+  eigen beheer.
 ## teksten: "use case" in plaats van "idee"
 
 - Overal in de interface heet het idee van de medewerker nu "use case": "Nieuwe use case" in het menu, "Jouw use case",

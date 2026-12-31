@@ -146,10 +146,10 @@ test("toolkaart: voor elke tool dezelfde opbouw, met de eigen inhoud van de tool
   await expect(kaart).not.toContainText("Je gebruikt het zo");
   await expect(kaart).not.toContainText("Dit is nog geen toestemming");
 
-  // Een andere tool: dezelfde koppen, eigen inhoud. Azure OpenAI heeft (nog) geen beheer: dat staat er netjes.
+  // Een andere tool: dezelfde koppen, eigen inhoud. Azure OpenAI heeft geen apart beheer (tools 0.23).
   await page.getByRole("button", { name: "Zelf een tool kiezen" }).click();
   await page.locator(`label[for="tool-azure_openai"]`).click();
   await expect(kaart.getByRole("heading", { name: "Spelregels voor Azure OpenAI" })).toBeVisible();
-  await expect(kaart.locator(".tool-beheer")).toContainText("Voor deze tool is nog niet vastgesteld wie het beheer en de licenties regelt.");
+  await expect(kaart.locator(".tool-beheer")).toContainText("Azure OpenAI is het AI-model dat IJK bij voorkeur gebruikt binnen AI Flows. Er is geen apart beheer");
   await expect(kaart.getByRole("heading", { name: "Wanneer is deze tool minder geschikt?" })).toBeVisible();
 });
