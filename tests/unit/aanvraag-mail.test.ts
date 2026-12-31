@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { aanvraagMailto } from "@/lib/aanvraagMail";
 import { licentieNaam, mailsjablonen, standaardSjabloon } from "@/domain/mailsjablonen";
+import { beheerVanTool } from "@/domain/content-schema";
 import { content } from "../helpers";
 
 const basis = {
@@ -46,6 +47,14 @@ describe("mailsjablonen", () => {
   });
   it("naam van de licentie: uit tools.yaml, anders '<tool>-licentie'", () => {
     expect(licentieNaam(content.tools, "claude_code")).toBe("Claude Code-licentie");
-    expect(licentieNaam(content.tools, "azure_openai")).toBe("Azure OpenAI-licentie");
+    // Azure OpenAI heeft geen eigen beheer: de licentienaam van AI Flows (beheer_via, tools 0.24).
+    expect(licentieNaam(content.tools, "azure_openai")).toBe(licentieNaam(content.tools, "ai_flows"));
+  });
+
+  it("Azure OpenAI: de accountaanvraag gaat naar het beheer van AI Flows (tools 0.24)", () => {
+    const flows = content.tools.tools.find((t) => t.id === "ai_flows")!.beheer!;
+    expect(beheerVanTool(content.tools, "azure_openai")).toEqual({ beheer: flows, via: "ai_flows" });
+    expect(beheerVanTool(content.tools, "claude_code").via).toBe("claude_code");
+    expect(beheerVanTool(content.tools, "bestaat_niet").beheer).toBeUndefined();
   });
 });

@@ -364,6 +364,8 @@ export const toolsSchema = z
             .optional(),
           /** Bij een tool zonder eigen beheer: hoe je er toegang toe krijgt ("Hoe krijg ik toegang tot deze tool?"). */
           toegang: tekst.optional(),
+          /** Geen eigen beheer: het beheer (en de accountaanvraag) van deze tool geldt (tools 0.24). */
+          beheer_via: id.optional(),
           /**
            * Teksten voor de medewerker bij het tooladvies (tools 0.12). De adviesregels zijn instructies voor de
            * coach en komen nooit letterlijk in beeld.
@@ -423,6 +425,11 @@ export const toolsSchema = z
     const fout = (message: string) => ctx.addIssue({ code: z.ZodIssueCode.custom, message });
     dubbel(t.tools.map((x) => x.id), "tool", fout);
     if (toolIds.has(ANDERE_TOOL)) fout(`tool-id "${ANDERE_TOOL}" is gereserveerd voor een tool buiten de toolbox`);
+    for (const x of t.tools) {
+      if (!x.beheer_via) continue;
+      if (x.beheer) fout(`tool ${x.id}: beheer en beheer_via kunnen niet allebei`);
+      if (!t.tools.find((y) => y.id === x.beheer_via)?.beheer) fout(`tool ${x.id}: beheer_via "${x.beheer_via}" is geen tool met beheer`);
+    }
     dubbel(t.behoeften.map((x) => x.id), "behoefte", fout);
     for (const b of t.behoeften) {
       for (const tool of b.tools) if (!toolIds.has(tool)) fout(`behoefte ${b.id}: onbekende tool "${tool}"`);
@@ -447,6 +454,17 @@ export const toolsSchema = z
     dubbel(stapIds, "aanpakstap", fout);
   });
 export type ToolsConfig = z.infer<typeof toolsSchema>;
+
+/**
+ * Het beheer dat voor een tool geldt: het eigen beheer, of dat van de tool bij beheer_via (bijvoorbeeld Azure OpenAI
+ * via AI Flows). `via` = de tool waarvan het beheer komt (voor het mailsjabloon).
+ */
+export function beheerVanTool(tools: Pick<ToolsConfig, "tools">, toolId: string) {
+  const t = tools.tools.find((x) => x.id === toolId);
+  if (t?.beheer) return { beheer: t.beheer, via: t.id };
+  const v = t?.beheer_via ? tools.tools.find((x) => x.id === t.beheer_via) : undefined;
+  return v?.beheer ? { beheer: v.beheer, via: v.id } : { beheer: undefined, via: toolId };
+}
 
 export const STATUSSEN = [
   "advies_gegeven",

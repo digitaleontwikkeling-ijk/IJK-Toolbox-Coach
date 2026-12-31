@@ -9,7 +9,7 @@ import { alsLijst } from "./Keuze";
 import { adviesPad, volledigPad } from "@/lib/paden";
 import { aanvraagMailto, openMail } from "@/lib/aanvraagMail";
 import { licentieNaam, standaardSjabloon } from "@/domain/mailsjablonen";
-import { ANDERE_TOOL } from "@/domain/content-schema";
+import { ANDERE_TOOL, beheerVanTool } from "@/domain/content-schema";
 import { geldigeLink } from "@/domain/wizard";
 import { Beoordelingen } from "./Beoordelingen";
 import { Achtergrond } from "./Achtergrond";
@@ -46,11 +46,11 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
   const link = andere?.link?.trim() && geldigeLink(andere.link) ? andere.link.trim() : null;
   const actie = t.vervolgacties[kleur.vervolgactie];
   // Beheer van de gekozen tool: de accountaanvraag gaat per e-mail naar dit adres.
-  const beheer = content.tools.tools.find((x) => x.id === advies.tooladvies.tool)?.beheer;
+  const { beheer, via: beheerVia } = beheerVanTool(content.tools, advies.tooladvies.tool);
   const beheerTekst = beheer ? `${beheer.naam} (${beheer.email})` : t.beheer_onbekend;
   const isAccountaanvraag = kleur.vervolgactie === "accountaanvraag" || kleur.vervolgactie === "accountaanvraag_met_voorwaarden";
   // Bij een accountaanvraag opent de knop ook een e-mail aan de beheerder (Outlook), met onderwerp en tekst ingevuld.
-  const sjabloon = content.mailsjablonen?.[advies.tooladvies.tool] ?? standaardSjabloon(t);
+  const sjabloon = content.mailsjablonen?.[beheerVia] ?? standaardSjabloon(t);
   const mailto =
     isAccountaanvraag && beheer && weergave === "medewerker" && typeof window !== "undefined"
       ? aanvraagMailto({

@@ -14,7 +14,7 @@
  * 3. de Teams-melding mag mislukken zonder dat de aanvraag terugdraait (wel gelogd).
  */
 import type { Content } from "../content/laad-content";
-import { ANDERE_TOOL } from "../domain/content-schema";
+import { ANDERE_TOOL, beheerVanTool } from "../domain/content-schema";
 import { geldigeLink } from "../domain/wizard";
 import type { Gebruiker } from "../auth/sessie";
 import { haalEigenAdvies, verwijderConceptenVanAdvies, type AdviesRij } from "../db/adviezen";
@@ -65,8 +65,9 @@ export function maakPayloads(advies: AdviesRij, o: Omit<VervolgactieOpties, "adv
       }
     : (() => {
         const t = content.tools.tools.find((x) => x.id === advies.tooladvies.tool);
-        // beheer: de flow stuurt de aanvraag per e-mail naar dit adres (zie docs/acties.md).
-        return { id: advies.tooladvies.tool, naam: t?.naam, buitenToolbox: false, ...(t?.beheer ? { beheer: { naam: t.beheer.naam, email: t.beheer.email } } : {}) };
+        // beheer: de flow stuurt de aanvraag per e-mail naar dit adres (zie docs/acties.md); eventueel via een andere tool.
+        const b = beheerVanTool(content.tools, advies.tooladvies.tool).beheer;
+        return { id: advies.tooladvies.tool, naam: t?.naam, buitenToolbox: false, ...(b ? { beheer: { naam: b.naam, email: b.email } } : {}) };
       })();
   const basis = {
     referentie: advies.referentie,

@@ -45,6 +45,11 @@ Dit versienummer wordt bij elk advies opgeslagen, zodat altijd terug te zien is 
 
 
 
+
+## tools 0.24: accountaanvraag voor Azure OpenAI naar het beheer van AI Flows
+
+- Kiest een medewerker Azure OpenAI als hoofdtool, dan gaat de accountaanvraag naar het beheer van AI Flows (HR tech,
+  IJK), met het mailsjabloon en de licentienaam van AI Flows. Nieuw veld `beheer_via` in tools.yaml.
 ## tools 0.23: Azure OpenAI zonder apart beheer
 
 - Azure OpenAI is het voorkeursmodel binnen AI Flows; er is geen apart beheer. Bij "Hoe krijg ik toegang tot deze
