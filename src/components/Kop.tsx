@@ -45,7 +45,7 @@ export function Kop({ appNaam, gebruiker }: Props) {
                 ook als je er al in staat. */}
             {gebruiker.rollen.includes("medewerker") && (
               <>
-                <a href={volledigPad(wizardPad())} aria-current={huidig("/wizard")}>Nieuw idee</a>
+                <a href={volledigPad(wizardPad())} aria-current={huidig("/wizard")}>Nieuwe use case</a>
                 <Link href="/mijn-aanvragen" aria-current={huidig("/mijn-aanvragen")}>Mijn aanvragen</Link>
               </>
             )}

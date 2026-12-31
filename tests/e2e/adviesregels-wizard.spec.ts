@@ -96,7 +96,7 @@ test("medewerker ziet bij een AFAS-proces met AI: HubBI, met AI Flows en Azure O
   await expect(kaart).toContainText("AI Flows");
   await expect(kaart).toContainText("Dat kan ook zonder AI.");
   await expect(kaart).toContainText("Azure OpenAI");
-  await expect(page.locator(".tool-toetsing")).toContainText("Of je deze tool voor jouw idee mag gebruiken");
+  await expect(page.locator(".tool-toetsing")).toContainText("Of je deze tool voor jouw use case mag gebruiken");
   // Azure OpenAI is een AI-bouwsteen: de vraag "Gebruikt je oplossing AI?" staat daarna vooraf op Ja.
   await page.getByRole("button", { name: /HubBI past, verder/ }).click();
   const begin = page.getByRole("button", { name: /^(Begin met de checks|Vervolg de vragen) →$/ });
@@ -106,7 +106,7 @@ test("medewerker ziet bij een AFAS-proces met AI: HubBI, met AI Flows en Azure O
 
 test("medewerker in het gesprek: een webapp zonder AI krijgt Claude Code, zonder AI-model", async ({ page }) => {
   await login(page, "Testmedewerker Bram", { weergave: "gesprek" });
-  await page.getByLabel("Jouw idee").fill("Ik wil een interne webapp bouwen om projecten te registreren, met testdata.");
+  await page.getByLabel("Jouw use case").fill("Ik wil een interne webapp bouwen om projecten te registreren, met testdata.");
   await page.getByRole("button", { name: "Volgende →" }).click();
   await beantwoordFase1(page);
   const kaart = page.locator(".tool-kaart");

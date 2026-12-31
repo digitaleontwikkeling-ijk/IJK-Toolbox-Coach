@@ -18,7 +18,7 @@ test("volledige wizard via Hermes: tooladvies, voorinvullen en uitleg", async ({
 
 test("Hermes faalt: de wizard valt terug op handmatig invullen en blijft bruikbaar", async ({ page }) => {
   await login(page, "Testmedewerker Bram");
-  await page.getByLabel("Jouw idee").fill("Notulen van het teamoverleg laten maken #hermes-fout");
+  await page.getByLabel("Jouw use case").fill("Notulen van het teamoverleg laten maken #hermes-fout");
   await page.getByRole("button", { name: "Volgende →" }).click();
   // De vragen over de minimale informatie komen uit de content (geen AI): ook zonder Hermes.
   await beantwoordFase1(page);

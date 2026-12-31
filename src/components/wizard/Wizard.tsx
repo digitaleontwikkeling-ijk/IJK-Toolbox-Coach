@@ -435,7 +435,7 @@ export function Wizard() {
       // De knop is weg: zet de focus op de knop om te beginnen (startscherm), of anders op de beschrijving.
       setTimeout(() => (document.querySelector<HTMLElement>(".startscherm .knop--groot") ?? document.getElementById("beschrijving"))?.focus(), 30);
     } catch {
-      setFout("Het onafgemaakte idee kon niet worden verwijderd. Probeer het opnieuw.");
+      setFout("De onafgemaakte use case kon niet worden verwijderd. Probeer het opnieuw.");
     }
   }
 

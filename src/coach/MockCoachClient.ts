@@ -117,10 +117,10 @@ export class MockCoachClient implements CoachClient {
     if (onderwerp && !expliciet) {
       // Noemt de medewerker een antwoord? Dan alleen dat antwoord uitleggen.
       const optie = onderwerp.opties.find((o) => o.uitleg && vraag.toLowerCase().includes(o.label.toLowerCase().split(" (")[0]!));
-      if (optie) return { antwoord: `${optie.label}: ${optie.uitleg} Kies zelf het antwoord dat het best bij je idee past.` };
+      if (optie) return { antwoord: `${optie.label}: ${optie.uitleg} Kies zelf het antwoord dat het best bij je use case past.` };
       const uitleg = onderwerp.uitleg.length ? ` ${onderwerp.uitleg.join(" ")}` : "";
       const metUitleg = onderwerp.opties.some((o) => o.uitleg) ? " Klik op de i naast een antwoord voor de uitleg, of vraag naar een antwoord." : "";
-      return { antwoord: `Bij "${onderwerp.vraag}" (${onderwerp.naam}):${uitleg}${metUitleg} Kies zelf het antwoord dat het best bij je idee past.`.slice(0, 2900) };
+      return { antwoord: `Bij "${onderwerp.vraag}" (${onderwerp.naam}):${uitleg}${metUitleg} Kies zelf het antwoord dat het best bij je use case past.`.slice(0, 2900) };
     }
     const genoemd = expliciet ?? tool;
     const regels = genoemd ? this.content.spelregels[genoemd] : undefined;

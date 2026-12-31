@@ -44,7 +44,7 @@ for (const breedte of [1000, 360]) {
     await expect(tab.getByRole("navigation", { name: "Voortgang" })).toBeVisible();
     await expect(tab.getByRole("heading", { name: /Wat wil je bereiken/ })).toBeVisible();
     // Sessiecookie werkt cross-site (SameSite=None; Secure; Partitioned): de API's zijn bereikbaar.
-    await tab.getByLabel("Jouw idee").fill("Ik wil voor mezelf een prototype bouwen met testdata.");
+    await tab.getByLabel("Jouw use case").fill("Ik wil voor mezelf een prototype bouwen met testdata.");
     await tab.getByRole("button", { name: "Volgende →" }).click();
     await beantwoordFase1(tab);
     await expect(tab.getByRole("heading", { name: /Welke tool past/ })).toBeVisible();

@@ -12,14 +12,14 @@ welkom:
   buddy_alt: Buddy, de mascotte van de IJK Toolbox Coach
   tekst:
     - Binnen IJK moedigen we je aan om zelf te ontdekken hoe je met digitale tools en AI je werk slimmer en makkelijker kunt maken. Daarbij vinden we het belangrijk dat je deze technologie veilig en verantwoord gebruikt, zeker wanneer je werkt met gegevens van collega's of klanten.
-    - De IJK Toolbox Coach helpt je hierbij. In een kort gesprek ontdek je welke tool het beste bij jouw idee past. Vervolgens kijk je samen met de coach of en onder welke voorwaarden je ermee aan de slag kunt en wat je daarvoor eventueel nog moet regelen.
-    - Zo kun je met vertrouwen aan de slag met jouw idee, op een veilige en verantwoorde manier.
+    - De IJK Toolbox Coach helpt je hierbij. In een kort gesprek ontdek je welke tool het beste bij jouw use case past. Vervolgens kijk je samen met de coach of en onder welke voorwaarden je ermee aan de slag kunt en wat je daarvoor eventueel nog moet regelen.
+    - Zo kun je met vertrouwen aan de slag met jouw use case, op een veilige en verantwoorde manier.
   inloggen: Inloggen
-  # Startscherm van een nieuw idee: de welkomsttekst, de twee fases en de knop om te beginnen.
+  # Startscherm van een nieuwe use case: de welkomsttekst, de twee fases en de knop om te beginnen.
   fases_titel: Zo werkt het
   fases_uitleg:
-    - Beschrijf je idee en ontdek samen met de coach welke digitale tool daar het beste bij past.
-    - De coach helpt je stap voor stap te controleren of je jouw idee veilig en verantwoord kunt uitvoeren en wat je daarvoor eventueel nog moet regelen.
+    - Beschrijf je use case en ontdek samen met de coach welke digitale tool daar het beste bij past.
+    - De coach helpt je stap voor stap te controleren of je jouw use case veilig en verantwoord kunt uitvoeren en wat je daarvoor eventueel nog moet regelen.
   start_knop: Start een gesprek met de IJK Toolbox Coach
   start_hint: Je kunt op elk moment stoppen en later verdergaan. Je antwoorden blijven gewoon bewaard.
 
@@ -47,17 +47,17 @@ fase1:
 aanpak:
   # Adviescard voor de medewerker (tekst van IJK). Kop van het advies:
   kop: Jouw advies
-  intro: Op basis van jouw antwoorden en de richtlijnen van IJK is dit het advies voor jouw idee.
+  intro: Op basis van jouw antwoorden en de richtlijnen van IJK is dit het advies voor jouw use case.
   tool_label: "Geadviseerde tool: {tool}"
   # Per vervolgactie: wat de uitkomst betekent (onder de naam van de uitkomst).
   betekenis:
-    accountaanvraag: Je kunt direct met je idee aan de slag.
-    accountaanvraag_met_voorwaarden: Je kunt met je idee aan de slag als je aan de voorwaarden voldoet.
-    toetsing: Je idee moet eerst worden beoordeeld voordat je ermee aan de slag kunt.
-    alleen_vastleggen: Je idee kan niet op de voorgestelde manier worden uitgevoerd.
+    accountaanvraag: Je kunt direct met je use case aan de slag.
+    accountaanvraag_met_voorwaarden: Je kunt met je use case aan de slag als je aan de voorwaarden voldoet.
+    toetsing: Je use case moet eerst worden beoordeeld voordat je ermee aan de slag kunt.
+    alleen_vastleggen: Je use case kan niet op de voorgestelde manier worden uitgevoerd.
   waarom_titel: Waarom dit advies?
   waarom_tool: "Waarom {tool}?"
-  waarom_aansluiting: Dit sluit aan bij wat je met jouw idee wilt bereiken.
+  waarom_aansluiting: Dit sluit aan bij wat je met jouw use case wilt bereiken.
   # Per vervolgactie: de kop en de zin na de redenen ({tool} = de geadviseerde tool).
   waarom_uitkomst_titel:
     accountaanvraag: Waarom kun je direct aan de slag?
@@ -81,7 +81,7 @@ aanpak:
   nog_niet_ingediend: "Let op: je aanvraag is nog niet ingediend. De toetser ontvangt deze pas nadat je op ‘{knop}’ hebt geklikt."
   impact_uitleg: "{niveau} bij {deelvraag} betekent: {voorbeeld}"
   geldig_titel: Wanneer moet je opnieuw laten toetsen?
-  geldig_intro: Dit advies geldt voor je idee zoals je het nu hebt beschreven.
+  geldig_intro: Dit advies geldt voor je use case zoals je die nu hebt beschreven.
   geldig:
     - Verandert het doel, de gebruikte gegevens of wie de oplossing gebruikt? Geef dit dan door via ‘Er is iets veranderd’ bij Mijn aanvragen.
     - Wil je een experiment structureel gaan gebruiken? Laat de toepassing dan opnieuw beoordelen. Toestemming om iets uit te proberen betekent niet automatisch dat je het blijvend mag gebruiken.
@@ -89,7 +89,7 @@ aanpak:
   meekijkers_titel: Wie kijkt mee?
   # Bij "Niet op deze manier" (melding_toetsers in de regelset). TODO: valideren (concepttekst)
   toetsers_ingelicht: Zij zijn op de hoogte gebracht van dit advies. Je hoeft daarvoor zelf niets te doen.
-  toetser_uitleg: Deze beoordeelt of en onder welke voorwaarden je de oplossing voor jouw idee mag gebruiken.
+  toetser_uitleg: Deze beoordeelt of en onder welke voorwaarden je de oplossing voor jouw use case mag gebruiken.
   wat_nu_titel: Wat kun je nu doen?
   vragen_hint: Heb je nog vragen? Stel ze hieronder aan mij.
   begeleiding_onderwerp: "Begeleiding bij {tool} ({referentie})"
@@ -101,7 +101,7 @@ aanpak:
     {link}
 
 fases:
-  - naam: Welke tool past bij mijn idee?
+  - naam: Welke tool past bij mijn use case?
     stappen: [1, 2]
   - naam: Kan en mag ik hiermee aan de slag?
     stappen: [3, 4]
@@ -162,7 +162,7 @@ mailsjablonen_beheer:
 tooladvies:
   aanvullend_titel: Aanvullende tools
   alternatieven_titel: Afgewogen alternatieven
-  geen_goedkeuring: Of je deze tool voor jouw idee mag gebruiken en welke voorwaarden daarbij gelden, ontdek je in de volgende stap.
+  geen_goedkeuring: Of je deze tool voor jouw use case mag gebruiken en welke voorwaarden daarbij gelden, ontdek je in de volgende stap.
   spelregels_titel: "Spelregels voor {tool}"
   spelregels_intro: Voor deze tool gelden de volgende spelregels. Zo weet je wat je ermee kunt doen en waar je rekening mee moet houden.
   spelregels_onbekend: Voor deze tool zijn hier nog geen spelregels vastgesteld.
@@ -197,7 +197,7 @@ tooladvies:
 
     ## Hoe kiest de coach een passende tool?
 
-    De coach kijkt eerst naar wat je wilt bereiken en welke werkzaamheden of systemen daarbij betrokken zijn. Vervolgens bepaalt hij welke tool het beste aansluit op jouw idee.
+    De coach kijkt eerst naar wat je wilt bereiken en welke werkzaamheden of systemen daarbij betrokken zijn. Vervolgens bepaalt hij welke tool het beste aansluit op jouw use case.
 
     Daarbij gebruikt de coach de volgende uitgangspunten.
 
@@ -248,7 +248,7 @@ tooladvies:
 
     ### Een passend tooladvies is nog geen toestemming
 
-    De coach adviseert eerst welke tool technisch en functioneel bij jouw idee past.
+    De coach adviseert eerst welke tool technisch en functioneel bij jouw use case past.
 
     Of je deze tool daadwerkelijk voor jouw toepassing mag gebruiken, wordt daarna beoordeeld aan de hand van de zes checks in fase 2.
 
@@ -262,18 +262,18 @@ tooladvies:
     - Privacy, informatiebeveiliging en AI.
     - Beheer, onderhoud en continuïteit.
 
-    Een tool kan dus geschikt zijn voor jouw idee, terwijl er voor het gebruik aanvullende voorwaarden of een beoordeling nodig zijn.
+    Een tool kan dus geschikt zijn voor jouw use case, terwijl er voor het gebruik aanvullende voorwaarden of een beoordeling nodig zijn.
 
     ### Eén hoofdtool, eventueel aangevuld met andere tools
 
     Een oplossing kan uit meerdere onderdelen bestaan.
 
     De coach adviseert daarom:
-    - **Eén hoofdtool:** de tool die het beste aansluit op het belangrijkste doel van jouw idee.
+    - **Eén hoofdtool:** de tool die het beste aansluit op het belangrijkste doel van jouw use case.
     - **Eventuele aanvullende tools:** andere tools die nodig of nuttig zijn om de oplossing te realiseren.
 
     Bij ieder advies legt de coach uit:
-    - Waarom de hoofdtool bij jouw idee past.
+    - Waarom de hoofdtool bij jouw use case past.
     - Welke rol eventuele aanvullende tools hebben.
     - Waarom deze combinatie beter aansluit dan relevante alternatieven.
 
@@ -445,17 +445,17 @@ fase2_uitleg:
     alleen_vastleggen: Op deze manier kan het niet. Je krijgt een alternatief, of Team Digitale Ontwikkeling neemt contact met je op.
   register: >-
     Je advies krijgt een referentienummer en komt met je naam en e-mailadres in het adviesregister, zodat toetsers je
-    kunnen bereiken. Bij Mijn aanvragen volg je de status. Verandert je idee? Doorloop de wizard dan opnieuw.
+    kunnen bereiken. Bij Mijn aanvragen volg je de status. Verandert je use case? Doorloop de wizard dan opnieuw.
   knop: Begin met de checks
   opnieuw_lezen: Lees de uitleg over deze fase opnieuw
 
-# Melding bij een nieuw idee als er nog een onafgemaakt idee is. {beschrijving} = begin van dat idee.
+# Melding bij een nieuwe use case als er nog een onafgemaakte use case is. {beschrijving} = begin van die use case.
 onafgemaakt:
-  melding: "Je hebt nog een onafgemaakt idee: \"{beschrijving}\". Ga je daarmee verder of begin je opnieuw?"
-  knop: Verder met dat idee
-  verwijderen: Stop met dat idee en begin opnieuw
-  bevestig: "Je onafgemaakte idee verwijderen? Je antwoorden en het gesprek worden gewist."
-  verwijderd: Je onafgemaakte idee is verwijderd.
+  melding: "Je hebt nog een onafgemaakte use case: \"{beschrijving}\". Ga je daarmee verder of begin je opnieuw?"
+  knop: Verder met die use case
+  verwijderen: Stop met die use case en begin opnieuw
+  bevestig: "Je onafgemaakte use case verwijderen? Je antwoorden en het gesprek worden gewist."
+  verwijderd: Je onafgemaakte use case is verwijderd.
 
 # Knop en bevestiging om de wizard af te ronden als er niets meer te doen is.
 afronden:
@@ -573,9 +573,9 @@ gesprek:
   chat_label_advies: Vragen over het advies? Stel ze aan mij
   chat_plaatshouder_advies: Typ hier je vraag…
   terugkijken: Lees het gesprek terug
-  advies_intro: Hier is mijn advies voor jouw idee.
+  advies_intro: Hier is mijn advies voor jouw use case.
   chat_plaatshouder: Typ hier je vraag…
-  # Chatveld bij de allereerste vraag (je idee beschrijven).
+  # Chatveld bij de allereerste vraag (je use case beschrijven).
   chat_label_start: Heb je een vraag? Stel hem gerust!
   chat_stuur: Stuur
   denkt: Even denken…
@@ -589,12 +589,12 @@ gesprek:
   # Eén alinea per regel.
   fase1_intro:
     - Wat zou je in je werk slimmer, makkelijker of beter willen doen?
-    - Beschrijf je idee in je eigen woorden. Je hoeft nog niet te weten welke digitale tool je daarvoor wilt gebruiken.
+    - Beschrijf je use case in je eigen woorden. Je hoeft nog niet te weten welke digitale tool je daarvoor wilt gebruiken.
   # Label van het tekstveld (gesprek en formulier) en de kop boven de beschrijving bij een advies in Mijn aanvragen.
-  beschrijving_label: Jouw idee
-  fase1_vraag: Vertel me over jouw idee!
+  beschrijving_label: Jouw use case
+  fase1_vraag: Vertel me over jouw use case!
   # Koppen van de vraag van de coach (anders dan de kop van de stap erboven).
-  kop_beschrijving: Vertel me over jouw idee!
+  kop_beschrijving: Vertel me over jouw use case!
   kop_tool: Mijn advies
   kop_fase2: Hoe werkt fase 2?
   # Onder het tekstveld, per regel (gesprek en formulier).
@@ -602,7 +602,7 @@ gesprek:
     - Beschrijf wat je wilt bereiken, hoe je nu werkt en wat je graag zou willen veranderen.
     - "Bijvoorbeeld: “Ik wil iedere week automatisch een overzicht ontvangen van de openstaande facturen van mijn team.”"
     - Gebruik geen echte namen of persoonsgegevens.
-  leest: Ik lees je idee…
+  leest: Ik lees je use case…
   # In het gesprek praat de coach zelf (ik-vorm); het formulier gebruikt de teksten elders in dit bestand.
   verduidelijking_kop_een: Ik heb nog een vraag
   verduidelijking_kop_twee: Ik heb nog een paar vragen
@@ -634,10 +634,10 @@ gesprek:
     alleen_vastleggen: Op deze manier kan het niet. Bij ‘Hoe ga je verder?’ staat wat je nu doet.
   # Uitleg vóór fase 2 in het gesprek (de coach vertelt zelf). Het formulier gebruikt fase2_uitleg.
   fase2:
-    intro: In deze fase kijken we of je jouw idee veilig en verantwoord kunt uitvoeren, volgens de richtlijnen van IJK.
+    intro: In deze fase kijken we of je jouw use case veilig en verantwoord kunt uitvoeren, volgens de richtlijnen van IJK.
     hoe_titel: Hoe werkt het?
     hoe: >-
-      Ik stel je een aantal vragen over je idee. Sommige antwoorden vul ik alvast in op basis van wat je eerder hebt
+      Ik stel je een aantal vragen over je use case. Sommige antwoorden vul ik alvast in op basis van wat je eerder hebt
       verteld. Je hoeft deze alleen nog te controleren en eventueel aan te passen. De overige vragen beantwoord je zelf.
     daarna_titel: Wat gebeurt er daarna?
     daarna_intro: "Op basis van je antwoorden krijg je één van de volgende vier adviezen:"
@@ -648,10 +648,10 @@ gesprek:
         Je kunt beginnen als je aan bepaalde voorwaarden voldoet. Je vraagt een account aan en de voorwaarden worden
         automatisch meegestuurd.
       toetsing: >-
-        Je idee moet eerst worden beoordeeld. Je aanvraag wordt doorgestuurd naar de juiste beoordelaars. Zij bekijken
-        je idee en geven aan of en onder welke voorwaarden je verder kunt.
+        Je use case moet eerst worden beoordeeld. Je aanvraag wordt doorgestuurd naar de juiste beoordelaars. Zij bekijken
+        je use case en geven aan of en onder welke voorwaarden je verder kunt.
       alleen_vastleggen: >-
-        Je idee kan niet op de voorgestelde manier worden uitgevoerd. Je krijgt een passend alternatief of Team
+        Je use case kan niet op de voorgestelde manier worden uitgevoerd. Je krijgt een passend alternatief of Team
         Digitale Ontwikkeling neemt contact met je op.
     verder_titel: Wat moet je verder weten?
     verder:
@@ -660,8 +660,8 @@ gesprek:
         aanvraag opgenomen in het adviesregister, zodat beoordelaars contact met je kunnen opnemen.
       - Je kunt de voortgang volgen. Via Mijn aanvragen bekijk je de status van je aanvraag en eventuele adviezen van beoordelaars.
       - >-
-        Verandert je idee? Bijvoorbeeld omdat je de oplossing anders wilt gebruiken of meer collega's ermee gaan werken?
-        Leg je idee dan opnieuw aan mij voor.
+        Verandert je use case? Bijvoorbeeld omdat je de oplossing anders wilt gebruiken of meer collega's ermee gaan werken?
+        Leg je use case dan opnieuw aan mij voor.
     knop: Vervolg de vragen
   niet_beantwoord: (niet beantwoord)
   tooladvies_intro: Op basis van wat je vertelt, past deze tool mogelijk bij je doel.
@@ -870,7 +870,7 @@ andere_tool:
   link_hulp: Bijvoorbeeld de website van de leverancier.
   link_fout: Een link begint met https:// (of http://).
   uitleg: >-
-    Voor deze tool zijn nog geen spelregels. Je doorloopt gewoon de checks; daarna gaat je idee altijd naar de AI
+    Voor deze tool zijn nog geen spelregels. Je doorloopt gewoon de checks; daarna gaat je use case altijd naar de AI
     governance & compliance officer en de architect Digitale Ontwikkeling. Zij kijken of de tool veilig is, bij IJK
     past, en of een tool uit de toolbox hetzelfde kan.
   kenmerk: nog niet in de IJK Toolbox
@@ -885,23 +885,23 @@ hoe_werkt_het:
   intro:
     - >-
       De IJK Toolbox Coach gebruikt AI om met je mee te denken en je te helpen bij het uitwerken en beoordelen van
-      jouw idee. AI bepaalt niet wat wel of niet is toegestaan. Dat gebeurt op basis van de vaste spelregels van IJK
+      jouw use case. AI bepaalt niet wat wel of niet is toegestaan. Dat gebeurt op basis van de vaste spelregels van IJK
       en, waar nodig, een beoordeling door de verantwoordelijke toetsers.
     - "Zo zorgen we ervoor dat de beoordeling transparant en consistent is: dezelfde antwoorden leiden tot hetzelfde advies."
   wie_titel: Wie doet wat?
   rijen:
-    - onderdeel: Je idee begrijpen
+    - onderdeel: Je use case begrijpen
       wie: AI-coach
-      hoe: De coach helpt je om je idee duidelijk te beschrijven en stelt aanvullende vragen als er nog informatie ontbreekt.
+      hoe: De coach helpt je om je use case duidelijk te beschrijven en stelt aanvullende vragen als er nog informatie ontbreekt.
     - onderdeel: Een passende tool vinden
       wie: AI-coach
-      hoe: De coach adviseert een tool uit de IJK Toolbox en legt uit waarom deze bij jouw idee past. Je kunt ook zelf een tool kiezen.
+      hoe: De coach adviseert een tool uit de IJK Toolbox en legt uit waarom deze bij jouw use case past. Je kunt ook zelf een tool kiezen.
     - onderdeel: De zes checks doorlopen
       wie: AI-coach en jij
-      hoe: De coach stelt op basis van jouw idee alvast antwoorden voor. Jij controleert deze en past ze aan waar nodig.
+      hoe: De coach stelt op basis van jouw use case alvast antwoorden voor. Jij controleert deze en past ze aan waar nodig.
     - onderdeel: Aanvullende vragen beantwoorden
       wie: Jij
-      hoe: Je beantwoordt zelf de aanvullende vragen die nodig zijn om jouw idee goed te kunnen beoordelen.
+      hoe: Je beantwoordt zelf de aanvullende vragen die nodig zijn om jouw use case goed te kunnen beoordelen.
     - onderdeel: Het advies bepalen
       wie: Vaste spelregels van IJK
       hoe: De spelregels bepalen welke uitkomst je krijgt, wie je aanvraag eventueel moet beoordelen en of een aanvullende privacybeoordeling nodig is. De AI-coach heeft hier geen invloed op.
@@ -921,7 +921,7 @@ hoe_werkt_het:
   privacy_titel: Welke informatie krijgt de AI-coach?
   privacy_intro: We beperken de informatie die AI verwerkt tot wat nodig is om je te helpen.
   privacy:
-    - "Alleen relevante informatie: zoals de beschrijving van je idee en je antwoorden."
+    - "Alleen relevante informatie: zoals de beschrijving van je use case en je antwoorden."
     - "Geen directe identificatie: je naam en e-mailadres worden niet meegestuurd. AI herkent je alleen via een willekeurige code."
     - "Persoonsgegevens worden zoveel mogelijk verwijderd: e-mailadressen, telefoonnummers en rekeningnummers worden vooraf uit je tekst gefilterd. Vermijd daarom ook zelf het invoeren van persoonsgegevens."
     - "Geen opslag van het gesprek in het adviesregister: het gesprek wordt niet opgenomen in het adviesregister en na afronding verwijderd."

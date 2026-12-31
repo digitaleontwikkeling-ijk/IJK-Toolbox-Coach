@@ -90,7 +90,7 @@ test("het gesprek: één vraag tegelijk, voorstellen bevestigen, een antwoord wi
   const advies = actief(page);
   await expect(advies.locator(".adviescard")).toBeVisible();
   await expect(page.locator("#advies-kop")).toBeFocused();
-  await expect(advies).toContainText("Op basis van jouw antwoorden en de richtlijnen van IJK is dit het advies voor jouw idee.");
+  await expect(advies).toContainText("Op basis van jouw antwoorden en de richtlijnen van IJK is dit het advies voor jouw use case.");
   // Less is more: niet nog eens dat de kleur uit de spelregels volgt; details ingeklapt.
   await expect(advies.locator(".adviescard")).not.toContainText("ik bepaal hem niet zelf");
   await expect(advies.locator(".adviescard__meer")).not.toHaveAttribute("open", "");
@@ -143,11 +143,11 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
   await login(page, "Testmedewerker Chris", { weergave: "gesprek" });
   // Het gesprek gebruikt de volle breedte; de chat zit in het gesprek.
   await expect(page.locator("aside.chat")).toHaveCount(0);
-  await expect(actief(page).getByRole("heading", { name: "Vertel me over jouw idee!" })).toBeVisible();
+  await expect(actief(page).getByRole("heading", { name: "Vertel me over jouw use case!" })).toBeVisible();
   const r1 = await new AxeBuilder({ page }).withTags(WCAG).analyze();
   expect(r1.violations.map((v) => `${v.id} (${v.nodes.length}×) ${v.help}`)).toEqual([]);
 
-  await actief(page).getByLabel("Jouw idee").fill("Een overzicht van verlof voor mijn team (testscenario).");
+  await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
   // Eerst de vragen (één tegelijk); pas daarna het tooladvies. Geen lijstje met wat al bekend is (leidt af).
   await expect(actief(page).getByRole("heading", { name: /Vraag 1 van|Ik heb nog/ })).toBeFocused();
@@ -161,7 +161,7 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
   await expect(actief(page)).not.toContainText(/de coach/i);
   await expect(actief(page)).not.toContainText("Dit adviseer ik");
   await expect(actief(page).getByRole("heading", { name: /^Spelregels voor / })).toBeVisible();
-  await expect(actief(page)).toContainText("past deze tool mogelijk bij je doel. Of je deze tool voor jouw idee mag gebruiken");
+  await expect(actief(page)).toContainText("past deze tool mogelijk bij je doel. Of je deze tool voor jouw use case mag gebruiken");
   await expect(actief(page).getByRole("button", { name: /andere tool/ })).toHaveCount(0);
   await expect(actief(page).getByRole("button", { name: "Zelf een tool kiezen" })).toBeVisible();
   const toolKnop = actief(page).getByRole("button", { name: /past, verder →$/ });
@@ -177,8 +177,8 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
 
   // De beschrijving wijzigen: terug naar die vraag, daarna verder naar het tooladvies.
   await page.getByRole("button", { name: "Wijzig: Wat wil je bereiken?" }).click();
-  await expect(actief(page).getByRole("heading", { name: "Vertel me over jouw idee!" })).toBeFocused();
-  await actief(page).getByLabel("Jouw idee").fill("Een overzicht van verlof voor mijn team, aangepast (testscenario).");
+  await expect(actief(page).getByRole("heading", { name: "Vertel me over jouw use case!" })).toBeFocused();
+  await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team, aangepast (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
   await expect(actief(page).getByRole("heading", { name: "Mijn advies" })).toBeVisible();
 
@@ -187,7 +187,7 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
   await expect(actief(page).getByRole("heading", { name: "Hoe werkt fase 2?" })).toBeFocused();
   // De coach praat zelf: geen "de coach" in zijn beurt.
   await expect(actief(page)).not.toContainText(/de coach/i);
-  await expect(actief(page)).toContainText("In deze fase kijken we of je jouw idee veilig en verantwoord kunt uitvoeren, volgens de richtlijnen van IJK.");
+  await expect(actief(page)).toContainText("In deze fase kijken we of je jouw use case veilig en verantwoord kunt uitvoeren, volgens de richtlijnen van IJK.");
   await expect(actief(page).getByRole("heading", { name: "Wat moet je verder weten?" })).toBeVisible();
   await actief(page).getByRole("button", { name: "Vervolg de vragen →" }).click();
   await expect(actief(page).locator("h2")).toContainText("Check 1 van 6");
@@ -216,7 +216,7 @@ test("fase 1 als gesprek: beschrijving, vragen van de coach, tooladvies en de ui
 
 test("REUSE: de vraag over gegevens uit fase 1 komt in de checks niet nog een keer", async ({ page }) => {
   await login(page, "Testmedewerker Bram", { weergave: "gesprek" });
-  await actief(page).getByLabel("Jouw idee").fill("Een overzicht van verlof voor mijn team (testscenario).");
+  await actief(page).getByLabel("Jouw use case").fill("Een overzicht van verlof voor mijn team (testscenario).");
   await actief(page).getByRole("button", { name: "Volgende →" }).click();
   await beantwoordFase1(page, { "Met welke gegevens ga je werken?": "Persoonsgegevens" });
   await expect(actief(page).getByRole("heading", { name: "Mijn advies" })).toBeVisible();

@@ -31,14 +31,14 @@ export function MijnAanvragen() {
     <>
       <h1>Mijn aanvragen</h1>
       <p className="instructie">
-        Hier staan je adviezen en aanvragen. Is er iets veranderd aan je idee? Doorloop de wizard dan opnieuw.
+        Hier staan je adviezen en aanvragen. Is er iets veranderd aan je use case? Doorloop de wizard dan opnieuw.
       </p>
       {fout && <p className="foutmelding" role="alert">{fout}</p>}
       {!content || !adviezen ? (
         !fout && <p role="status">Bezig met laden…</p>
       ) : adviezen.length === 0 ? (
         <p>
-          Je hebt nog geen adviezen. <Link href="/wizard">Begin met een nieuw idee</Link>.
+          Je hebt nog geen adviezen. <Link href="/wizard">Begin met een nieuwe use case</Link>.
         </p>
       ) : (
         <>
