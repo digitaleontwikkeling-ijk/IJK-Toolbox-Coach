@@ -223,7 +223,7 @@ export function ToolKaart({ content, advies, ervaring }: {
         <p>
           {b
             ? `${content.teksten.beheer_tool.replace("{naam}", b.naam).replace("{email}", b.email)}${b.licentie ? ` ${b.licentie}` : ""}`
-            : ta.beheer_onbekend}
+            : tool?.toegang ?? ta.beheer_onbekend}
         </p>
       </section>
 

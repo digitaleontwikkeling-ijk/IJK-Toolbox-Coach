@@ -362,6 +362,8 @@ export const toolsSchema = z
               licentienaam: tekst.optional(),
             })
             .optional(),
+          /** Bij een tool zonder eigen beheer: hoe je er toegang toe krijgt ("Hoe krijg ik toegang tot deze tool?"). */
+          toegang: tekst.optional(),
           /**
            * Teksten voor de medewerker bij het tooladvies (tools 0.12). De adviesregels zijn instructies voor de
            * coach en komen nooit letterlijk in beeld.
