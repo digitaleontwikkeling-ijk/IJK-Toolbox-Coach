@@ -78,6 +78,8 @@ test("rood zonder alternatief: status 'Contact volgt' (scenario 9)", async ({ pa
   await expect(card).toContainText("Status: Contact volgt.");
   await expect(card).toContainText("Team Digitale Ontwikkeling neemt contact met je op");
   await expect(card).toContainText("Wie kijkt mee?");
+  // Regelset 0.10.2: de toetsers krijgen een melding; de medewerker ziet dat.
+  await expect(card).toContainText("Zij zijn op de hoogte gebracht van dit advies.");
   referentie = (await page.locator(".adviescard__voet strong").innerText()).trim();
 });
 
