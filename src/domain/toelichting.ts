@@ -5,7 +5,7 @@
  * alleen betrouwbaar als het advies met dezelfde regelset is gegeven en dezelfde kleur oplevert; anders geeft deze
  * functie null en toont de kaart de vastgelegde korte motivatie. Pure functie, geen nieuwe regels.
  */
-import { evalueer, type CheckAntwoord } from "./beslisregels";
+import { evalueer, toolsInAdvies, type CheckAntwoord } from "./beslisregels";
 import type { Regelset } from "./content-schema";
 import { ANDERE_TOOL } from "./content-schema";
 
@@ -19,7 +19,7 @@ export interface KleurToelichting {
 export interface ToelichtingInvoer {
   regelversie: string;
   uitkomst: string;
-  tooladvies: { tool: string };
+  tooladvies: { tool: string; aanvullend?: { tool: string }[] };
   antwoorden: { checks: Record<string, CheckAntwoord>; extraVragen: Record<string, boolean | "onzeker">; verdieping?: Record<string, string> };
   rodeVlaggen: Record<string, boolean | "onzeker">;
 }
@@ -37,6 +37,7 @@ export function kleurToelichting(regelset: Regelset, a: ToelichtingInvoer): Kleu
         rodeVlaggen: a.rodeVlaggen,
         verdieping: a.antwoorden.verdieping ?? {},
         toolBuitenToolbox: a.tooladvies.tool === ANDERE_TOOL,
+        tools: toolsInAdvies(a.tooladvies),
       },
       regelset,
     );
@@ -51,6 +52,10 @@ export function kleurToelichting(regelset: Regelset, a: ToelichtingInvoer): Kleu
     if (signaal === "rode_vlag_onzeker") return regelset.rode_vlag_onzeker.minimale_uitkomst;
     if (signaal === "dpia") return regelset.dpia.klassen.find((k) => k.id === u.dpia.klasse)?.minimale_uitkomst;
     if (signaal === "ai_risico") return regelset.ai_risico.klassen.find((k) => k.id === u.aiRisico.klasse)?.minimale_uitkomst;
+    if (signaal === "beheer") {
+      const rangen = u.beheer.redenen.flatMap((r) => (r.minimaleUitkomst ? [regelset.kleuren.findIndex((k) => k.id === r.minimaleUitkomst)] : []));
+      return rangen.length ? regelset.kleuren[Math.max(...rangen)]?.id : undefined;
+    }
     return undefined;
   };
 
@@ -63,6 +68,7 @@ export function kleurToelichting(regelset: Regelset, a: ToelichtingInvoer): Kleu
     if (r.soort === "rode_vlag") return regelset.toetsers.map((t) => t.id);
     if (r.signaal === "dpia") return [regelset.dpia.toetser];
     if (r.signaal === "ai_risico") return [regelset.ai_risico.toetser];
+    if (r.signaal === "beheer") return [regelset.beheer.toetser];
     if (r.signaal === "tool_buiten_toolbox") return regelset.tool_buiten_toolbox.toetsers;
     return regelset.rode_vlag_onzeker.toetsers;
   };

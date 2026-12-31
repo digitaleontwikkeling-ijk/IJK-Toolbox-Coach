@@ -104,7 +104,7 @@ export const Adviescard = forwardRef<HTMLHeadingElement, Props>(function Adviesc
     vlagStappen: vlaggenJa.flatMap((v) => v.aanpak),
   });
   const ta = t.aanpak;
-  const letOp = letOpPunten(r, advies.antwoorden.checks);
+  const letOp = letOpPunten(r, advies.antwoorden.checks, advies.antwoorden.verdieping ?? {});
   // Waarom deze uitkomst bij Impact: het voorbeeld bij het gekozen niveau, voor de deelvragen die de kleur bepalen.
   const impactCheck = r.checks.find((c) => c.id === "impact");
   const impactAntwoorden = advies.antwoorden.checks.impact;

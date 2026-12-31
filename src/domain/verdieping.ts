@@ -1,5 +1,6 @@
 /**
- * Verdieping: privacy (pre-DPIA) en AI-risico, geïntegreerd in de zes checks (regelset 0.8).
+ * Verdieping: privacy (pre-DPIA) en AI-risico, geïntegreerd in de zes checks (regelset 0.8), en de vragen over
+ * beheer en onderhoud bij tools waarmee je iets bouwt (regelset 0.10).
  *
  * PURE functies, net als de beslisregels. Eén plek voor:
  * - het afleiden van feiten uit de bestaande antwoorden (REUSE),
@@ -24,9 +25,13 @@ export interface VerdiepingInvoer {
   rodeVlaggen: Record<string, boolean | "onzeker">;
   /** gegeven-id → antwoord-id */
   verdieping?: Record<string, string>;
+  /** De tools in het advies: de hoofdtool en de aanvullende tools (id's uit tools.yaml). */
+  tools?: string[];
+  /** Een tool buiten de IJK Toolbox. */
+  toolBuitenToolbox?: boolean;
 }
 
-export type Beoordeling = "toolbox" | "dpia" | "ai";
+export type Beoordeling = "toolbox" | "dpia" | "ai" | "beheer";
 
 /** Eén feit over de toepassing, met herkomst (voor de traceerbaarheid). */
 export interface Feit {
@@ -71,9 +76,16 @@ export interface AiUitkomst {
   domein: string | null;
 }
 
+export interface BeheerUitkomst {
+  actief: boolean;
+  /** De antwoorden met een maatregel; `minimaleUitkomst` als het antwoord de kleur verhoogt. */
+  redenen: { gegeven: string; naam: string; antwoord: string; antwoordLabel: string; maatregel: string; minimaleUitkomst?: string }[];
+}
+
 export interface VerdiepingAnalyse {
   dpiaActief: boolean;
   aiActief: boolean;
+  beheerActief: boolean;
   /** Alle bekende, relevante feiten (ook de feiten uit de checks), met herkomst en gebruik. */
   feiten: Feit[];
   /** Vragen die nu relevant zijn en niet uit eerdere antwoorden volgen, in de volgorde van de regelset. */
@@ -134,6 +146,18 @@ const dpiaActief = (c: Context) => c.waarde("persoonsgegevens") === "ja" || c.wa
 const aiActief = (c: Context) => c.waarde("ai_gebruik") === "ja" || c.waarde("ai_gebruik") === "weet_niet";
 /** AI-vragen over betrokkenen alleen als de AI mensen raakt (B5). Nog onbekend = nog niet tonen. */
 const raaktMensen = (c: Context) => aiActief(c) && c.waarde("ai_invloed") !== undefined && c.waarde("ai_invloed") !== "nee";
+
+/**
+ * Beheer en onderhoud: alleen als een tool uit regelset.beheer.tools in het advies staat (of een tool buiten de
+ * toolbox), en Gebruik en beheer is beantwoord met iets anders dan bijvoorbeeld Experiment.
+ */
+const beheerActief = (c: Context) => {
+  const b = c.regelset.beheer;
+  const tool = (c.invoer.tools ?? []).some((t) => b.tools.includes(t)) || (b.ook_bij_tool_buiten_toolbox && c.invoer.toolBuitenToolbox === true);
+  return tool && c.afhankelijkheid.length > 0 && !c.afhankelijkheid.every((a) => b.niet_bij.includes(a));
+};
+/** Structureel gebruik door anderen (team of organisatie): ook de vragen over afstemming en vertrek. */
+const structureel = (c: Context) => beheerActief(c) && heeftEen(c.afhankelijkheid, ...c.regelset.beheer.structureel);
 
 const uitAutonomie = (c: Context, waarde: string, ids: string[]): Afleiding => ({
   waarde,
@@ -216,6 +240,11 @@ const REGELS: Record<GegevenId, Regel> = {
   ai_transparantie: { relevant: (c) => raaktMensen(c) || (aiActief(c) && heeftEen(c.gebruikers, "extern")) },
   ai_toezicht: { relevant: raaktMensen },
   ai_uitlegbaarheid: { relevant: aiActief },
+
+  beheer_beheerder: { relevant: beheerActief },
+  beheer_afgestemd: { relevant: structureel },
+  beheer_onderhoud: { relevant: beheerActief },
+  beheer_vertrek: { relevant: structureel },
 };
 
 const GEBRUIKT_DOOR: Record<string, Beoordeling[]> = {
@@ -223,7 +252,8 @@ const GEBRUIKT_DOOR: Record<string, Beoordeling[]> = {
   bijzondere_persoonsgegevens: ["dpia"],
   ai_gebruik: ["dpia", "ai"],
 };
-const gebruiktDoor = (g: Gegeven): Beoordeling[] => GEBRUIKT_DOOR[g.id] ?? [g.spoor === "ai" ? "ai" : "dpia"];
+const gebruiktDoor = (g: Gegeven): Beoordeling[] =>
+  GEBRUIKT_DOOR[g.id] ?? [g.spoor === "ai" ? "ai" : g.spoor === "beheer" ? "beheer" : "dpia"];
 
 // ---------- Analyse ----------
 
@@ -324,7 +354,7 @@ export function analyseer(invoer: VerdiepingInvoer, regelset: Regelset): Verdiep
     });
   }
 
-  return { dpiaActief: dpiaActief(ctx), aiActief: aiActief(ctx), feiten: [...checkFeiten, ...feiten.values()], vragen, fouten };
+  return { dpiaActief: dpiaActief(ctx), aiActief: aiActief(ctx), beheerActief: beheerActief(ctx), feiten: [...checkFeiten, ...feiten.values()], vragen, fouten };
 }
 
 // ---------- DPIA-telling ----------
@@ -376,4 +406,28 @@ export function evalueerAi(analyse: VerdiepingAnalyse, regelset: Regelset): AiUi
     redenen: redenen.filter((r) => r.klasse === klasse.id),
     domein: analyse.feiten.find((f) => f.id === "ai_domein")?.waarde ?? null,
   };
+}
+
+// ---------- Beheer en onderhoud ----------
+
+/** De maatregelen bij de antwoorden over beheer (regelset.beheer.regels), met de minimale kleur waar die geldt. */
+export function evalueerBeheer(analyse: VerdiepingAnalyse, regelset: Regelset): BeheerUitkomst {
+  if (!analyse.beheerActief) return { actief: false, redenen: [] };
+  const gebruik = (analyse.feiten.find((f) => f.id === "check.afhankelijkheid")?.waarde ?? "").split(",");
+  const redenen: BeheerUitkomst["redenen"] = [];
+  for (const r of regelset.beheer.regels) {
+    const f = analyse.feiten.find((x) => x.id === r.gegeven);
+    if (!f || f.waarde !== r.antwoord) continue;
+    if (r.alleen_bij && !r.alleen_bij.some((a) => gebruik.includes(a))) continue;
+    const g = regelset.gegevens.find((x) => x.id === r.gegeven)!;
+    redenen.push({
+      gegeven: r.gegeven,
+      naam: g.naam,
+      antwoord: r.antwoord,
+      antwoordLabel: g.antwoorden.find((a) => a.id === r.antwoord)?.label ?? r.antwoord,
+      maatregel: r.maatregel,
+      ...(r.minimale_uitkomst ? { minimaleUitkomst: r.minimale_uitkomst } : {}),
+    });
+  }
+  return { actief: true, redenen };
 }

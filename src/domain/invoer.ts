@@ -1,7 +1,7 @@
 /**
  * Van wizardgegevens naar de invoer voor de beslisregels (pure functies; ook gebruikt door de demo).
  */
-import { extraVraagVanToepassing, rodeVlagVanToepassing, type BeslisInvoer } from "./beslisregels";
+import { extraVraagVanToepassing, rodeVlagVanToepassing, toolsInAdvies, type BeslisInvoer } from "./beslisregels";
 import { analyseer } from "./verdieping";
 import { ANDERE_TOOL, type Regelset, type ToolsConfig } from "./content-schema";
 import { geldigeLink, type WizardData } from "./wizard";
@@ -13,6 +13,7 @@ export function beslisInvoerUit(data: WizardData, content: { regelset: Regelset 
     extraVragen: {},
     verdieping: {},
     toolBuitenToolbox: data.tooladvies?.tool === ANDERE_TOOL,
+    tools: toolsInAdvies(data.tooladvies),
   };
   // Alleen extra vragen die bij de gekozen antwoorden horen tellen mee.
   for (const e of content.regelset.extra_vragen) {

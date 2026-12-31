@@ -14,7 +14,7 @@
  *   uitkomst verhogen tot een minimale kleur (regelset: dpia.klassen en ai_risico.klassen).
  */
 import type { Antwoord, Check, Deelvraag, Kleur, Regelset, Vervolgactie } from "./content-schema";
-import { analyseer, evalueerAi, evalueerDpia, type AiUitkomst, type DpiaUitkomst, type Feit } from "./verdieping";
+import { analyseer, evalueerAi, evalueerBeheer, evalueerDpia, type AiUitkomst, type BeheerUitkomst, type DpiaUitkomst, type Feit } from "./verdieping";
 
 /** Antwoord op een extra vraag: ja, nee, of (als de vraag dat toestaat) "weet ik niet zeker". */
 export type ExtraAntwoord = boolean | "onzeker";
@@ -43,7 +43,13 @@ export interface BeslisInvoer {
   verdieping?: Record<string, string>;
   /** Koos de medewerker een tool die (nog) niet in de IJK Toolbox zit? */
   toolBuitenToolbox?: boolean;
+  /** De tools in het advies (hoofdtool en aanvullende tools); bepaalt of de vragen over beheer gelden. */
+  tools?: string[];
 }
+
+/** De tools in een tooladvies: de hoofdtool en de aanvullende tools. */
+export const toolsInAdvies = (t: { tool: string; aanvullend?: { tool: string }[] } | null | undefined): string[] =>
+  t ? [t.tool, ...(t.aanvullend ?? []).map((a) => a.tool)] : [];
 
 export type Reden =
   | {
@@ -57,7 +63,7 @@ export type Reden =
     }
   | { soort: "rode_vlag"; vlagId: string; kort: string }
   /** Een beoordeling (tool buiten de toolbox, privacy, AI) die de uitkomst naar een minimale kleur verhoogde. */
-  | { soort: "signaal"; signaal: "tool_buiten_toolbox" | "dpia" | "ai_risico" | "rode_vlag_onzeker"; tekst: string };
+  | { soort: "signaal"; signaal: "tool_buiten_toolbox" | "dpia" | "ai_risico" | "rode_vlag_onzeker" | "beheer"; tekst: string };
 
 export interface BeslisUitkomst {
   regelversie: string;
@@ -76,6 +82,8 @@ export interface BeslisUitkomst {
   aiActSignaal: boolean;
   dpia: DpiaUitkomst;
   aiRisico: AiUitkomst;
+  /** Beheer en onderhoud: de maatregelen bij de antwoorden (alleen bij tools waarmee je iets bouwt). */
+  beheer: BeheerUitkomst;
   /** Alle feiten met herkomst (traceerbaarheid). */
   feiten: Feit[];
   /** Alleen gevuld als de vervolgactie een accountaanvraag met voorwaarden is. */
@@ -235,6 +243,7 @@ export function evalueer(invoer: BeslisInvoer, regelset: Regelset): BeslisUitkom
   const analyse = analyseer({ ...invoer, rodeVlaggen: vlaggen }, regelset);
   const dpia = evalueerDpia(analyse, regelset);
   const aiRisico = evalueerAi(analyse, regelset);
+  const beheer = evalueerBeheer(analyse, regelset);
   const dpiaKlasse = regelset.dpia.klassen.find((k) => k.id === dpia.klasse);
   const aiKlasse = regelset.ai_risico.klassen.find((k) => k.id === aiRisico.klasse);
   const dpiaSignaal = !!dpiaKlasse?.minimale_uitkomst;
@@ -276,6 +285,10 @@ export function evalueer(invoer: BeslisInvoer, regelset: Regelset): BeslisUitkom
       tekst: regelset.ai_risico.motivatie.replace("{klasse}", aiKlasse.naam),
       toetsers: [regelset.ai_risico.toetser],
     });
+  }
+  const beheerMinimum = Math.max(-1, ...beheer.redenen.map((r) => (r.minimaleUitkomst ? rangVan(r.minimaleUitkomst) : -1)));
+  if (beheerMinimum >= 0) {
+    minima.push({ signaal: "beheer", rang: beheerMinimum, tekst: regelset.beheer.motivatie, toetsers: [regelset.beheer.toetser] });
   }
   const verhogers = minima.filter((m) => m.rang > hoogste);
   for (const m of minima) hoogste = Math.max(hoogste, m.rang);
@@ -324,6 +337,8 @@ export function evalueer(invoer: BeslisInvoer, regelset: Regelset): BeslisUitkom
             ...doorslagChecks.flatMap((s) => s.bepalend.map((k) => k.antwoord.voorwaarde)),
             // AI-risico "beperkt": de voorwaarden bij de antwoorden die het risico bepaalden.
             ...aiRisico.redenen.map((r) => r.voorwaarde),
+            // Beheer: de maatregelen bij de antwoorden over beheer en onderhoud.
+            ...beheer.redenen.map((r) => r.maatregel),
           ].filter(isTekst),
         )
       : [];
@@ -352,6 +367,7 @@ export function evalueer(invoer: BeslisInvoer, regelset: Regelset): BeslisUitkom
     aiActSignaal,
     dpia,
     aiRisico,
+    beheer,
     feiten: analyse.feiten,
     voorwaarden,
     alternatieven,

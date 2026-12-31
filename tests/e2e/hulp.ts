@@ -80,7 +80,7 @@ export const RODE_VLAGGEN = [
   "proces_zonder_eigenaar",
 ];
 
-/** Antwoorden op de verdiepingsvragen (privacy en AI) die het risico niet verhogen. */
+/** Antwoorden op de verdiepingsvragen (privacy, AI en beheer) die het risico niet verhogen. */
 export const RUSTIGE_VERDIEPING: Record<string, string> = {
   ai_gebruik: "Nee",
   kwetsbare_groepen: "Nee",
@@ -97,6 +97,11 @@ export const RUSTIGE_VERDIEPING: Record<string, string> = {
   ai_transparantie: "Ja, iedereen wordt hierover geïnformeerd.",
   ai_toezicht: "Ja, structureel",
   ai_uitlegbaarheid: "Goed: ik kan duidelijk uitleggen hoe de uitkomst tot stand komt.",
+  // Beheer en onderhoud (regelset 0.10): goed geregeld.
+  beheer_beheerder: "Collega/team",
+  beheer_afgestemd: "Ja, inclusief eigenaar en achtervang",
+  beheer_onderhoud: "Ja, zelfstandig",
+  beheer_vertrek: "Collega neemt over",
 };
 
 /**

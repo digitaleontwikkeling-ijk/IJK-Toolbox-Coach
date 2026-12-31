@@ -5,8 +5,8 @@
  * Welke verdiepingsvragen (privacy en AI) nodig zijn, bepaalt `analyseer` in het domein: wat al uit eerdere
  * antwoorden volgt, wordt niet gevraagd. Hier wordt alleen vertaald naar velden en beurten.
  */
-import type { Check } from "@/domain/content-schema";
-import { geldigExtraAntwoord, rodeVlagVanToepassing } from "@/domain/beslisregels";
+import { ANDERE_TOOL, type Check } from "@/domain/content-schema";
+import { geldigExtraAntwoord, rodeVlagVanToepassing, toolsInAdvies } from "@/domain/beslisregels";
 import { analyseer, type Feit } from "@/domain/verdieping";
 import type { WizardData } from "@/domain/wizard";
 import type { ContentDto } from "../client";
@@ -33,7 +33,14 @@ const perDeelVan = (w: Data["checks"][string] | undefined): Record<string, strin
 /** De verdieping bij de huidige antwoorden (pure berekening uit het domein). */
 export function verdiepingVan(content: Content, data: Data) {
   const r = content.regelset;
-  const invoer = { checks: data.checks, extraVragen: data.extraVragen, rodeVlaggen: {}, verdieping: data.verdieping };
+  const invoer = {
+    checks: data.checks,
+    extraVragen: data.extraVragen,
+    rodeVlaggen: {},
+    verdieping: data.verdieping,
+    tools: toolsInAdvies(data.tooladvies),
+    toolBuitenToolbox: data.tooladvies?.tool === ANDERE_TOOL,
+  };
   const vlaggen = Object.fromEntries(
     r.rode_vlaggen.filter((v) => rodeVlagVanToepassing(v.id, invoer, r)).map((v) => [v.id, data.rodeVlaggen[v.id] === true]),
   );
@@ -186,8 +193,11 @@ export function beurten(content: Content, data: Data): Beurt[] {
 
     // Verdiepingsvragen: eerst basis en privacy, daarna de AI-groep (zoals in de lijst).
     const hier = verdieping.vragen.filter((v) => v.gegeven.plek === c.id);
-    for (const v of [...hier.filter((x) => x.gegeven.spoor !== "ai"), ...hier.filter((x) => x.gegeven.spoor === "ai")]) {
+    const spoorVolgorde = (s: string) => (s === "beheer" ? 2 : s === "ai" ? 1 : 0);
+    const gesorteerd = [...hier].sort((a, b) => spoorVolgorde(a.gegeven.spoor) - spoorVolgorde(b.gegeven.spoor));
+    for (const v of gesorteerd) {
       const g = v.gegeven;
+      const eersteBeheer = g.spoor === "beheer" && gesorteerd.find((x) => x.gegeven.spoor === "beheer") === v;
       uit.push({
         id: g.id,
         check: c,
@@ -198,6 +208,7 @@ export function beurten(content: Content, data: Data): Beurt[] {
         meerdere: false,
         gekozen: v.antwoord ? [v.antwoord] : [],
         voorstel: coach(`tool.${g.id}`),
+        ...(eersteBeheer ? { intro: t.verdieping.beheer_intro } : {}),
         zet: (x, ids) => ({ ...x, verdieping: { ...x.verdieping, [g.id]: ids[0]! } }),
       });
     }

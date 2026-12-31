@@ -91,7 +91,8 @@ export function Stap3({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
   /** Verdiepingsvragen onder een check: eerst basis en privacy, daarna (bij Autonomie) de AI-groep. */
   const verdiepingBij = (c: Check) => {
     const hier = verdieping.vragen.filter((v) => v.gegeven.plek === c.id);
-    const zonderAi = hier.filter((v) => v.gegeven.spoor !== "ai");
+    const zonderAi = hier.filter((v) => v.gegeven.spoor !== "ai" && v.gegeven.spoor !== "beheer");
+    const beheer = hier.filter((v) => v.gegeven.spoor === "beheer");
     const ai = hier.filter((v) => v.gegeven.spoor === "ai");
     const persoonsgegevens = verdieping.feiten.find((f) => f.id === "persoonsgegevens")?.waarde;
     const aiGebruik = verdieping.feiten.find((f) => f.id === "ai_gebruik")?.waarde;
@@ -108,6 +109,13 @@ export function Stap3({ content, data, wijzig, coachBezig, coachNietBeschikbaar,
             <h4 id="ai-groep-titel">{t.verdieping.ai_titel}</h4>
             <p className="hulptekst">{aiGebruik === "weet_niet" ? t.verdieping.ai_intro_onzeker : t.verdieping.ai_intro}</p>
             {ai.map(verdiepingsVraag)}
+          </div>
+        )}
+        {beheer.length > 0 && (
+          <div className="verdieping__groep" role="group" aria-labelledby="beheer-groep-titel">
+            <h4 id="beheer-groep-titel">{t.verdieping.beheer_titel}</h4>
+            <p className="hulptekst">{t.verdieping.beheer_intro}</p>
+            {beheer.map(verdiepingsVraag)}
           </div>
         )}
       </>

@@ -548,6 +548,9 @@ verdieping:
   ai_titel: Over AI in je oplossing
   ai_intro: Je oplossing gebruikt AI. Daarom een paar vragen over wat AI doet.
   ai_intro_onzeker: Je weet niet zeker of je oplossing AI gebruikt. Voor de zekerheid gaan we uit van wel.
+  # Beheer en onderhoud (regelset 0.10). TODO: valideren (concepttekst)
+  beheer_titel: Over het beheer van je oplossing
+  beheer_intro: Met deze tool bouw je iets wat ook morgen moet blijven werken. Daarom een paar vragen over het beheer.
   tool_voorstel: Voorgesteld op basis van de gekozen tool
   voortgang: "Nog {aantal} van {totaal} vragen te beantwoorden."
   voortgang_een: "Nog 1 van {totaal} vragen te beantwoorden."
@@ -751,6 +754,7 @@ achtergrond:
   aanvullend_titel: Aanvullende vragen
   privacy_groep: Privacy
   ai_groep: AI
+  beheer_groep: Beheer en onderhoud
   laatste_titel: Laatste controle
   laatste_geen: Geen aanvullende aandachtspunten vastgesteld.
   laatste_geen_uitleg: Je hebt alle vragen van de laatste controle met ‘Nee’ beantwoord.
@@ -764,6 +768,7 @@ achtergrond:
   ai_feiten: [ai_gebruik, profilering, ai_uitlegbaarheid, geautomatiseerd_besluit, ai_invloed, ai_doorslaggevend, ai_discriminatie, ai_herziening, ai_transparantie, ai_toezicht]
   privacy_vragen: [bijzondere_persoonsgegevens, kwetsbare_groepen, grote_schaal, koppeling_datasets, significante_gevolgen]
   ai_vragen: [ai_gebruik, profilering, geautomatiseerd_besluit, ai_invloed, ai_doorslaggevend, ai_domein, ai_discriminatie, ai_herziening, ai_transparantie, ai_toezicht, ai_uitlegbaarheid]
+  beheer_vragen: [beheer_beheerder, beheer_afgestemd, beheer_onderhoud, beheer_vertrek]
   namen:
     bijzondere_persoonsgegevens: Bijzondere persoonsgegevens
     kwetsbare_groepen: Gegevens van mensen in een kwetsbare positie

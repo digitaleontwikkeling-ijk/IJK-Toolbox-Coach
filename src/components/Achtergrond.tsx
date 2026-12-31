@@ -54,6 +54,7 @@ export function Achtergrond({ advies, content }: { advies: AdviesDto; content: C
     });
   const privacyVragen = vragenLijst(t.privacy_vragen);
   const aiVragen = vragenLijst(t.ai_vragen);
+  const beheerVragen = vragenLijst(t.beheer_vragen);
 
   return (
     <div className="achtergrond">
@@ -142,7 +143,7 @@ export function Achtergrond({ advies, content }: { advies: AdviesDto; content: C
           })}
         </ol>
 
-        {(privacyVragen.length > 0 || aiVragen.length > 0) && (
+        {(privacyVragen.length > 0 || aiVragen.length > 0 || beheerVragen.length > 0) && (
           <>
             <h4>{t.aanvullend_titel}</h4>
             {privacyVragen.length > 0 && (
@@ -155,6 +156,12 @@ export function Achtergrond({ advies, content }: { advies: AdviesDto; content: C
               <>
                 <p className="achtergrond__sub">{t.ai_groep}</p>
                 <ul>{aiVragen}</ul>
+              </>
+            )}
+            {beheerVragen.length > 0 && (
+              <>
+                <p className="achtergrond__sub">{t.beheer_groep}</p>
+                <ul>{beheerVragen}</ul>
               </>
             )}
           </>

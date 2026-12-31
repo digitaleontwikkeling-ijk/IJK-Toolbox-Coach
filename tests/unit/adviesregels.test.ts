@@ -129,12 +129,14 @@ describe("adviesregels: scenario's voor het tooladvies (oefencoach, met dezelfde
       for (const t of [r.doel, r.rol, r.motivatie, ...r.aanvullend.map((a) => a.rol)]) expect(claimtGoedkeuring(t ?? ""), t).toBe(false);
     }
     expect(content.teksten.tooladvies.geen_goedkeuring).toMatch(/mag gebruiken.*voorwaarden/s);
-    // De beslisregels kennen het tooladvies niet (alleen "tool buiten de toolbox"): aanvullende tools of de
-    // gekozen hoofdtool veranderen de invoer voor de beslisregels niet.
+    // De beslisregels kennen van het tooladvies alleen "tool buiten de toolbox" en de lijst tools, die alleen bepaalt
+    // óf de vragen over beheer worden gesteld (regelset 0.10). Verder veranderen de tools de invoer niet.
     const basis = { ...legeWizard(), checks: { data: "persoonsgegevens" } };
     const zonder = beslisInvoerUit({ ...basis, tooladvies: { tool: "claude_code", motivatie: "", bron: "coach", geaccepteerd: true } }, content);
     const met = beslisInvoerUit({ ...basis, tooladvies: { tool: "hubbi", motivatie: "", bron: "coach", geaccepteerd: true, aanvullend: [{ tool: "azure_openai", rol: "AI" }] } }, content);
-    expect(met).toEqual(zonder);
+    expect(met.tools).toEqual(["hubbi", "azure_openai"]);
+    const zonderTools = ({ tools: _t, ...rest }: typeof met) => rest;
+    expect(zonderTools(met)).toEqual(zonderTools(zonder));
   });
 
   it("een advies dat de tool als goedgekeurd presenteert, wordt geweigerd", async () => {

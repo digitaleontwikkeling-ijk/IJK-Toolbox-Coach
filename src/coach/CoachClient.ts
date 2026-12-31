@@ -47,7 +47,7 @@ export interface UitlegInvoer {
   beschrijving: string;
   tool: string;
   /** Door de beslisregels berekend; de coach legt alleen uit. */
-  uitkomst: Omit<BeslisUitkomst, "dpia" | "aiRisico" | "feiten"> & {
+  uitkomst: Omit<BeslisUitkomst, "dpia" | "aiRisico" | "beheer" | "feiten"> & {
     /** Namen van de klassen voor privacy en AI (of null als die beoordeling niet nodig was). */
     dpiaKlasse?: string | null;
     aiKlasse?: string | null;

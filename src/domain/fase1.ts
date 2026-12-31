@@ -208,13 +208,23 @@ export interface LetOp {
 }
 
 /**
- * "Let op": maximaal drie risico's, elk met een maatregel. Uit de gekozen antwoorden waar de regelset iets bij
+ * "Let op": maximaal drie risico's uit de checks, elk met een maatregel, plus de maatregelen bij beheer. Uit de gekozen antwoorden waar de regelset iets bij
  * zegt wat je extra moet regelen (bijvoorbeeld bij Afhankelijkheid). Geen risico's: een lege lijst (dan geen kop).
  */
-export function letOpPunten(regelset: Regelset, checks: Record<string, unknown>): LetOp[] {
+export function letOpPunten(regelset: Regelset, checks: Record<string, unknown>, verdieping: Record<string, string> = {}): LetOp[] {
   const lijst = (v: unknown): string[] =>
     typeof v === "string" ? [v] : Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
-  return regelset.checks
+  // Beheer en onderhoud (regelset 0.10): de maatregelen bij de antwoorden. In `verdieping` staan alleen de vragen
+  // die bij dit advies zijn gesteld (zie beslisInvoerUit), dus geen eigen relevantieregels hier.
+  const gebruik = lijst(checks.afhankelijkheid);
+  const beheer = regelset.beheer.regels
+    .filter((b) => verdieping[b.gegeven] === b.antwoord && (!b.alleen_bij || b.alleen_bij.some((a) => gebruik.includes(a))))
+    .map((b): LetOp => {
+      const g = regelset.gegevens.find((x) => x.id === b.gegeven);
+      const label = g?.antwoorden.find((a) => a.id === b.antwoord)?.label ?? b.antwoord;
+      return { id: `${b.gegeven}.${b.antwoord}`, risico: `${g?.naam ?? b.gegeven}: ${label.charAt(0).toLowerCase()}${label.slice(1)}`, maatregel: b.maatregel };
+    });
+  const uitChecks = regelset.checks
     .flatMap((c) =>
       c.antwoorden
         .filter((a) => a.extra_regelen && lijst(checks[c.id]).includes(a.id))
@@ -224,6 +234,7 @@ export function letOpPunten(regelset: Regelset, checks: Record<string, unknown>)
         }),
     )
     .slice(0, 3);
+  return [...uitChecks, ...beheer].slice(0, 6);
 }
 
 /**
